@@ -1,0 +1,374 @@
+@use '../../../styles/vars';
+
+.prismal-canvas-wrapper {
+    position: relative;
+    display: block;
+}
+
+.prismal-canvas {
+    display: block;
+    box-sizing: border-box;
+    background-color: #fafafa;
+    border: 1px solid #e2e8f0;
+    border-radius: var(--border-radius, 6px);
+    touch-action: none;
+    outline: none;
+
+    @include vars.dark {
+        background-color: #16181d;
+        border-color: #334155;
+    }
+
+    &.prismal-canvas-pannable {
+        cursor: grab;
+
+        &:active {
+            cursor: grabbing;
+        }
+    }
+}
+
+.prismal-canvas-connector-path {
+    fill: none;
+    stroke: #94a3b8;
+    stroke-width: 2;
+    cursor: pointer;
+
+    @include vars.dark {
+        stroke: #475569;
+    }
+}
+
+.prismal-canvas-connector-selected .prismal-canvas-connector-path {
+    stroke: vars.$primary-color;
+    stroke-width: 2.5;
+
+    @include vars.dark {
+        stroke: vars.$primary-color-light;
+    }
+}
+
+.prismal-canvas-connector-label {
+    font-family: vars.$font-body;
+    font-size: 11px;
+    fill: #64748b;
+    paint-order: stroke;
+    stroke: #fafafa;
+    stroke-width: 3px;
+
+    @include vars.dark {
+        fill: #94a3b8;
+        stroke: #16181d;
+    }
+}
+
+.prismal-canvas-connector-dimmed {
+    opacity: 0.35;
+}
+
+.prismal-canvas-connector-preview {
+    fill: none;
+    stroke: vars.$primary-color;
+    stroke-width: 2;
+    stroke-dasharray: 5 4;
+    pointer-events: none;
+
+    @include vars.dark {
+        stroke: vars.$primary-color-light;
+    }
+}
+
+#prismal-canvas-arrow path {
+    fill: #94a3b8;
+
+    @include vars.dark {
+        fill: #475569;
+    }
+}
+
+.prismal-canvas-node {
+    cursor: grab;
+
+    &.prismal-canvas-node-static {
+        cursor: default;
+    }
+
+    &.prismal-canvas-node-dragging {
+        cursor: grabbing;
+    }
+}
+
+.prismal-canvas-shape {
+    fill: #ffffff;
+    stroke: #94a3b8;
+    stroke-width: 1.5;
+    transition: stroke 0.15s ease, fill 0.15s ease;
+
+    @include vars.dark {
+        fill: #1e293b;
+        stroke: #475569;
+    }
+}
+
+.prismal-canvas-node-selected .prismal-canvas-shape {
+    stroke: vars.$primary-color;
+    stroke-width: 2.5;
+
+    @include vars.dark {
+        stroke: vars.$primary-color-light;
+    }
+}
+
+.prismal-canvas-node-label {
+    font-family: vars.$font-body;
+    font-size: 12px;
+    fill: #1e293b;
+    pointer-events: none;
+    user-select: none;
+
+    @include vars.dark {
+        fill: #e2e8f0;
+    }
+}
+
+.prismal-canvas-node-sublabel {
+    font-family: vars.$font-body;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    fill: #64748b;
+    pointer-events: none;
+    user-select: none;
+
+    @include vars.dark {
+        fill: #94a3b8;
+    }
+}
+
+.prismal-canvas-port {
+    fill: #ffffff;
+    stroke: #94a3b8;
+    stroke-width: 1.5;
+    cursor: crosshair;
+    transition: fill 0.15s ease, stroke 0.15s ease, r 0.15s ease;
+
+    @include vars.dark {
+        fill: #1e293b;
+        stroke: #64748b;
+    }
+
+    &:hover {
+        fill: vars.$primary-color;
+        stroke: vars.$primary-color;
+
+        @include vars.dark {
+            fill: vars.$primary-color-light;
+            stroke: vars.$primary-color-light;
+        }
+    }
+}
+
+.prismal-canvas-port-label {
+    font-family: vars.$font-body;
+    font-size: 9px;
+    fill: #64748b;
+    pointer-events: none;
+    user-select: none;
+
+    @include vars.dark {
+        fill: #94a3b8;
+    }
+}
+
+// NodeInspector — a fieldset overlay docked to the canvas's top-right corner, shown only while a
+// single node is selected. Its legend is stretched to full width (overriding Card's default, which
+// sizes the <legend> to its content) so the Edit button can sit flush to the right edge.
+.prismal-canvas-inspector {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 220px;
+    background: var(--prismal-surface-raised);
+    z-index: 10;
+
+    .prismal-card-legend {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+.prismal-canvas-inspector-legend {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.prismal-canvas-inspector-legend-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.prismal-canvas-inspector-fields {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 4px 8px;
+    margin: 0;
+    font-size: 12px;
+    font-family: vars.$font-body;
+
+    dt {
+        color: var(--prismal-text-muted);
+        font-weight: 500;
+    }
+
+    dd {
+        margin: 0;
+        color: var(--prismal-text);
+        text-align: right;
+    }
+}
+
+.prismal-canvas-node-editor .prismal-tab-content {
+    padding-top: 12px;
+}
+
+.prismal-canvas-node-editor-empty {
+    color: var(--prismal-text-muted);
+    font-size: 13px;
+}
+
+// ViewportControls — docked to the canvas's bottom-right corner, opposite NodeInspector.
+.prismal-canvas-zoom-controls {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 2px;
+    background: var(--prismal-surface-raised);
+    border: 1px solid var(--prismal-border);
+    border-radius: var(--border-radius, 6px);
+    box-shadow: rgba(0, 0, 0, 0.12) 0px 1px 3px;
+}
+
+.prismal-canvas-zoom-level {
+    min-width: 44px;
+    padding: 4px 6px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-family: vars.$font-body;
+    font-size: 12px;
+    color: var(--prismal-text);
+    border-radius: var(--border-radius, 6px);
+
+    &:hover {
+        background: #f1f5f9;
+    }
+
+    // No theme token for a subtle hover wash yet — keep the explicit pair until there is one.
+    @include vars.dark {
+        &:hover {
+            background: #334155;
+        }
+    }
+}
+
+.prismal-canvas-connections-tab {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.prismal-canvas-connector-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 4px 0;
+        font-size: 13px;
+        border-bottom: 1px solid var(--prismal-border);
+    }
+}
+
+.prismal-canvas-connector-list-empty {
+    color: var(--prismal-text-muted);
+    font-style: italic;
+    border-bottom: none !important;
+}
+
+.prismal-canvas-connector-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+// NodePalette — docked to the canvas's top-left corner, opposite NodeInspector.
+.prismal-canvas-palette {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 4px;
+    background: var(--prismal-surface-raised);
+    border: 1px solid var(--prismal-border);
+    border-radius: var(--border-radius, 6px);
+    box-shadow: rgba(0, 0, 0, 0.12) 0px 1px 3px;
+}
+
+.prismal-canvas-palette-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 8px;
+    border: none;
+    background: none;
+    border-radius: var(--border-radius, 6px);
+    cursor: pointer;
+    font-family: vars.$font-body;
+    font-size: 12px;
+    color: var(--prismal-text);
+    text-align: left;
+
+    &:hover {
+        background: #f1f5f9;
+    }
+
+    // No theme token for a subtle hover wash yet — keep the explicit pair until there is one.
+    @include vars.dark {
+        &:hover {
+            background: #334155;
+        }
+    }
+}
+
+.prismal-canvas-palette-item-label {
+    white-space: nowrap;
+}
+
+// Stands in for a node whose `kind` isn't in the active registry — see core/fallback.tsx.
+.prismal-canvas-shape-unknown {
+    fill: none;
+    stroke: #94a3b8;
+    stroke-width: 1.5;
+    stroke-dasharray: 4 3;
+
+    @include vars.dark {
+        stroke: #64748b;
+    }
+}

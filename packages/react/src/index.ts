@@ -1,5 +1,10 @@
 // Avoid using alias here.
 
+// The theme token layer (light defaults + the data-theme dark rules). Imported
+// here so lib/index.css always carries it -- before this, the tokens only
+// reached the bundle through a stray :root include in Alert's stylesheet.
+import "./styles/theme.scss";
+
 import Container from "./components/Container";
 import Text from "./components/Text";
 import Icon from "./components/Icon";
@@ -23,10 +28,13 @@ import Masonry from "./components/Masonry";
 import Modal from "./components/Modal";
 import SearchBar from "./components/SearchBar";
 import Sidebar from "./components/Sidebar";
+import Sheet from "./components/Sheet";
 import ActionBar from "./components/ActionBar";
 import type {ActionBarItemConfig} from "./components/ActionBar/types";
 import Alert from "./components/Alert";
-import { setAccentStyle, hex2rgba } from "./utils/colors";
+import { setAccentStyle, setThemeStyle, setBgStyle, getThemeCss, hex2rgba, AccentConfig, ThemeConfig, BgConfig, ThemeScheme } from "./utils/colors";
+import ThemeRetint from "./components/ThemeRetint";
+import Theme from "./components/Theme";
 import Card, {CardProps} from "./components/Card";
 import Slider, { SliderAnimation } from "./components/Slider";
 import Header from "./components/Header";
@@ -44,12 +52,21 @@ import Chip, { ChipProps } from "./components/Chip";
 import Breadcrumb, { BreadcrumbItem, BreadcrumbProps, BreadcrumbItemProps, BreadcrumbItemConfig } from "./components/Breadcrumb";
 import Gallery, { GalleryProps } from "./components/Gallery";
 import Sandbox, { SandboxProps } from "./components/Sandbox";
-import Canvas, {
-    CanvasProps, CanvasOrientation,
-    CanvasNode, NodeId, NodeShape, Point, ConnectionPoint, ConnectionPointSide,
+import Canvas, { CanvasProps } from "./components/Canvas";
+import Diagram, { DiagramProps } from "./components/Canvas/flowchart";
+import {
+    CanvasOrientation, FlowDirection, FlowchartContext,
+    CanvasNode, DiagramNode, NodeId, NodeKind, NodeShape, Point, ConnectionPoint, ConnectionPointSide,
+    ShapeRotation, LegacyShapeNode, NodeInput,
     CircleNode, RectangleNode, RectangleVariant, ControlNode, UnionNode, LoopNode, LoopMode, EndNode,
-    Connector, ConnectorId, ConnectorEndpoint,
-    autoLayoutNodes, useAutoLayout, AutoLayoutOptions, UseAutoLayoutOptions,
+    FlowchartKind, FlowchartNode, FlowchartNodeInput,
+    Connector, ConnectorId, ConnectorEndpoint, isBranchingConnector, destinationList,
+    NodeKindDefinition, NodeRegistry, NodeShapeProps, InspectorRow, NodeFieldDefinition, CanvasPreset,
+    resolveKind, resolvePort, resolvePorts, resolveRotation, mergeRegistry, registryPaletteEntries,
+    flowchartRegistry, flowchartPaletteEntries, flowchartPreset,
+    EdgeRouter, EdgeRoute, EdgeRouteRequest, bezierRouter, straightRouter, orthogonalRouter,
+    LayoutStrategy, LayoutRequest, AutoLayoutOptions, UseAutoLayoutOptions,
+    layeredLayout, gridLayout, autoLayoutNodes, useAutoLayout,
     exportCanvasToJSON, importCanvasFromJSON, downloadCanvasJSON, CanvasImportError, CanvasDocument,
     NodeInspector, NodeInspectorProps,
     NodeEditor, NodeEditorProps, NodeDataField,
@@ -88,23 +105,32 @@ export type { TableProps, TableRefType, CellData };
 export { List, Masonry };
 export { Gallery };
 export type { GalleryProps };
-export { Canvas };
+export { Canvas, Diagram };
+export type { CanvasProps, DiagramProps, CanvasOrientation, FlowDirection, FlowchartContext };
 export type {
-    CanvasProps, CanvasOrientation,
-    CanvasNode, NodeId, NodeShape, Point, ConnectionPoint, ConnectionPointSide,
+    CanvasNode, DiagramNode, NodeId, NodeKind, NodeShape, Point, ConnectionPoint, ConnectionPointSide,
+    ShapeRotation, LegacyShapeNode, NodeInput,
     CircleNode, RectangleNode, RectangleVariant, ControlNode, UnionNode, LoopNode, LoopMode, EndNode,
+    FlowchartKind, FlowchartNode, FlowchartNodeInput,
     Connector, ConnectorId, ConnectorEndpoint,
-    AutoLayoutOptions, UseAutoLayoutOptions,
+    NodeKindDefinition, NodeRegistry, NodeShapeProps, InspectorRow, NodeFieldDefinition, CanvasPreset,
+    EdgeRouter, EdgeRoute, EdgeRouteRequest,
+    LayoutStrategy, LayoutRequest, AutoLayoutOptions, UseAutoLayoutOptions,
     CanvasDocument,
 };
-export { autoLayoutNodes, useAutoLayout, exportCanvasToJSON, importCanvasFromJSON, downloadCanvasJSON, CanvasImportError };
+export { isBranchingConnector, destinationList };
+export { resolveKind, resolvePort, resolvePorts, resolveRotation, mergeRegistry, registryPaletteEntries };
+export { flowchartRegistry, flowchartPaletteEntries, flowchartPreset };
+export { bezierRouter, straightRouter, orthogonalRouter };
+export { layeredLayout, gridLayout, autoLayoutNodes, useAutoLayout };
+export { exportCanvasToJSON, importCanvasFromJSON, downloadCanvasJSON, CanvasImportError };
 export { NodeInspector, NodeEditor };
 export type { NodeInspectorProps, NodeEditorProps, NodeDataField };
 export { useViewport, DEFAULT_VIEWPORT, ViewportControls };
 export type { Viewport, UseViewportOptions, ViewportControlsProps };
 export { NodePalette, defaultPaletteEntries };
 export type { NodePaletteProps, PaletteEntry };
-export {Icon, Card, Modal, Alert, SearchBar, Sidebar};
+export {Icon, Card, Modal, Alert, SearchBar, Sidebar, Sheet};
 export { Form, Select, TextInput, Toggle, NumberInput, FileInput, Range, DateInput, DateInputCombo, Textarea, InputRefType };
 export type { DateRange, TextareaProps };
 export { Dropdown, Tooltip };
@@ -115,7 +141,9 @@ export type { ChipProps };
 export { Breadcrumb, BreadcrumbItem };
 export type { BreadcrumbProps, BreadcrumbItemProps, BreadcrumbItemConfig };
 
-export { setAccentStyle, hex2rgba };
+export { setAccentStyle, setThemeStyle, setBgStyle, getThemeCss, hex2rgba };
+export { Theme, ThemeRetint };
+export type { AccentConfig, ThemeConfig, BgConfig, ThemeScheme };
 
 // Dev-only tooling, grouped under a namespace rather than exported flat since it's not
 // part of the design system itself (e.g. Sandbox is a docs/playground utility).

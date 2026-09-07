@@ -1,9 +1,8 @@
-import { FC } from "react";
-import { PaletteEntry } from "./types";
+import { CanvasNode, NodeInput, PaletteEntry } from "./types";
 
-export interface NodePaletteProps<TData = unknown> {
-    entries: PaletteEntry<TData>[];
-    onAdd: (entry: PaletteEntry<TData>) => void;
+export interface NodePaletteProps<TNode extends CanvasNode = CanvasNode> {
+    entries: PaletteEntry<any, NodeInput<TNode>>[];
+    onAdd: (entry: PaletteEntry<any, NodeInput<TNode>>) => void;
 }
 
 /**
@@ -12,7 +11,7 @@ export interface NodePaletteProps<TData = unknown> {
  * canvas. Canvas renders this docked to the top-left corner while `editable` and `showPalette` are
  * both true, mirroring `NodeInspector` (top-right) and `ViewportControls` (bottom-right).
  */
-const NodePalette: FC<NodePaletteProps> = ({ entries, onAdd }) => (
+const NodePalette = <TNode extends CanvasNode>({ entries, onAdd }: NodePaletteProps<TNode>) => (
     <div className="prismal-canvas-palette">
         {entries.map((entry) => (
             <button

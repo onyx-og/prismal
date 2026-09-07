@@ -2,26 +2,28 @@ import { CanvasNode, Connector } from "./types";
 
 const CANVAS_DOCUMENT_VERSION = 1;
 
-export interface CanvasDocument<TData = unknown> {
+export interface CanvasDocument<TData = unknown, TNode = CanvasNode<TData>> {
     version: number;
-    nodes: CanvasNode<TData>[];
+    nodes: TNode[];
     connectors: Connector[];
 }
 
 export class CanvasImportError extends Error {}
 
 /** Serializes a diagram's nodes and connectors to a JSON string. */
-export const exportCanvasToJSON = <TData,>(
-    nodes: CanvasNode<TData>[],
+export const exportCanvasToJSON = <TNode,>(
+    nodes: TNode[],
     connectors: Connector[],
     pretty = true,
 ): string => {
-    const document: CanvasDocument<TData> = { version: CANVAS_DOCUMENT_VERSION, nodes, connectors };
+    const document: CanvasDocument<unknown, TNode> = { version: CANVAS_DOCUMENT_VERSION, nodes, connectors };
     return JSON.stringify(document, null, pretty ? 2 : undefined);
 };
 
 /** Parses and shape-checks a JSON string produced by `exportCanvasToJSON` (or hand-authored in the same shape). */
-export const importCanvasFromJSON = <TData = unknown,>(json: string): CanvasDocument<TData> => {
+export const importCanvasFromJSON = <TData = unknown, TNode = CanvasNode<TData>>(
+    json: string,
+): CanvasDocument<TData, TNode> => {
     let parsed: unknown;
     try {
         parsed = JSON.parse(json);
@@ -37,10 +39,13 @@ export const importCanvasFromJSON = <TData = unknown,>(json: string): CanvasDocu
         throw new CanvasImportError("Canvas JSON must be an object with `nodes` and `connectors` arrays.");
     }
 
-    const document = parsed as CanvasDocument<TData>;
+    const document = parsed as CanvasDocument<TData, TNode>;
     document.nodes.forEach((node, i) => {
-        if (!node.id || !node.shape || !node.position) {
-            throw new CanvasImportError(`Node at index ${i} is missing a required field (id, shape, or position).`);
+        // `shape` is the pre-rename spelling of `kind` — documents written by an older Canvas still
+        // carry it, and Canvas normalizes it away at its prop boundary, so accept either here.
+        const { id, kind, shape, position } = node as { id?: string; kind?: string; shape?: string; position?: unknown };
+        if (!id || !(kind ?? shape) || !position) {
+            throw new CanvasImportError(`Node at index ${i} is missing a required field (id, kind, or position).`);
         }
     });
     document.connectors.forEach((connector, i) => {
@@ -53,8 +58,8 @@ export const importCanvasFromJSON = <TData = unknown,>(json: string): CanvasDocu
 };
 
 /** Triggers a browser download of the diagram as a `.json` file. Browser-only (uses `document`/`URL.createObjectURL`). */
-export const downloadCanvasJSON = (
-    nodes: CanvasNode[],
+export const downloadCanvasJSON = <TNode,>(
+    nodes: TNode[],
     connectors: Connector[],
     filename = "canvas.json",
 ): void => {

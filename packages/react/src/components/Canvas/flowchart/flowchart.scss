@@ -1,0 +1,31 @@
+@use '../../../styles/vars';
+
+.prismal-canvas-shape-end {
+    fill: #475569;
+    stroke: #475569;
+
+    @include vars.dark {
+        fill: #94a3b8;
+        stroke: #94a3b8;
+    }
+}
+
+.prismal-canvas-shape-end-inner {
+    stroke: #ffffff;
+    stroke-width: 1.5;
+
+    @include vars.dark {
+        stroke: #1e293b;
+    }
+}
+
+.prismal-canvas-shape-loop-glyph {
+    stroke: #64748b;
+    stroke-width: 1.5;
+    fill: #64748b;
+
+    @include vars.dark {
+        stroke: #94a3b8;
+        fill: #94a3b8;
+    }
+}

@@ -1,168 +1,115 @@
-import { ReactNode } from "react";
+/**
+ * Canvas's public type surface, in one place.
+ *
+ * Canvas used to be a flowchart with a closed `NodeShape` union baked into its core. It is now a
+ * generic engine (`Canvas`) plus presets (`Diagram`, `Schematic`), and nodes discriminate on `kind`
+ * rather than `shape`. The `@deprecated` aliases below keep the old spelling compiling for one
+ * release — each names its replacement.
+ */
 
-export type NodeId = string;
-export type ConnectorId = string;
+import {
+    CanvasNode as CoreCanvasNode,
+    PaletteEntry as CorePaletteEntry,
+} from "./core/types";
+import { CanvasDocument as CoreCanvasDocument, importCanvasFromJSON as coreImport } from "./core/serialize";
+import { FlowchartKind, FlowchartNode, FlowchartNodeInput } from "./flowchart/types";
+import { flowchartPaletteEntries } from "./flowchart/palette";
 
-export interface Point {
-    x: number;
-    y: number;
-}
+/* ── The engine's own model ─────────────────────────────────────────────────────────────────── */
 
-export type ConnectionPointSide = "top" | "right" | "bottom" | "left";
+export type {
+    NodeId, ConnectorId, Point,
+    ConnectionPoint, ConnectionPointSide,
+    NodeKind, ShapeRotation,
+    Connector, ConnectorEndpoint,
+    LegacyShapeNode, NodeInput,
+} from "./core/types";
+export type { CanvasNode as DiagramNode } from "./core/types";
+export { isBranchingConnector, destinationList, normalizeNode, normalizeNodes } from "./core/types";
 
-/** A fixed connection point rendered on a node's boundary. */
-export interface ConnectionPoint {
-    id: string;
-    side: ConnectionPointSide;
-    /** Position along the side, 0-1 (0 = start/left/top corner, 1 = end/right/bottom corner). Defaults to 0.5 (centered). */
-    offset?: number;
-    /** Optional label rendered next to the point, e.g. "Yes" / "No" on a Control node. */
-    label?: string;
-}
+export type {
+    NodeKindDefinition, NodeRegistry, NodeShapeProps, InspectorRow, NodeFieldDefinition,
+} from "./core/registry";
+export {
+    resolveKind, resolvePort, resolvePorts, resolveRotation, mergeRegistry, registryPaletteEntries,
+} from "./core/registry";
+export { unknownKindDefinition } from "./core/fallback";
 
-export type NodeShape = "circle" | "rectangle" | "control" | "union" | "loop" | "end";
+export type { CanvasPreset } from "./core/preset";
 
-/** The direction a diagram (or a single node's ports) flows in — see `CanvasOrientation`. */
-export type FlowDirection = "vertical" | "horizontal";
+export type { EdgeRouter, EdgeRoute, EdgeRouteRequest, RoutedEndpoint, OrthogonalRouterOptions } from "./core/routing";
+export { bezierRouter, straightRouter, orthogonalRouter } from "./core/routing";
+
+export type { LayoutStrategy, LayoutRequest, AutoLayoutOptions, UseAutoLayoutOptions, GridLayoutOptions } from "./core/layout";
+export { layeredLayout, gridLayout, useAutoLayout, autoLayoutNodes } from "./core/layout";
+
+export type { ResolvedEndpoint } from "./core/geometry";
+export {
+    getPortPosition, getPortLocalPosition, resolveEndpoint, rotateSide, rotatePorts, SIDE_NORMALS,
+} from "./core/geometry";
+
+export { exportCanvasToJSON, downloadCanvasJSON, CanvasImportError } from "./core/serialize";
+
+export { default as NodeInspector } from "./core/NodeInspector";
+export type { NodeInspectorProps } from "./core/NodeInspector";
+export { default as NodeEditor } from "./core/NodeEditor";
+export type { NodeEditorProps, NodeDataField } from "./core/NodeEditor";
+export { default as NodeView } from "./core/NodeView";
+export type { NodeViewProps } from "./core/NodeView";
+export { default as ConnectorView } from "./core/ConnectorView";
+export type { ConnectorViewProps } from "./core/ConnectorView";
+export { useViewport, DEFAULT_VIEWPORT } from "./core/useViewport";
+export type { Viewport, UseViewportOptions } from "./core/useViewport";
+export { default as ViewportControls } from "./core/ViewportControls";
+export type { ViewportControlsProps } from "./core/ViewportControls";
+export { default as NodePalette } from "./core/NodePalette";
+export type { NodePaletteProps } from "./core/NodePalette";
+export { useCanvas } from "./core/useCanvas";
+export type { UseCanvasOptions, ConnectingState } from "./core/useCanvas";
+
+/* ── The flowchart preset ───────────────────────────────────────────────────────────────────── */
+
+export type {
+    FlowchartKind, FlowchartNode, FlowchartNodeInput, FlowchartBase,
+    CircleNode, RectangleNode, RectangleVariant, ControlNode, UnionNode, LoopNode, LoopMode, EndNode,
+} from "./flowchart/types";
+export type { CanvasOrientation, FlowDirection, FlowchartContext } from "./flowchart/orientation";
+export { flowOf, FLOW_ROTATION, flowRotation } from "./flowchart/orientation";
+export { flowchartRegistry } from "./flowchart/registry";
+export { flowchartPaletteEntries } from "./flowchart/palette";
+export { flowchartPreset } from "./flowchart/preset";
+export {
+    DEFAULT_PORTS, getNodePorts, getPort, getPortsForNode, getPortForNode, getNodeRotation,
+    buildConnectorPath,
+} from "./flowchart/ports";
+
+/* ── Deprecated aliases ─────────────────────────────────────────────────────────────────────── */
 
 /**
- * Degrees clockwise a shape's ports (and, for "union", its funnel) are rotated from that shape's
- * own authored default. Each rotation-aware shape picks its own meaning for "0" — whichever
- * orientation it was originally drawn in — so this is shape-relative, not a global compass value.
+ * A flowchart node, in either the current `kind` spelling or the legacy `shape` one.
+ *
+ * @deprecated Nodes discriminate on `kind` now. Use `FlowchartNode` for a flowchart node, or
+ * `DiagramNode` for the engine's own generic node.
  */
-export type ShapeRotation = 0 | 90 | 180 | 270;
+export type CanvasNode<TData = unknown> = FlowchartNodeInput<TData>;
+
+/** @deprecated Renamed to `FlowchartKind` — the engine's own kind type is the open `NodeKind`. */
+export type NodeShape = FlowchartKind;
 
 /**
- * @typedef {object} BaseNode
- * @description Fields shared by every node shape.
+ * @deprecated Use `PaletteEntry` from a preset's own node type — this alias is pinned to flowchart
+ * nodes, and accepts the legacy `shape` spelling in `createNode`'s return.
  */
-export interface BaseNode<TData = unknown> {
-    id: NodeId;
-    name: string;
-    position: Point;
-    /** Arbitrary consumer-defined payload carried by the node. */
-    data: TData;
-    isDragging?: boolean;
-    draggable?: boolean;
-    selectable?: boolean;
-    isSelected?: boolean;
-    /** Whether this node's connection points are shown and usable. */
-    connectable?: boolean;
-    deletable?: boolean;
-    width: number;
-    height: number;
-    zIndex?: number;
-}
+export type PaletteEntry<TData = unknown> = CorePaletteEntry<TData, FlowchartNodeInput<TData>>;
 
-export interface CircleNode<TData = unknown> extends BaseNode<TData> {
-    shape: "circle";
-}
+/** @deprecated Renamed to `flowchartPaletteEntries`. */
+export const defaultPaletteEntries = flowchartPaletteEntries as unknown as PaletteEntry[];
 
-export type RectangleVariant = "sharp" | "rounded" | "pill";
+/** A serialized diagram. Its `nodes` accept either the `kind` or the legacy `shape` spelling. */
+export type CanvasDocument<TData = unknown> = CoreCanvasDocument<TData, FlowchartNodeInput<TData>>;
 
-export interface RectangleNode<TData = unknown> extends BaseNode<TData> {
-    shape: "rectangle";
-    variant?: RectangleVariant;
-    /** Overrides the corner radius implied by `variant`, in px. */
-    borderRadius?: number;
-}
+/** Parses and shape-checks a JSON string produced by `exportCanvasToJSON`. */
+export const importCanvasFromJSON = coreImport as <TData = unknown>(json: string) => CanvasDocument<TData>;
 
-/** A branching / decision node, e.g. an "if" — one input, two outputs. */
-export interface ControlNode<TData = unknown> extends BaseNode<TData> {
-    shape: "control";
-    /** Labels for the two outputs, in [truthy, falsy] order. Defaults to ["Yes", "No"]. */
-    branches?: [string, string];
-    /**
-     * Rotates the `in`/`true`/`false` ports from their default (`in` top, `true` right, `false`
-     * bottom). Left unset, Canvas picks this automatically from its `orientation` — set it only to
-     * override that per-node.
-     */
-    rotation?: ShapeRotation;
-}
-
-/** A converge node — multiple inputs, one output. */
-export interface UnionNode<TData = unknown> extends BaseNode<TData> {
-    shape: "union";
-    /** Number of labeled input ports to render. Defaults to 2. */
-    inputs?: number;
-    /**
-     * Rotates the funnel and its `in-a`/`in-b`/`out` ports together from their default (narrows
-     * left→right). Left unset, Canvas picks this automatically from its `orientation` — set it only
-     * to override that per-node.
-     */
-    rotation?: ShapeRotation;
-}
-
-export type LoopMode = "do-while" | "foreach";
-
-export interface LoopNode<TData = unknown> extends BaseNode<TData> {
-    shape: "loop";
-    mode: LoopMode;
-    /**
-     * Rotates the `in`/`out`/`loop-back` ports from their default (`in` top, `out` bottom,
-     * `loop-back` left). Left unset, Canvas picks this automatically from its `orientation` — set it
-     * only to override that per-node.
-     */
-    rotation?: ShapeRotation;
-}
-
-/** A terminal node — one input, no outputs. */
-export interface EndNode<TData = unknown> extends BaseNode<TData> {
-    shape: "end";
-    /**
-     * Rotates the `in` port from its default (top). Left unset, Canvas picks this automatically from
-     * its `orientation` — set it only to override that per-node.
-     */
-    rotation?: ShapeRotation;
-}
-
-export type CanvasNode<TData = unknown> =
-    | CircleNode<TData>
-    | RectangleNode<TData>
-    | ControlNode<TData>
-    | UnionNode<TData>
-    | LoopNode<TData>
-    | EndNode<TData>;
-
-export interface ConnectorEndpoint {
-    nodeId: NodeId;
-    /** Id of a `ConnectionPoint` on that node (see `DEFAULT_PORTS`). */
-    pointId: string;
-}
-
-/**
- * @typedef {object} Connector
- * @description An edge between two (or more) nodes. `destinationPoints` accepts either a single
- * endpoint or an array, so one source can branch into multiple destinations.
- */
-export interface Connector {
-    id: ConnectorId;
-    sourcePoint: ConnectorEndpoint;
-    destinationPoints: ConnectorEndpoint | ConnectorEndpoint[];
-    label?: string;
-    selectable?: boolean;
-    isSelected?: boolean;
-    deletable?: boolean;
-}
-
-/**
- * @typedef {object} PaletteEntry
- * @description One button in `NodePalette` — the floating "add node" panel Canvas renders in edit
- * mode. `Canvas`'s `paletteEntries` prop takes the full list to render (defaulting to
- * `defaultPaletteEntries`), so disabling a built-in shape or injecting a custom one is plain array
- * composition (filter / concat) rather than a separate prop for each.
- */
-export interface PaletteEntry<TData = unknown> {
-    /** Stable identity for the entry — what you filter on to disable a built-in one. */
-    id: string;
-    label: string;
-    icon?: ReactNode;
-    /** Builds the new node when this entry is clicked. `position` is a reasonable content-space landing spot (roughly the visible canvas center); it becomes the node's `position` as-is. */
-    createNode: (position: Point) => CanvasNode<TData>;
-}
-
-export const isBranchingConnector = (connector: Connector): boolean =>
-    Array.isArray(connector.destinationPoints) && connector.destinationPoints.length > 1;
-
-export const destinationList = (connector: Connector): ConnectorEndpoint[] =>
-    Array.isArray(connector.destinationPoints) ? connector.destinationPoints : [connector.destinationPoints];
+// Referenced above only through the aliases; re-stated so `tsc` keeps the imports live.
+export type { CoreCanvasNode, FlowchartNode as _FlowchartNode };

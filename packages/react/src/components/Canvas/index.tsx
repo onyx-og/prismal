@@ -1,43 +1,67 @@
-import { FC, MouseEvent as ReactMouseEvent, PointerEvent as ReactPointerEvent, useRef, useState } from "react";
+import {
+    MouseEvent as ReactMouseEvent, PointerEvent as ReactPointerEvent,
+    useMemo, useRef, useState,
+} from "react";
 import ComponentProps from "../Component";
-import { CanvasNode, Connector, ConnectorId, NodeId, PaletteEntry, Point } from "./types";
-import NodeView from "./Node";
-import ConnectorView from "./Connector";
-import NodeInspector from "./NodeInspector";
-import NodeEditor, { NodeDataField } from "./NodeEditor";
-import ViewportControls from "./ViewportControls";
-import NodePalette from "./NodePalette";
-import { defaultPaletteEntries } from "./palette";
-import { useCanvas } from "./useCanvas";
-import { AutoLayoutOptions, useAutoLayout } from "./layout";
-import { useViewport, Viewport } from "./useViewport";
-import { getPortPosition } from "./geometry";
-import { getPortForNode } from "./ports";
+import {
+    CanvasNode, Connector, ConnectorId, NodeId, NodeInput, NoInfer, PaletteEntry, Point, normalizeNodes,
+} from "./core/types";
+import { NodeRegistry, resolvePort } from "./core/registry";
+import { CanvasPreset } from "./core/preset";
+import { EdgeRouter } from "./core/routing";
+import { AutoLayoutOptions, LayoutStrategy, useAutoLayout } from "./core/layout";
+import { getPortPosition } from "./core/geometry";
+import NodeView from "./core/NodeView";
+import ConnectorView from "./core/ConnectorView";
+import NodeInspector from "./core/NodeInspector";
+import NodeEditor, { NodeDataField } from "./core/NodeEditor";
+import ViewportControls from "./core/ViewportControls";
+import NodePalette from "./core/NodePalette";
+import { useCanvas } from "./core/useCanvas";
+import { useViewport, Viewport } from "./core/useViewport";
+import { flowchartPreset } from "./flowchart/preset";
+import { CanvasOrientation, FlowchartContext } from "./flowchart/orientation";
+import { FlowchartNode } from "./flowchart/types";
 import "./index.scss";
 
-/** Direction the diagram flows in. "portrait" lays out top-to-bottom; "landscape" left-to-right. */
-export type CanvasOrientation = "portrait" | "landscape";
+export type { CanvasOrientation };
 
-export interface CanvasProps<TData = unknown> extends ComponentProps {
-    nodes: CanvasNode<TData>[];
+export interface CanvasProps<
+    TNode extends CanvasNode = FlowchartNode<any>,
+    TCtx = FlowchartContext,
+> extends ComponentProps {
+    nodes: NoInfer<NodeInput<TNode>>[];
     connectors: Connector[];
-    onNodesChange?: (nodes: CanvasNode<TData>[]) => void;
+    onNodesChange?: (nodes: NoInfer<TNode>[]) => void;
     onConnectorsChange?: (connectors: Connector[]) => void;
+    /**
+     * The bundle of registry, router, layout and palette that makes Canvas behave as one kind of
+     * diagram. Defaults to `flowchartPreset` — which is what `Diagram` binds explicitly, so an
+     * unconfigured `<Canvas>` and a `<Diagram>` render identically.
+     */
+    preset?: CanvasPreset<TNode, TCtx>;
+    /** Overrides just the preset's registry — e.g. `mergeRegistry(flowchartRegistry, { note: myKind })`. */
+    registry?: NodeRegistry<TNode, TCtx>;
+    /** Overrides just the preset's edge router. */
+    router?: EdgeRouter<NoInfer<TNode>>;
+    /** The render context handed to every kind callback. Defaults to the preset's. */
+    context?: NoInfer<TCtx>;
     /** Whether shift/ctrl/meta-click adds to the current selection instead of replacing it. Defaults to true. */
     multiSelect?: boolean;
     /**
      * The direction the diagram flows in — "portrait" (top-to-bottom, the default) or "landscape"
-     * (left-to-right). Used as `autoLayout`'s default flow direction (an explicit `direction` in
-     * `autoLayout`'s options still wins), and set as a CSS modifier class for orientation-specific
-     * styling.
+     * (left-to-right).
+     *
+     * @deprecated Flow direction is a flowchart concept, not an engine one — it means nothing to a
+     * netlist. Use it on `Diagram` instead; it stays functional here for now.
      */
     orientation?: CanvasOrientation;
     /**
-     * Automatically arranges nodes into layers that follow the connectors, re-fitting the layout
-     * whenever the canvas resizes. `true` uses the defaults; pass an options object to tune spacing
-     * and flow direction. Off by default so manual node positions are left alone.
+     * Automatically arranges nodes, re-fitting whenever the canvas resizes. `true` uses the preset's
+     * default arrangement; pass an options object to tune it, or a `LayoutStrategy` of your own to
+     * replace it outright. Off by default so manual node positions are left alone.
      */
-    autoLayout?: boolean | AutoLayoutOptions;
+    autoLayout?: boolean | AutoLayoutOptions | LayoutStrategy<NoInfer<TNode>>;
     /**
      * Shows a `NodeInspector` fieldset over the canvas whenever exactly one node is selected, its
      * legend hosting an Edit button that opens `NodeEditor` (a Basic-info tab plus a Data tab built
@@ -47,11 +71,11 @@ export interface CanvasProps<TData = unknown> extends ComponentProps {
     /** Fields rendered on `NodeEditor`'s Data tab. Inferred from the editing node's `data` when omitted. */
     dataFields?: NodeDataField[];
     /**
-     * Entries shown in the floating "add node" palette. Defaults to `defaultPaletteEntries` (the six
-     * built-in shapes) — pass a filtered/extended array to disable a built-in one or inject a custom
-     * one, e.g. `defaultPaletteEntries.filter((e) => e.id !== "loop").concat(myEntry)`.
+     * Entries shown in the floating "add node" palette. Defaults to the preset's — pass a
+     * filtered/extended array to disable a built-in one or inject a custom one, e.g.
+     * `flowchartPaletteEntries.filter((e) => e.id !== "loop").concat(myEntry)`.
      */
-    paletteEntries?: PaletteEntry<TData>[];
+    paletteEntries?: PaletteEntry<any, NoInfer<NodeInput<TNode>>>[];
     /** Shows the floating node palette. Defaults to true when `editable`. */
     showPalette?: boolean;
     /** Whether dragging the empty canvas background (or plain wheel/trackpad scroll) pans the view. Defaults to true. */
@@ -73,9 +97,11 @@ const noop = () => {};
 
 /**
  * @component Canvas
- * @description A node-graph canvas: draggable, selectable shapes (Circle, Rectangle, Control,
- * Union, Loop, End) connected by Connectors, rendered as a single SVG. Fully controlled — Canvas
- * proposes changes through `onNodesChange`/`onConnectorsChange` rather than owning state itself.
+ * @description A node-graph canvas: draggable, selectable nodes connected by Connectors, rendered as
+ * a single SVG. What a node *is* comes from a `CanvasPreset` — Canvas itself knows only positions,
+ * ports and edges — so the same engine drives a flowchart (`Diagram`) and a circuit schematic
+ * (`Schematic`). Left unconfigured it uses `flowchartPreset`. Fully controlled: Canvas proposes
+ * changes through `onNodesChange`/`onConnectorsChange` rather than owning state itself.
  * @example
  * <Canvas
  *   nodes={nodes}
@@ -85,18 +111,24 @@ const noop = () => {};
  *   autoLayout
  * />
  */
-const Canvas: FC<CanvasProps<any>> = (props) => {
+const Canvas = <TNode extends CanvasNode = FlowchartNode<any>, TCtx = FlowchartContext>(
+    props: CanvasProps<TNode, TCtx>,
+) => {
     const {
         "data-id": dataId,
         className, style,
-        nodes, connectors,
+        nodes: nodesProp, connectors,
         onNodesChange, onConnectorsChange,
+        preset = flowchartPreset as unknown as CanvasPreset<TNode, TCtx>,
+        registry: registryProp,
+        router: routerProp,
+        context,
         multiSelect = true,
         orientation = "portrait",
         autoLayout = false,
         editable = true,
         dataFields,
-        paletteEntries = defaultPaletteEntries,
+        paletteEntries,
         showPalette = editable,
         panEnabled = true,
         zoomEnabled = true,
@@ -108,6 +140,19 @@ const Canvas: FC<CanvasProps<any>> = (props) => {
 
     const containerRef = useRef<SVGSVGElement>(null);
     const [editingNodeId, setEditingNodeId] = useState<NodeId | null>(null);
+
+    const registry = registryProp ?? preset.registry;
+    const router = routerProp ?? preset.router;
+    const palette = paletteEntries ?? (preset.paletteEntries as PaletteEntry<any, NodeInput<TNode>>[]);
+
+    // `shape` was the pre-rename spelling of `kind`; rewriting it once here means nothing downstream
+    // — including what goes back out through `onNodesChange` — ever sees the legacy spelling.
+    const nodes = useMemo(() => normalizeNodes<TNode>(nodesProp), [nodesProp]);
+
+    const ctx = useMemo(
+        () => context ?? preset.contextFor?.(orientation) ?? preset.defaultContext,
+        [context, preset, orientation],
+    );
 
     const {
         viewport, lastPanMoved,
@@ -122,24 +167,32 @@ const Canvas: FC<CanvasProps<any>> = (props) => {
         connecting,
         handlePointerDownNode, handlePointerDownPort, handlePointerMove, handlePointerUp,
         handleClickNode, handleClickConnector, clearSelection, handleKeyDown,
-    } = useCanvas(containerRef, { nodes, connectors, onNodesChange, onConnectorsChange, multiSelect, viewport });
+    } = useCanvas<TNode>(containerRef, { nodes, connectors, onNodesChange, onConnectorsChange, multiSelect, viewport });
 
     const orientationDirection = orientation === "landscape" ? "horizontal" : "vertical";
-    useAutoLayout(
+    const layoutStrategy = typeof autoLayout === "function" ? autoLayout : undefined;
+    const layoutOptions: AutoLayoutOptions = typeof autoLayout === "object" ? autoLayout : {};
+    useAutoLayout<TNode>(
         containerRef,
         nodes,
         connectors,
         onNodesChange ?? noop,
-        typeof autoLayout === "object"
-            ? { direction: orientationDirection, ...autoLayout, enabled: true }
-            : { direction: orientationDirection, enabled: autoLayout },
+        {
+            enabled: autoLayout !== false,
+            strategy: layoutStrategy
+                ?? preset.defaultLayout?.({ direction: orientationDirection, ...layoutOptions }),
+            signature: preset.variant,
+        },
     );
 
-    let className_ = `prismal-canvas prismal-canvas-${orientation === "landscape" ? "l" : "p"}`;
+    let className_ = `prismal-canvas prismal-canvas-${preset.variant} prismal-canvas-${orientation === "landscape" ? "l" : "p"}`;
     if (panEnabled) className_ = `${className_} prismal-canvas-pannable`;
     if (className) className_ = `${className_} ${className}`;
 
-    const sortedNodes = [...nodes].sort((a, b) => (a.zIndex ?? 0) - (b.zIndex ?? 0));
+    const sortedNodes = useMemo(
+        () => [...nodes].sort((a, b) => (a.zIndex ?? 0) - (b.zIndex ?? 0)),
+        [nodes],
+    );
 
     const handleAnyPointerMove = (event: ReactPointerEvent<SVGSVGElement>) => {
         handlePointerMove(event);
@@ -164,11 +217,11 @@ const Canvas: FC<CanvasProps<any>> = (props) => {
     const inspectedNode = editable && selectedNodes.length === 1 ? selectedNodes[0] : null;
     const editingNode = editingNodeId ? nodes.find((node) => node.id === editingNodeId) ?? null : null;
 
-    const submitNodeEdit = (updated: CanvasNode<any>) => {
+    const submitNodeEdit = (updated: TNode) => {
         onNodesChange?.(nodes.map((node) => (node.id === updated.id ? updated : node)));
     };
 
-    const handleAddNode = (entry: PaletteEntry<any>) => {
+    const handleAddNode = (entry: PaletteEntry<any, NodeInput<TNode>>) => {
         const rect = containerRef.current?.getBoundingClientRect();
         const centerScreen = rect ? { x: rect.width / 2, y: rect.height / 2 } : { x: 0, y: 0 };
         // Small jitter so repeatedly clicking the same palette entry doesn't stack nodes exactly on top of each other.
@@ -177,10 +230,10 @@ const Canvas: FC<CanvasProps<any>> = (props) => {
             x: (centerScreen.x - viewport.x) / viewport.scale + jitter(),
             y: (centerScreen.y - viewport.y) / viewport.scale + jitter(),
         };
-        const newNode = { ...entry.createNode(position), isSelected: true };
+        const [created] = normalizeNodes<TNode>([entry.createNode(position)]);
         onNodesChange?.([
             ...nodes.map((node) => (node.isSelected ? { ...node, isSelected: false } : node)),
-            newNode,
+            { ...created, isSelected: true },
         ]);
     };
 
@@ -192,18 +245,19 @@ const Canvas: FC<CanvasProps<any>> = (props) => {
         onConnectorsChange?.(connectors.filter((c) => c.id !== connectorId));
     };
 
+    // The in-progress connection is routed through the very same EdgeRouter as a committed one, so
+    // the line you drag is the line you get.
     const connectingSource = connecting ? nodes.find((n) => n.id === connecting.sourceNodeId) : undefined;
-    const connectingPreviewPath = connecting && connectingSource
-        ? (() => {
-            const from = getPortPosition(connectingSource, connecting.sourcePointId, orientationDirection);
-            const fromSide = getPortForNode(connectingSource, connecting.sourcePointId, orientationDirection)?.side;
-            const dx = connecting.currentPoint.x - from.x;
-            const dy = connecting.currentPoint.y - from.y;
-            const c1 = fromSide === "left" || fromSide === "right"
-                ? { x: from.x + dx * 0.5, y: from.y }
-                : { x: from.x, y: from.y + dy * 0.5 };
-            return `M ${from.x} ${from.y} Q ${c1.x} ${c1.y}, ${connecting.currentPoint.x} ${connecting.currentPoint.y}`;
-        })()
+    const connectingPreview = connecting && connectingSource
+        ? router({
+            from: {
+                position: getPortPosition(registry, connectingSource, connecting.sourcePointId, ctx),
+                side: resolvePort(registry, connectingSource, connecting.sourcePointId, ctx)?.side,
+                node: connectingSource,
+            },
+            to: { position: connecting.currentPoint, node: connectingSource },
+            nodes,
+        })
         : null;
 
     return (
@@ -238,13 +292,15 @@ const Canvas: FC<CanvasProps<any>> = (props) => {
                                 key={connector.id}
                                 connector={connector}
                                 nodes={nodes}
-                                flowDirection={orientationDirection}
+                                registry={registry}
+                                ctx={ctx}
+                                router={router}
                                 onClickConnector={handleClickConnector}
                                 dimmed={connecting?.rewire?.connectorId === connector.id}
                             />
                         ))}
-                        {connectingPreviewPath ? (
-                            <path className="prismal-canvas-connector-preview" d={connectingPreviewPath} fill="none" />
+                        {connectingPreview ? (
+                            <path className="prismal-canvas-connector-preview" d={connectingPreview.d} fill="none" />
                         ) : null}
                     </g>
                     <g className="prismal-canvas-nodes">
@@ -252,7 +308,8 @@ const Canvas: FC<CanvasProps<any>> = (props) => {
                             <NodeView
                                 key={node.id}
                                 node={node}
-                                flowDirection={orientationDirection}
+                                registry={registry}
+                                ctx={ctx}
                                 onPointerDownNode={handlePointerDownNode}
                                 onPointerDownPort={handlePointerDownPort}
                                 onClickNode={handleClickNode}
@@ -262,22 +319,28 @@ const Canvas: FC<CanvasProps<any>> = (props) => {
                 </g>
             </svg>
             {showPalette ? (
-                <NodePalette entries={paletteEntries} onAdd={handleAddNode} />
+                <NodePalette entries={palette} onAdd={handleAddNode} />
             ) : null}
             {showZoomControls ? (
                 <ViewportControls scale={viewport.scale} onZoomIn={zoomIn} onZoomOut={zoomOut} onReset={resetView} />
             ) : null}
             {inspectedNode ? (
-                <NodeInspector node={inspectedNode} onEdit={() => setEditingNodeId(inspectedNode.id)} />
+                <NodeInspector
+                    node={inspectedNode}
+                    registry={registry}
+                    ctx={ctx}
+                    onEdit={() => setEditingNodeId(inspectedNode.id)}
+                />
             ) : null}
             {editable ? (
                 <NodeEditor
                     node={editingNode}
                     visible={!!editingNode}
+                    registry={registry}
+                    ctx={ctx}
                     dataFields={dataFields}
                     nodes={nodes}
                     connectors={connectors}
-                    flowDirection={orientationDirection}
                     onClose={() => setEditingNodeId(null)}
                     onSubmit={submitNodeEdit}
                     onAddConnector={addConnector}
@@ -291,20 +354,3 @@ const Canvas: FC<CanvasProps<any>> = (props) => {
 export default Canvas;
 
 export * from "./types";
-export { DEFAULT_PORTS, getNodePorts, getPort } from "./ports";
-export { getPortPosition, getPortLocalPosition, buildConnectorPath, resolveEndpoint } from "./geometry";
-export { autoLayoutNodes, useAutoLayout } from "./layout";
-export type { AutoLayoutOptions, UseAutoLayoutOptions } from "./layout";
-export { exportCanvasToJSON, importCanvasFromJSON, downloadCanvasJSON, CanvasImportError } from "./serialize";
-export type { CanvasDocument } from "./serialize";
-export { default as NodeInspector } from "./NodeInspector";
-export type { NodeInspectorProps } from "./NodeInspector";
-export { default as NodeEditor } from "./NodeEditor";
-export type { NodeEditorProps, NodeDataField } from "./NodeEditor";
-export { useViewport, DEFAULT_VIEWPORT } from "./useViewport";
-export type { Viewport, UseViewportOptions } from "./useViewport";
-export { default as ViewportControls } from "./ViewportControls";
-export type { ViewportControlsProps } from "./ViewportControls";
-export { default as NodePalette } from "./NodePalette";
-export type { NodePaletteProps } from "./NodePalette";
-export { defaultPaletteEntries } from "./palette";

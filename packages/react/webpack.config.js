@@ -51,6 +51,7 @@ const components = {
         buttonGroup: ['./src/components/ButtonGroup/index.scss', './src/styles/theme.scss'],
         icons: ['./src/styles/icons.scss'],
         card: ['./src/components/Card/index.scss', './src/styles/theme.scss'],
+        canvas: ['./src/components/Canvas/index.scss', './src/styles/theme.scss'],
         alert: ['./src/components/Alert/index.scss', './src/styles/theme.scss'],
         list: ['./src/components/List/index.scss', './src/styles/theme.scss'],
         masonry: ['./src/components/Masonry/index.scss', './src/styles/theme.scss'],

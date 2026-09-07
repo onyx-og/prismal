@@ -11,10 +11,10 @@ import { getRandId } from "utils/";
 import { CanvasNode, Connector, ConnectorId, NodeId, Point, destinationList } from "./types";
 import { DEFAULT_VIEWPORT, Viewport } from "./useViewport";
 
-export interface UseCanvasOptions<TData = unknown> {
-    nodes: CanvasNode<TData>[];
+export interface UseCanvasOptions<TNode extends CanvasNode = CanvasNode> {
+    nodes: TNode[];
     connectors: Connector[];
-    onNodesChange?: (nodes: CanvasNode<TData>[]) => void;
+    onNodesChange?: (nodes: TNode[]) => void;
     onConnectorsChange?: (connectors: Connector[]) => void;
     /** Whether shift/ctrl/meta-click adds to the current selection instead of replacing it. Defaults to true. */
     multiSelect?: boolean;
@@ -73,9 +73,9 @@ const DRAG_THRESHOLD_PX = 4;
  * this hook only ever proposes new arrays through `onNodesChange`/`onConnectorsChange`, it holds no
  * node state of its own besides the in-flight drag.
  */
-export const useCanvas = <TData,>(
+export const useCanvas = <TNode extends CanvasNode>(
     containerRef: RefObject<SVGSVGElement | null>,
-    options: UseCanvasOptions<TData>,
+    options: UseCanvasOptions<TNode>,
 ) => {
     const { nodes, connectors, onNodesChange, onConnectorsChange, multiSelect = true, viewport = DEFAULT_VIEWPORT } = options;
     const dragState = useRef<DragState | null>(null);
@@ -95,13 +95,13 @@ export const useCanvas = <TData,>(
         };
     }, [containerRef, viewport]);
 
-    const updateNode = useCallback((nodeId: NodeId, patch: Partial<CanvasNode<TData>>) => {
+    const updateNode = useCallback((nodeId: NodeId, patch: Partial<TNode>) => {
         onNodesChange?.(nodes.map((node) => (
-            node.id === nodeId ? { ...node, ...patch } as CanvasNode<TData> : node
+            node.id === nodeId ? { ...node, ...patch } as TNode : node
         )));
     }, [nodes, onNodesChange]);
 
-    const handlePointerDownNode = useCallback((node: CanvasNode<TData>, event: ReactPointerEvent) => {
+    const handlePointerDownNode = useCallback((node: TNode, event: ReactPointerEvent) => {
         if (node.draggable === false) return;
         const local = toLocalPoint(event.clientX, event.clientY);
         dragState.current = {
@@ -111,10 +111,10 @@ export const useCanvas = <TData,>(
             moved: false,
         };
         (event.target as Element).setPointerCapture?.(event.pointerId);
-        updateNode(node.id, { isDragging: true } as Partial<CanvasNode<TData>>);
+        updateNode(node.id, { isDragging: true } as Partial<TNode>);
     }, [toLocalPoint, updateNode]);
 
-    const handlePointerDownPort = useCallback((node: CanvasNode<TData>, pointId: string, event: ReactPointerEvent) => {
+    const handlePointerDownPort = useCallback((node: TNode, pointId: string, event: ReactPointerEvent) => {
         if (node.connectable === false) return;
         (event.target as Element).setPointerCapture?.(event.pointerId);
         setConnecting({
@@ -135,7 +135,7 @@ export const useCanvas = <TData,>(
             if (currentNode && Math.hypot(position.x - currentNode.position.x, position.y - currentNode.position.y) > DRAG_THRESHOLD_PX) {
                 drag.moved = true;
             }
-            updateNode(drag.nodeId, { position } as Partial<CanvasNode<TData>>);
+            updateNode(drag.nodeId, { position } as Partial<TNode>);
             return;
         }
 
@@ -161,7 +161,7 @@ export const useCanvas = <TData,>(
         if (drag && drag.pointerId === event.pointerId) {
             dragState.current = null;
             lastDragMoved.current = drag.moved;
-            updateNode(drag.nodeId, { isDragging: false } as Partial<CanvasNode<TData>>);
+            updateNode(drag.nodeId, { isDragging: false } as Partial<TNode>);
             return;
         }
 
@@ -204,17 +204,17 @@ export const useCanvas = <TData,>(
         });
     }, [updateNode, findPortAtPoint, connectors, onConnectorsChange]);
 
-    const selectNode = useCallback((node: CanvasNode<TData>, additive: boolean) => {
+    const selectNode = useCallback((node: TNode, additive: boolean) => {
         if (node.selectable === false) return;
         onNodesChange?.(nodes.map((n) => {
-            if (n.id === node.id) return { ...n, isSelected: !n.isSelected } as CanvasNode<TData>;
-            if (!additive && n.isSelected) return { ...n, isSelected: false } as CanvasNode<TData>;
+            if (n.id === node.id) return { ...n, isSelected: !n.isSelected } as TNode;
+            if (!additive && n.isSelected) return { ...n, isSelected: false } as TNode;
             return n;
         }));
         if (!additive) onConnectorsChange?.(connectors.map((c) => (c.isSelected ? { ...c, isSelected: false } : c)));
     }, [nodes, connectors, onNodesChange, onConnectorsChange]);
 
-    const handleClickNode = useCallback((node: CanvasNode<TData>, event: ReactMouseEvent) => {
+    const handleClickNode = useCallback((node: TNode, event: ReactMouseEvent) => {
         if (lastDragMoved.current) {
             lastDragMoved.current = false;
             return;

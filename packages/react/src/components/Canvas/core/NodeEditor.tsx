@@ -6,8 +6,8 @@ import TextInput from "components/Form/TextInput";
 import Select from "components/Form/Select";
 import Button from "components/Button";
 import { getRandId } from "utils/";
-import { CanvasNode, Connector, ConnectorEndpoint, ConnectorId, FlowDirection, destinationList } from "./types";
-import { getPortsForNode } from "./ports";
+import { CanvasNode, Connector, ConnectorEndpoint, ConnectorId, destinationList } from "./types";
+import { NodeFieldDefinition, NodeRegistry, resolveKind, resolvePorts } from "./registry";
 
 export interface NodeDataField {
     /** Key into the node's `data` object. */
@@ -25,55 +25,53 @@ const inferDataFields = (data: unknown): NodeDataField[] => {
         .map(([key, value]) => ({ key, valueType: typeof value === "number" ? "number" : "string" }));
 };
 
-export interface NodeEditorProps<TData = unknown> {
-    node: CanvasNode<TData> | null;
+/** Reads a kind field's current value off a node — its own `get`, else the property of that name. */
+const readField = <TNode extends CanvasNode>(field: NodeFieldDefinition<TNode>, node: TNode) =>
+    field.get?.(node) ?? (node as unknown as Record<string, unknown>)[field.key];
+
+/** Applies a kind field's submitted value to a node — its own `set`, else a plain property write. */
+const writeField = <TNode extends CanvasNode>(field: NodeFieldDefinition<TNode>, node: TNode, raw: string): TNode => {
+    if (field.set) return field.set(node, raw);
+    return { ...node, [field.key]: field.valueType === "number" ? Number(raw) : raw };
+};
+
+export interface NodeEditorProps<TNode extends CanvasNode = CanvasNode, TCtx = unknown> {
+    node: TNode | null;
     visible: boolean;
+    registry: NodeRegistry<TNode, TCtx>;
+    ctx: TCtx;
     /** Fields rendered as TextInputs on the "Data" tab. Inferred from `node.data`'s primitive fields when omitted. */
     dataFields?: NodeDataField[];
     onClose?: () => void;
     /** Called with the updated node whenever the Basic or Data tab is submitted. */
-    onSubmit: (node: CanvasNode<TData>) => void;
+    onSubmit: (node: TNode) => void;
     /**
      * All nodes in the graph, used to populate the "Connections" tab's target-node picker.
      * That tab only renders when `nodes`, `connectors`, `onAddConnector`, and `onRemoveConnector`
      * are all provided — omit any of them to keep NodeEditor to just Basic/Data.
      */
-    nodes?: CanvasNode<TData>[];
+    nodes?: readonly TNode[];
     /** All connectors, used to list the ones touching this node on the "Connections" tab. */
     connectors?: Connector[];
     /** Called with a fully-formed connector when "Add connector" is submitted. */
     onAddConnector?: (connector: Connector) => void;
     onRemoveConnector?: (connectorId: ConnectorId) => void;
-    /** The diagram's flow direction — needed on the "Connections" tab so its port pickers match what's actually rendered on the canvas. Defaults to "vertical". */
-    flowDirection?: FlowDirection;
 }
 
 /**
  * @component NodeEditor
- * @description A standalone Modal editor for a single Canvas node — a "Basic" tab for its name, a
- * "Data" tab exposing its `data` payload as text fields, and (when wired up with `nodes`/
- * `connectors`/`onAddConnector`/`onRemoveConnector`) a "Connections" tab listing the connectors
- * touching this node with controls to add a new one or remove an existing one. Each tab acts
- * independently and the modal stays open after a submit, so any tab can still be edited. Exported
- * on its own so it's reusable outside Canvas (e.g. driven by an external selection list rather than
+ * @description A standalone Modal editor for a single Canvas node — a "Basic" tab for its name plus
+ * whatever extra fields its kind declares, a "Data" tab exposing its `data` payload as text fields,
+ * and (when wired up with `nodes`/`connectors`/`onAddConnector`/`onRemoveConnector`) a "Connections"
+ * tab listing the connectors touching this node with controls to add or remove one. Each tab acts
+ * independently and the modal stays open after a submit, so any tab can still be edited. Exported on
+ * its own so it's reusable outside Canvas (e.g. driven by an external selection list rather than
  * Canvas's built-in NodeInspector).
- * @example
- * <NodeEditor
- *   node={editingNode}
- *   visible={!!editingNode}
- *   nodes={nodes}
- *   connectors={connectors}
- *   onClose={() => setEditingNode(null)}
- *   onSubmit={(updated) => setNodes((prev) => prev.map((n) => (n.id === updated.id ? updated : n)))}
- *   onAddConnector={(c) => setConnectors((prev) => [...prev, c])}
- *   onRemoveConnector={(id) => setConnectors((prev) => prev.filter((c) => c.id !== id))}
- * />
  */
-const NodeEditor = <TData,>(props: NodeEditorProps<TData>) => {
+const NodeEditor = <TNode extends CanvasNode, TCtx>(props: NodeEditorProps<TNode, TCtx>) => {
     const {
-        node, visible, dataFields, onClose, onSubmit,
+        node, visible, registry, ctx, dataFields, onClose, onSubmit,
         nodes, connectors, onAddConnector, onRemoveConnector,
-        flowDirection = "vertical",
     } = props;
 
     const resolvedDataFields = useMemo(
@@ -94,16 +92,25 @@ const NodeEditor = <TData,>(props: NodeEditorProps<TData>) => {
 
     // Reset the add-connector form whenever the node being edited changes underneath it.
     useEffect(() => {
-        setSourcePointId(node ? getPortsForNode(node, flowDirection)[0]?.id ?? "" : "");
+        setSourcePointId(node ? resolvePorts(registry, node, ctx)[0]?.id ?? "" : "");
         setTargetNodeId("");
         setTargetPointId("");
         setConnectorLabel("");
-    }, [node?.id, flowDirection]);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [node?.id, registry, ctx]);
 
     if (!node) return null;
 
+    const kindFields = (resolveKind(registry, node.kind).fields ?? []) as NodeFieldDefinition<TNode>[];
+
     const submitBasic = (formData: { [key: string]: any }) => {
-        onSubmit({ ...node, name: formData.name ?? node.name });
+        let next = { ...node, name: formData.name ?? node.name } as TNode;
+        kindFields.forEach((field) => {
+            const raw = formData[field.key];
+            if (raw === undefined) return;
+            next = writeField(field, next, raw);
+        });
+        onSubmit(next);
     };
 
     const submitData = (formData: { [key: string]: any }) => {
@@ -113,12 +120,12 @@ const NodeEditor = <TData,>(props: NodeEditorProps<TData>) => {
             if (raw === undefined) return;
             nextData[field.key] = field.valueType === "number" ? Number(raw) : raw;
         });
-        onSubmit({ ...node, data: nextData as TData });
+        onSubmit({ ...node, data: nextData } as TNode);
     };
 
-    const sourcePorts = getPortsForNode(node, flowDirection);
+    const sourcePorts = resolvePorts(registry, node, ctx);
     const targetNode = otherNodes.find((n) => n.id === targetNodeId);
-    const targetPorts = targetNode ? getPortsForNode(targetNode, flowDirection) : [];
+    const targetPorts = targetNode ? resolvePorts(registry, targetNode, ctx) : [];
 
     const describeEndpoint = (endpoint: ConnectorEndpoint) => {
         const endpointNode = nodes?.find((n) => n.id === endpoint.nodeId);
@@ -224,7 +231,29 @@ const NodeEditor = <TData,>(props: NodeEditorProps<TData>) => {
                 content={{
                     basic: (
                         <Form name="canvas-node-basic" onSubmit={submitBasic}>
-                            <TextInput name="name" label="Name" value={node.name} required />
+                            {[
+                                <TextInput key="name" name="name" label="Name" value={node.name} required />,
+                                ...kindFields.map((field) => (
+                                field.valueType === "select" ? (
+                                    <Select
+                                        key={field.key}
+                                        name={field.key}
+                                        label={field.label}
+                                        options={(field.options ?? []).map((option) => ({
+                                            value: option.value,
+                                            element: option.label,
+                                            selected: option.value === String(readField(field, node) ?? ""),
+                                        }))}
+                                    />
+                                ) : (
+                                    <TextInput
+                                        key={field.key}
+                                        name={field.key}
+                                        label={field.label}
+                                        value={String(readField(field, node) ?? "")}
+                                    />
+                                ))),
+                            ]}
                         </Form>
                     ),
                     data: resolvedDataFields.length ? (
