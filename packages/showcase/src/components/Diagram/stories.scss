@@ -1,0 +1,25 @@
+.diagram-demo {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 680px;
+}
+
+.diagram-control {
+    font-family: system-ui, sans-serif;
+    font-size: 13px;
+}
+
+.diagram-note {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    font-size: 12px;
+    color: #64748b;
+
+    code {
+        font-size: 11px;
+        padding: 1px 4px;
+        border-radius: 3px;
+        background: #f1f5f9;
+    }
+}
