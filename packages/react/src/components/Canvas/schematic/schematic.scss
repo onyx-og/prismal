@@ -1,3 +1,174 @@
 @use '../../../styles/vars';
 
-// Schematic preset styles land here in phase 2.
+// Symbols are stroked, not filled: a schematic reads as line art, so every part shares one weight
+// and lets the component's own `color` tint only where it sets one.
+.prismal-schematic-symbol {
+    stroke: #334155;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    fill: none;
+
+    @include vars.dark {
+        stroke: #cbd5e1;
+    }
+}
+
+.prismal-schematic-ic {
+    fill: #f8fafc;
+
+    @include vars.dark {
+        fill: #1e293b;
+    }
+}
+
+.prismal-schematic-value {
+    font-family: vars.$font-body;
+    font-size: 10px;
+    fill: var(--prismal-text-muted);
+    pointer-events: none;
+    user-select: none;
+}
+
+.prismal-schematic-net-label {
+    font-family: vars.$font-body;
+    font-size: 9px;
+    letter-spacing: 0.02em;
+    fill: #0ea5e9;
+    pointer-events: none;
+    user-select: none;
+
+    @include vars.dark {
+        fill: #38bdf8;
+    }
+}
+
+.prismal-schematic-polarity {
+    font-family: vars.$font-body;
+    font-size: 11px;
+    fill: var(--prismal-text-muted);
+    pointer-events: none;
+    user-select: none;
+}
+
+// Wires are square-cornered and carry no arrowhead — a net has no direction.
+.prismal-canvas-schematic {
+    .prismal-canvas-connector-path {
+        marker-end: none;
+    }
+}
+
+// BreadboardTable — a fixed physical grid, so it is a plain table: no sorting, no resizing.
+.prismal-breadboard-table {
+    font-family: vars.$font-body;
+    font-size: 11px;
+    color: var(--prismal-text);
+    overflow-x: auto;
+}
+
+.prismal-breadboard-grid {
+    border-collapse: collapse;
+    white-space: nowrap;
+
+    th, td {
+        padding: 1px 5px;
+        text-align: center;
+        font-weight: 400;
+    }
+
+    thead th {
+        color: var(--prismal-text-muted);
+        font-size: 10px;
+        border-bottom: 1px solid var(--prismal-border);
+    }
+
+    tbody th {
+        color: var(--prismal-text-muted);
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+    }
+}
+
+// The centre trough is the one thing a breadboard table must show: columns either side of it are
+// never connected, so it gets real visual width rather than just a gap between letters.
+.prismal-breadboard-trough {
+    width: 10px;
+    border-left: 1px solid var(--prismal-border);
+    border-right: 1px solid var(--prismal-border);
+    background: repeating-linear-gradient(
+        45deg,
+        transparent, transparent 2px,
+        var(--prismal-border) 2px, var(--prismal-border) 3px
+    );
+}
+
+.prismal-breadboard-token {
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+
+.prismal-breadboard-empty {
+    color: var(--prismal-text-muted);
+    opacity: 0.4;
+}
+
+.prismal-breadboard-bus {
+    width: 18px;
+}
+
+.prismal-breadboard-jumpers {
+    margin-top: 16px;
+    border-collapse: collapse;
+
+    caption {
+        text-align: left;
+        font-weight: 600;
+        padding-bottom: 4px;
+    }
+
+    th, td {
+        padding: 2px 8px;
+        text-align: left;
+        font-weight: 400;
+        border-bottom: 1px solid var(--prismal-border);
+    }
+
+    thead th {
+        color: var(--prismal-text-muted);
+        font-size: 10px;
+    }
+}
+
+.prismal-breadboard-swatch {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 6px;
+    border-radius: 2px;
+    vertical-align: middle;
+}
+
+.prismal-breadboard-diagnostics {
+    margin-top: 12px;
+    padding-left: 18px;
+
+    code {
+        font-size: 10px;
+        color: var(--prismal-text-muted);
+    }
+}
+
+.prismal-breadboard-diagnostic-error {
+    color: #dc2626;
+
+    @include vars.dark {
+        color: #f87171;
+    }
+}
+
+.prismal-breadboard-diagnostic-warning {
+    color: #b45309;
+
+    @include vars.dark {
+        color: #fbbf24;
+    }
+}

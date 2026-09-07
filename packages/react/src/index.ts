@@ -54,6 +54,7 @@ import Gallery, { GalleryProps } from "./components/Gallery";
 import Sandbox, { SandboxProps } from "./components/Sandbox";
 import Canvas, { CanvasProps } from "./components/Canvas";
 import Diagram, { DiagramProps } from "./components/Canvas/flowchart";
+import Schematic, { SchematicProps } from "./components/Canvas/schematic";
 import {
     CanvasOrientation, FlowDirection, FlowchartContext,
     CanvasNode, DiagramNode, NodeId, NodeKind, NodeShape, Point, ConnectionPoint, ConnectionPointSide,
@@ -73,6 +74,18 @@ import {
     useViewport, DEFAULT_VIEWPORT, Viewport, UseViewportOptions,
     ViewportControls, ViewportControlsProps,
     NodePalette, NodePaletteProps, defaultPaletteEntries, PaletteEntry,
+    Net, RailPolarity, ComponentPin, PinRole, SchematicKind, SchematicComponent,
+    BreadboardFootprint, SchematicContext, NetlistIssue, pinKey,
+    netToConnectors, netsToConnectors, connectorsToNets, indexNetsByPin, netAtPin, validateNetlist,
+    schematicRegistry, schematicPreset, schematicPaletteEntries, pinsToPorts,
+    BreadboardBank, BreadboardBus, BreadboardSpec, HoleRef, PlacedPin,
+    BreadboardPlacement, BreadboardJumper, RowAssignment,
+    SolverDiagnostic, SolverDiagnosticCode, BreadboardLayout, SolveOptions,
+    BreadboardSolverError, isSolved, solveBreadboard, BreadboardTable, BreadboardTableProps,
+    STANDARD_BREADBOARD, HALF_BREADBOARD, SPIKE_BREADBOARD, bankOf, columnsOf,
+    BreadboardTableOptions, BreadboardToken,
+    breadboardLayoutToMarkdown, breadboardLayoutToJSON, downloadBreadboardJSON,
+    indexTokens, usedRowRange, bankCell,
 } from "./components/Canvas";
 
 import {
@@ -105,8 +118,8 @@ export type { TableProps, TableRefType, CellData };
 export { List, Masonry };
 export { Gallery };
 export type { GalleryProps };
-export { Canvas, Diagram };
-export type { CanvasProps, DiagramProps, CanvasOrientation, FlowDirection, FlowchartContext };
+export { Canvas, Diagram, Schematic };
+export type { CanvasProps, DiagramProps, SchematicProps, CanvasOrientation, FlowDirection, FlowchartContext };
 export type {
     CanvasNode, DiagramNode, NodeId, NodeKind, NodeShape, Point, ConnectionPoint, ConnectionPointSide,
     ShapeRotation, LegacyShapeNode, NodeInput,
@@ -121,6 +134,25 @@ export type {
 export { isBranchingConnector, destinationList };
 export { resolveKind, resolvePort, resolvePorts, resolveRotation, mergeRegistry, registryPaletteEntries };
 export { flowchartRegistry, flowchartPaletteEntries, flowchartPreset };
+export type {
+    Net, RailPolarity, ComponentPin, PinRole, SchematicKind, SchematicComponent,
+    BreadboardFootprint, SchematicContext, NetlistIssue,
+};
+export { pinKey, netToConnectors, netsToConnectors, connectorsToNets, indexNetsByPin, netAtPin, validateNetlist };
+export { schematicRegistry, schematicPreset, schematicPaletteEntries, pinsToPorts };
+export type {
+    BreadboardBank, BreadboardBus, BreadboardSpec, HoleRef, PlacedPin,
+    BreadboardPlacement, BreadboardJumper, RowAssignment,
+    SolverDiagnostic, SolverDiagnosticCode, BreadboardLayout, SolveOptions,
+    BreadboardTableOptions, BreadboardToken,
+};
+export { BreadboardSolverError, isSolved, solveBreadboard, BreadboardTable };
+export type { BreadboardTableProps };
+export { STANDARD_BREADBOARD, HALF_BREADBOARD, SPIKE_BREADBOARD, bankOf, columnsOf };
+export {
+    breadboardLayoutToMarkdown, breadboardLayoutToJSON, downloadBreadboardJSON,
+    indexTokens, usedRowRange, bankCell,
+};
 export { bezierRouter, straightRouter, orthogonalRouter };
 export { layeredLayout, gridLayout, autoLayoutNodes, useAutoLayout };
 export { exportCanvasToJSON, importCanvasFromJSON, downloadCanvasJSON, CanvasImportError };

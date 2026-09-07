@@ -83,6 +83,38 @@ export {
     buildConnectorPath,
 } from "./flowchart/ports";
 
+/* ── The schematic preset ───────────────────────────────────────────────────────────────────── */
+
+export type {
+    Net, RailPolarity, ComponentPin, PinRole, SchematicKind, SchematicComponent,
+    BreadboardFootprint, SchematicContext,
+} from "./schematic/types";
+export { pinKey } from "./schematic/types";
+export type { NetlistIssue } from "./schematic/netlist";
+export {
+    netToConnectors, netsToConnectors, connectorsToNets, indexNetsByPin, netAtPin, validateNetlist,
+} from "./schematic/netlist";
+export { schematicRegistry, pinsToPorts } from "./schematic/registry";
+export { schematicPreset, schematicPaletteEntries } from "./schematic/preset";
+
+export type {
+    BreadboardBank, BreadboardBus, BreadboardSpec, HoleRef, PlacedPin,
+    BreadboardPlacement, BreadboardJumper, RowAssignment,
+    SolverDiagnostic, SolverDiagnosticCode, BreadboardLayout, SolveOptions,
+} from "./schematic/breadboard/types";
+export { BreadboardSolverError, isSolved } from "./schematic/breadboard/types";
+export {
+    STANDARD_BREADBOARD, HALF_BREADBOARD, SPIKE_BREADBOARD, bankOf, columnsOf,
+} from "./schematic/breadboard/spec";
+export { solveBreadboard } from "./schematic/breadboard/solver";
+export { default as BreadboardTable } from "./schematic/breadboard/BreadboardTable";
+export type { BreadboardTableProps } from "./schematic/breadboard/BreadboardTable";
+export type { BreadboardTableOptions, BreadboardToken } from "./schematic/breadboard/table";
+export {
+    breadboardLayoutToMarkdown, breadboardLayoutToJSON, downloadBreadboardJSON,
+    indexTokens, usedRowRange, bankCell,
+} from "./schematic/breadboard/table";
+
 /* ── Deprecated aliases ─────────────────────────────────────────────────────────────────────── */
 
 /**
