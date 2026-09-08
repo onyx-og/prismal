@@ -3,7 +3,7 @@
 .prismal-breadcrumb {
     display: inline-flex;
     align-items: center;
-    background: var(--breadcrumb-bg, #f5f3ff); // Premium theme-curated soft lavender background
+    background: var(--breadcrumb-bg, var(--prismal-surface-raised));
     border-radius: var(--border-radius, 0.5rem);
     box-shadow: var(--box-elevation-primary, none);
     padding: var(--box-padding, 0.75rem 1rem);
@@ -42,7 +42,7 @@
             }
 
             &.link-active {
-                color: var(--dark-color, #212121);
+                color: var(--prismal-text);
                 font-weight: 700;
                 cursor: default;
                 text-decoration: none;
@@ -50,7 +50,7 @@
         }
 
         .prismal-breadcrumb-separator {
-            color: var(--light-grey-color, #CCCCCC);
+            color: var(--prismal-text-muted);
             user-select: none;
             font-size: 0.9rem;
             display: flex;

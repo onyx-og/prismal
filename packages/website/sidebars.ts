@@ -32,6 +32,7 @@ const sidebars: SidebarsConfig = {
       items: [
         'design/core-concepts',
         'design/animations',
+        'design/theming',
       ],
     },
   ],

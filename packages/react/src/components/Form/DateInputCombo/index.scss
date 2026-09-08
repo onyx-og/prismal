@@ -26,11 +26,12 @@
     }
 
     .prismal-input-date-combo-separator {
-        color: vars.$grey-color;
+        color: var(--prismal-text-muted);
     }
 
     input {
-        background-color: white;
+        background-color: var(--prismal-surface);
+        color: var(--prismal-text);
         padding: 0.5rem 1rem;
         font-size: inherit;
         border: none;
@@ -51,7 +52,7 @@
         border-radius: var(--border-radius);
 
         &.prismal-input-default:has(> input) {
-            border: 1px solid #dddddd;
+            border: 1px solid var(--prismal-border);
         }
 
         &.prismal-input-primary:has(> input) {

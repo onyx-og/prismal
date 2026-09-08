@@ -1,0 +1,340 @@
+@use '../../styles/utils';
+@use '../../styles/vars';
+@use '../../styles/animations';
+@use '../../styles/globals';
+
+// A Sheet is a panel pinned to one edge of the viewport, or centred as a
+// dialog. Everything that differs between the five sides is expressed as a
+// starting transform plus which axis carries the panel's size, so the enter
+// animation and the collapse animation are the same two rules everywhere.
+.prismal-sheet {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    // While mounted but not yet (or no longer) open, the sheet must not eat
+    // clicks meant for the page. Re-enabled on `.visible` below.
+    pointer-events: none;
+
+    .sheet-bg {
+        position: absolute;
+        inset: 0;
+        background-color: rgba(0, 0, 0, 40%);
+        opacity: 0;
+        transition: opacity var(--motion-duration-slow) var(--motion-ease-standard);
+    }
+
+    // Carries the panel's size and its enter/collapse animation, and -- unlike
+    // the Card inside it -- never clips, so the edge can hang over the border.
+    .sheet-panel {
+        position: relative;
+        z-index: vars.$zindex-3;
+        display: flex;
+        max-width: 100vw;
+        max-height: 100vh;
+        overflow: visible;
+
+        // The closed state. Both the slide and the fade start here, and the
+        // `.visible` rule below is the only thing that undoes them -- so the
+        // panel always has a real "before" to animate from.
+        //
+        // Sliding with a transform rather than by animating `left`/`width`:
+        // a transform is composited and does not relayout the panel's content
+        // on every frame, and it leaves the size free to be driven separately
+        // by the collapsed state.
+        opacity: 0;
+        transform: var(--sheet-closed-transform, none);
+        transition:
+            opacity var(--motion-duration-slow) var(--motion-ease-standard),
+            transform var(--motion-duration-slow) var(--motion-ease-standard),
+            width var(--motion-duration-slow) var(--motion-ease-standard),
+            height var(--motion-duration-slow) var(--motion-ease-standard);
+    }
+
+    // The Card. Fills the panel and clips its own content, so a collapsed rail
+    // truncates rather than spilling.
+    .sheet-fg {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        height: 100%;
+        min-width: 0;
+        min-height: 0;
+        overflow: hidden;
+        background: var(--prismal-bg-light, var(--prismal-surface-raised));
+        color: var(--prismal-text);
+
+        @include vars.dark {
+            background: var(--prismal-bg-dark, var(--prismal-surface-raised));
+        }
+        @extend %text-nosel;
+    }
+
+    &.visible {
+        pointer-events: auto;
+        z-index: vars.$zindex-4;
+
+        .sheet-bg {
+            opacity: 1;
+        }
+
+        .sheet-panel {
+            opacity: 1;
+            transform: none;
+        }
+    }
+
+    // --- Sides -----------------------------------------------------------
+    // Each side pins the panel to one edge, sizes it on the axis that runs
+    // away from that edge, and slides in from just outside it.
+    &.is-side-left,
+    &.is-side-right {
+        .sheet-panel {
+            width: var(--sheet-size, calc(250px + 10vw));
+            height: 100%;
+        }
+    }
+
+    &.is-side-top,
+    &.is-side-bottom {
+        .sheet-panel {
+            width: 100%;
+            height: var(--sheet-size, 40vh);
+        }
+    }
+
+    &.is-side-left {
+        justify-content: flex-start;
+        .sheet-panel { --sheet-closed-transform: translateX(-100%); }
+    }
+
+    &.is-side-right {
+        justify-content: flex-end;
+        .sheet-panel { --sheet-closed-transform: translateX(100%); }
+    }
+
+    &.is-side-top {
+        align-items: flex-start;
+        .sheet-panel { --sheet-closed-transform: translateY(-100%); }
+    }
+
+    &.is-side-bottom {
+        align-items: flex-end;
+        .sheet-panel { --sheet-closed-transform: translateY(100%); }
+    }
+
+    // The dialog form. Nothing to slide toward, so it scales up in place --
+    // still paired with the same fade.
+    &.is-side-center {
+        justify-content: center;
+        align-items: center;
+
+        .sheet-panel {
+            width: fit-content;
+            height: auto;
+            min-width: 200px;
+            --sheet-closed-transform: scale(0.95);
+        }
+    }
+
+    // --- Collapsed -------------------------------------------------------
+    // Collapsing changes only the size on the sheet's own axis; the slide
+    // transform is untouched, so a sheet can be collapsed while closed and
+    // still animate in correctly.
+    &.is-collapsed {
+        .sheet-bg {
+            // A rail is not modal: it must not dim or swallow clicks on the page.
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        // On the Card, never the panel: the panel has to keep `overflow:
+        // visible` or it would clip the straddling edge back off.
+        .sheet-fg {
+            overflow: hidden;
+        }
+
+        &.is-side-left .sheet-panel,
+        &.is-side-right .sheet-panel {
+            width: var(--sheet-collapsed-size, 3.5rem);
+        }
+
+        &.is-side-top .sheet-panel,
+        &.is-side-bottom .sheet-panel {
+            height: var(--sheet-collapsed-size, 3.5rem);
+        }
+
+        .sheet-collapse-toggle {
+            justify-content: center;
+        }
+
+        // Header and footer collapse with the panel rather than keeping their
+        // expanded layout and being clipped: they centre their contents, drop
+        // padding on the constrained axis, and let anything too wide truncate.
+        .sheet-header,
+        .sheet-footer {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.25rem;
+            text-align: center;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        &.is-side-left,
+        &.is-side-right {
+            .sheet-header,
+            .sheet-footer {
+                flex-direction: column;
+                padding-left: 0;
+                padding-right: 0;
+            }
+        }
+
+        &.is-side-top,
+        &.is-side-bottom {
+            .sheet-header,
+            .sheet-footer {
+                flex-direction: row;
+                padding-top: 0;
+                padding-bottom: 0;
+            }
+        }
+    }
+
+    // --- Slots -----------------------------------------------------------
+    .sheet-header,
+    .sheet-content,
+    .sheet-footer {
+        min-width: 0;
+        min-height: 0;
+    }
+
+    .sheet-content {
+        position: relative;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        overflow: auto;
+    }
+
+    .sheet-collapse-toggle {
+        display: flex;
+        flex: 0 0 auto;
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    // --- Edge ------------------------------------------------------------
+    // A sibling of the Card, positioned against the non-clipping .sheet-panel,
+    // so it can hang over the panel's outer border (see the per-side rules).
+    .sheet-edge {
+        position: absolute;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1;
+        // The strip spans the panel's full length, and in a collapsed rail it
+        // covers a third of the width -- enough to sit on top of the menu
+        // glyphs and swallow their hover. It only claims pointer events when
+        // there is actually a drag to start; the handle re-enables its own.
+        pointer-events: none;
+
+        &.is-draggable {
+            pointer-events: auto;
+            // The drag is tracked on the window, so the browser's own touch
+            // panning must not claim the gesture first.
+            touch-action: none;
+        }
+    }
+
+    .sheet-edge-handle {
+        cursor: pointer;
+        pointer-events: auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    // Centred *on* the panel's outer border rather than tucked inside it: the
+    // strip is pulled out by half its thickness, so the handle straddles the
+    // edge instead of sitting behind it. This is only possible because the edge
+    // is a sibling of the Card -- inside it, the overhanging half would be
+    // clipped away.
+    &.is-side-left .sheet-edge,
+    &.is-side-right .sheet-edge {
+        top: 0;
+        bottom: 0;
+        width: 1.5rem;
+    }
+    &.is-side-left .sheet-edge { right: 0; transform: translateX(50%); }
+    &.is-side-right .sheet-edge { left: 0; transform: translateX(-50%); }
+    &.is-side-right .sheet-collapse-toggle { justify-content: flex-start; }
+
+    &.is-side-top .sheet-edge,
+    &.is-side-bottom .sheet-edge {
+        left: 0;
+        right: 0;
+        height: 1.5rem;
+    }
+    &.is-side-top .sheet-edge { bottom: 0; transform: translateY(50%); }
+    &.is-side-bottom .sheet-edge { top: 0; transform: translateY(-50%); }
+
+    &.is-side-top .sheet-edge.is-draggable,
+    &.is-side-bottom .sheet-edge.is-draggable {
+        cursor: ns-resize;
+    }
+    &.is-side-left .sheet-edge.is-draggable,
+    &.is-side-right .sheet-edge.is-draggable {
+        cursor: ew-resize;
+    }
+
+    // --- Static ----------------------------------------------------------
+    // Part of the layout instead of floating over it, so everything that makes
+    // the sheet an overlay is dropped: fixed positioning, the stacking context,
+    // the backdrop and the slide. Only the collapse still animates.
+    &.is-static {
+        position: relative;
+        inset: auto;
+        pointer-events: auto;
+        width: auto;
+        height: 100%;
+
+        .sheet-bg {
+            display: none;
+        }
+
+        .sheet-panel {
+            opacity: 1;
+            transform: none;
+            z-index: auto;
+            flex: 0 0 auto;
+        }
+
+        &.is-side-top,
+        &.is-side-bottom {
+            height: auto;
+            width: 100%;
+        }
+    }
+}
+
+// On small screens there is no room beside the page for a left or right sheet,
+// so it takes the full width. A collapsed one still narrows to its rail rather
+// than covering everything.
+@include utils.mq_max(sm) {
+    .prismal-sheet:not(.is-static) {
+        &.is-side-left .sheet-panel,
+        &.is-side-right .sheet-panel {
+            width: 100vw;
+        }
+
+        &.is-collapsed {
+            &.is-side-left .sheet-panel,
+            &.is-side-right .sheet-panel {
+                width: var(--sheet-collapsed-size, 3.5rem);
+            }
+        }
+    }
+}

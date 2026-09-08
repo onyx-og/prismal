@@ -2,7 +2,7 @@
 
 > `const` **Sidebar**: `FC`\<`SidebarProps`\>
 
-Defined in: [components/Sidebar/index.tsx:35](https://github.com/onyx-og/prismal/blob/17254afab57ba6cf30b0e7f50b84dce8aff4426c/packages/react/src/components/Sidebar/index.tsx#L35)
+Defined in: [packages/react/src/components/Sidebar/index.tsx:82](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Sidebar/index.tsx#L82)
 
 ## Component
 
@@ -10,7 +10,12 @@ Sidebar
 
 ## Description
 
-A sidebar component that slides in from the side, built on top of the Modal component.
+A panel attached to an edge of the screen, as an overlay or as a
+static part of the layout, with an expanded and a collapsed (icon rail) form.
+
+Sidebar is the edge-attached form of [Sheet](Sheet.md) -- kept as its own component
+because `closeSidebar`/`width`/`collapsedWidth` are the established API, but the
+behaviour all lives in Sheet.
 
 ## Param
 
@@ -22,10 +27,17 @@ The component props.
 
 The rendered Sidebar component.
 
-## Example
+## Examples
 
 ```ts
 <Sidebar visible={true} closeSidebar={() => {}}>
   <p>Sidebar content.</p>
+</Sidebar>
+```
+
+```ts
+// Static rail on the right, collapsible by dragging its edge
+<Sidebar mode="static" side="right" dragEdge handle collapsed={c} toggleCollapsed={t}>
+  <Menu data={items} />
 </Sidebar>
 ```

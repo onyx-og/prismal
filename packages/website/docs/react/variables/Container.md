@@ -2,7 +2,7 @@
 
 > `const` **Container**: `FC`\<`ContainerProps`\>
 
-Defined in: [components/Container/index.tsx:57](https://github.com/onyx-og/prismal/blob/17254afab57ba6cf30b0e7f50b84dce8aff4426c/packages/react/src/components/Container/index.tsx#L57)
+Defined in: [packages/react/src/components/Container/index.tsx:59](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Container/index.tsx#L59)
 
 ## Component
 

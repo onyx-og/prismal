@@ -1,4 +1,4 @@
-import { useState, useCallback, FC, ReactElement } from 'react';
+import { useState, useCallback, useMemo, useRef, FC, ReactElement } from 'react';
 import Sidebar, { SidebarProps } from 'components/Sidebar';
 
 /**
@@ -101,18 +101,39 @@ const useSidebar = (
     // still drive the collapsed form itself by passing them explicitly.
     const isStatic = config?.mode === 'static';
 
-    const _Sidebar: FC<SidebarProps> = ( props ): ReactElement => <Sidebar
-        areaId={config?.areaId}
-        mode={config?.mode}
-        collapsed={collapsed}
-        collapsible={config?.collapsible}
-        toggleCollapsed={toggleCollapsed}
-        {...props}
-        // A static sidebar is always on screen and has nothing to close, so
-        // the open/close state is not applied to it.
-        visible={isStatic ? true : state}
-        closeSidebar={isStatic ? undefined : close}
-    />
+    // The values the wrapper injects, read through a ref so the wrapper's own
+    // identity can stay fixed. Written during render: the consumer re-renders
+    // whenever `state` or `collapsed` changes, so the wrapper re-renders with
+    // it and reads the fresh values from here.
+    const latest = useRef({ state, collapsed, close, toggleCollapsed, isStatic, config });
+    latest.current = { state, collapsed, close, toggleCollapsed, isStatic, config };
+
+    /**
+     * Created once.
+     *
+     * Defining the wrapper inline gave it a new function identity on every
+     * render, and React treats a new component type as a different component:
+     * the whole sidebar subtree was torn down and remounted on every state
+     * change. That remount is what broke the animation -- useTransitionState
+     * re-initialised with `visible` already true, so the open state was painted
+     * on the very first frame with no closed state to transition from, and on
+     * close the tree unmounted instantly instead of playing the exit.
+     */
+    const _Sidebar = useMemo<FC<SidebarProps>>(() => (props): ReactElement => {
+        const { state, collapsed, close, toggleCollapsed, isStatic, config } = latest.current;
+        return <Sidebar
+            areaId={config?.areaId}
+            mode={config?.mode}
+            collapsed={collapsed}
+            collapsible={config?.collapsible}
+            toggleCollapsed={toggleCollapsed}
+            {...props}
+            // A static sidebar is always on screen and has nothing to close, so
+            // the open/close state is not applied to it.
+            visible={isStatic ? true : state}
+            closeSidebar={isStatic ? undefined : close}
+        />;
+    }, []);
 
     return { Sidebar: _Sidebar, state, open, close, collapsed, collapse, expand, toggleCollapsed }
 }

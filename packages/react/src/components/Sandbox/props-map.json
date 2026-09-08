@@ -118,6 +118,17 @@
         "description": "The type of custom cursor to display within the container."
       },
       {
+        "name": "type",
+        "type": "\"div\" | \"section\" | undefined",
+        "controlType": "select",
+        "isOptional": true,
+        "options": [
+          "div",
+          "section"
+        ],
+        "description": "The HTML element the container renders as."
+      },
+      {
         "name": "elevation",
         "type": "Elevation | undefined",
         "controlType": "number",
@@ -467,10 +478,11 @@
       },
       {
         "name": "size",
-        "type": "\"sm\" | \"md\" | \"lg\" | undefined",
+        "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | undefined",
         "controlType": "select",
         "isOptional": true,
         "options": [
+          "xs",
           "sm",
           "md",
           "lg"
@@ -1990,6 +2002,652 @@
       }
     ]
   },
+  "DateInput": {
+    "displayName": "DateInput",
+    "props": [
+      {
+        "name": "min",
+        "type": "string | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "The earliest selectable date, in YYYY-MM-DD format."
+      },
+      {
+        "name": "max",
+        "type": "string | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "The latest selectable date, in YYYY-MM-DD format."
+      },
+      {
+        "name": "value",
+        "type": "string | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "The initial value of the input, in YYYY-MM-DD format."
+      },
+      {
+        "name": "after",
+        "type": "ReactNode",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "Element to display after the input."
+      },
+      {
+        "name": "before",
+        "type": "ReactNode",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "Element to display before the input."
+      },
+      {
+        "name": "type",
+        "type": "\"default\" | \"primary\" | undefined",
+        "controlType": "select",
+        "isOptional": true,
+        "options": [
+          "default",
+          "primary"
+        ],
+        "description": "The visual style of the input."
+      },
+      {
+        "name": "id",
+        "type": "string | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "The ID of the input element."
+      },
+      {
+        "name": "name",
+        "type": "string | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "The name of the input element."
+      },
+      {
+        "name": "label",
+        "type": "string | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "The label text for the input."
+      },
+      {
+        "name": "labelClass",
+        "type": "string | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "Additional CSS class for the label."
+      },
+      {
+        "name": "labelSeparator",
+        "type": "string | null | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "Separator character to display after the label."
+      },
+      {
+        "name": "labelPosition",
+        "type": "\"after\" | \"before\" | undefined",
+        "controlType": "select",
+        "isOptional": true,
+        "options": [
+          "after",
+          "before"
+        ],
+        "description": "The position of the label relative to the input."
+      },
+      {
+        "name": "placeholder",
+        "type": "ReactNode",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "Placeholder text or element."
+      },
+      {
+        "name": "title",
+        "type": "string | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "The title attribute for the input."
+      },
+      {
+        "name": "inline",
+        "type": "boolean | undefined",
+        "controlType": "boolean",
+        "isOptional": true,
+        "description": "If true, the input is displayed inline."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean | undefined",
+        "controlType": "boolean",
+        "isOptional": true,
+        "description": "If true, the input is disabled."
+      },
+      {
+        "name": "required",
+        "type": "boolean | undefined",
+        "controlType": "boolean",
+        "isOptional": true,
+        "description": "If true, the input is required."
+      },
+      {
+        "name": "readOnly",
+        "type": "boolean | undefined",
+        "controlType": "boolean",
+        "isOptional": true,
+        "description": "If true, the input is read-only."
+      },
+      {
+        "name": "gridPlacement",
+        "type": "{ column?: GridColumn | undefined; row?: GridRow | undefined; } | GridArea | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "Defines the grid placement for the input."
+      },
+      {
+        "name": "elevation",
+        "type": "Elevation | undefined",
+        "controlType": "number",
+        "isOptional": true,
+        "options": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "description": "The elevation level for box-shadow effects."
+      },
+      {
+        "name": "borderRadius",
+        "type": "BorderRadius | undefined",
+        "controlType": "select",
+        "isOptional": true,
+        "options": [
+          "none",
+          "xs",
+          "sm",
+          "md",
+          "lg",
+          "xl",
+          "full"
+        ],
+        "description": "The border radius of the component."
+      },
+      {
+        "name": "accent",
+        "type": "string | undefined",
+        "controlType": "color",
+        "isOptional": true,
+        "description": ""
+      },
+      {
+        "name": "accentLight",
+        "type": "string | undefined",
+        "controlType": "color",
+        "isOptional": true,
+        "description": ""
+      },
+      {
+        "name": "accentDark",
+        "type": "string | undefined",
+        "controlType": "color",
+        "isOptional": true,
+        "description": ""
+      }
+    ]
+  },
+  "DateInputCombo": {
+    "displayName": "DateInputCombo",
+    "props": [
+      {
+        "name": "min",
+        "type": "string | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "The earliest selectable date, in YYYY-MM-DD format."
+      },
+      {
+        "name": "max",
+        "type": "string | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "The latest selectable date, in YYYY-MM-DD format."
+      },
+      {
+        "name": "value",
+        "type": "DateRange | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "The initial value of the interval."
+      },
+      {
+        "name": "fromLabel",
+        "type": "string | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "The accessible label for the start date field."
+      },
+      {
+        "name": "toLabel",
+        "type": "string | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "The accessible label for the end date field."
+      },
+      {
+        "name": "separator",
+        "type": "ReactNode",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "Element displayed between the two date fields."
+      },
+      {
+        "name": "type",
+        "type": "\"default\" | \"primary\" | undefined",
+        "controlType": "select",
+        "isOptional": true,
+        "options": [
+          "default",
+          "primary"
+        ],
+        "description": "The visual style of the inputs."
+      },
+      {
+        "name": "id",
+        "type": "string | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "The ID of the input element."
+      },
+      {
+        "name": "name",
+        "type": "string | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "The name of the input element."
+      },
+      {
+        "name": "label",
+        "type": "string | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "The label text for the input."
+      },
+      {
+        "name": "labelClass",
+        "type": "string | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "Additional CSS class for the label."
+      },
+      {
+        "name": "labelSeparator",
+        "type": "string | null | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "Separator character to display after the label."
+      },
+      {
+        "name": "labelPosition",
+        "type": "\"after\" | \"before\" | undefined",
+        "controlType": "select",
+        "isOptional": true,
+        "options": [
+          "after",
+          "before"
+        ],
+        "description": "The position of the label relative to the input."
+      },
+      {
+        "name": "title",
+        "type": "string | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "The title attribute for the input."
+      },
+      {
+        "name": "inline",
+        "type": "boolean | undefined",
+        "controlType": "boolean",
+        "isOptional": true,
+        "description": "If true, the input is displayed inline."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean | undefined",
+        "controlType": "boolean",
+        "isOptional": true,
+        "description": "If true, the input is disabled."
+      },
+      {
+        "name": "required",
+        "type": "boolean | undefined",
+        "controlType": "boolean",
+        "isOptional": true,
+        "description": "If true, the input is required."
+      },
+      {
+        "name": "readOnly",
+        "type": "boolean | undefined",
+        "controlType": "boolean",
+        "isOptional": true,
+        "description": "If true, the input is read-only."
+      },
+      {
+        "name": "gridPlacement",
+        "type": "{ column?: GridColumn | undefined; row?: GridRow | undefined; } | GridArea | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "Defines the grid placement for the input."
+      },
+      {
+        "name": "elevation",
+        "type": "Elevation | undefined",
+        "controlType": "number",
+        "isOptional": true,
+        "options": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "description": "The elevation level for box-shadow effects."
+      },
+      {
+        "name": "borderRadius",
+        "type": "BorderRadius | undefined",
+        "controlType": "select",
+        "isOptional": true,
+        "options": [
+          "none",
+          "xs",
+          "sm",
+          "md",
+          "lg",
+          "xl",
+          "full"
+        ],
+        "description": "The border radius of the component."
+      },
+      {
+        "name": "accent",
+        "type": "string | undefined",
+        "controlType": "color",
+        "isOptional": true,
+        "description": ""
+      },
+      {
+        "name": "accentLight",
+        "type": "string | undefined",
+        "controlType": "color",
+        "isOptional": true,
+        "description": ""
+      },
+      {
+        "name": "accentDark",
+        "type": "string | undefined",
+        "controlType": "color",
+        "isOptional": true,
+        "description": ""
+      }
+    ]
+  },
+  "Textarea": {
+    "displayName": "Textarea",
+    "props": [
+      {
+        "name": "rows",
+        "type": "number | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "The number of visible text lines."
+      },
+      {
+        "name": "cols",
+        "type": "number | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "The visible width, in average character widths."
+      },
+      {
+        "name": "maxLength",
+        "type": "number | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "The maximum number of characters allowed."
+      },
+      {
+        "name": "showLength",
+        "type": "boolean | undefined",
+        "controlType": "boolean",
+        "isOptional": true,
+        "description": "If true, shows a live character counter (paired with `maxLength` when set). Defaults to false."
+      },
+      {
+        "name": "resize",
+        "type": "\"none\" | \"horizontal\" | \"vertical\" | \"both\" | undefined",
+        "controlType": "select",
+        "isOptional": true,
+        "options": [
+          "none",
+          "horizontal",
+          "vertical",
+          "both"
+        ],
+        "description": "Controls whether/how the textarea can be resized by the user."
+      },
+      {
+        "name": "autogrow",
+        "type": "boolean | undefined",
+        "controlType": "boolean",
+        "isOptional": true,
+        "description": "If true, the textarea automatically grows its height to fit its content. Defaults to true."
+      },
+      {
+        "name": "type",
+        "type": "\"default\" | \"primary\" | undefined",
+        "controlType": "select",
+        "isOptional": true,
+        "options": [
+          "default",
+          "primary"
+        ],
+        "description": "The visual style of the input."
+      },
+      {
+        "name": "placeholder",
+        "type": "string | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "Placeholder text for the textarea."
+      },
+      {
+        "name": "header",
+        "type": "ReactNode",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "Content rendered above the textarea."
+      },
+      {
+        "name": "headerClass",
+        "type": "string | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "Additional CSS class for the header."
+      },
+      {
+        "name": "footer",
+        "type": "ReactNode",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "Content rendered below the textarea."
+      },
+      {
+        "name": "footerClass",
+        "type": "string | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "Additional CSS class for the footer."
+      },
+      {
+        "name": "legend",
+        "type": "ReactNode",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "The legend content. When provided, the component renders as a `<fieldset>`."
+      },
+      {
+        "name": "id",
+        "type": "string | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "The ID of the input element."
+      },
+      {
+        "name": "name",
+        "type": "string | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "The name of the input element."
+      },
+      {
+        "name": "label",
+        "type": "string | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "The label text for the input."
+      },
+      {
+        "name": "labelClass",
+        "type": "string | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "Additional CSS class for the label."
+      },
+      {
+        "name": "labelSeparator",
+        "type": "string | null | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "Separator character to display after the label."
+      },
+      {
+        "name": "labelPosition",
+        "type": "\"after\" | \"before\" | undefined",
+        "controlType": "select",
+        "isOptional": true,
+        "options": [
+          "after",
+          "before"
+        ],
+        "description": "The position of the label relative to the input."
+      },
+      {
+        "name": "title",
+        "type": "string | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "The title attribute for the input."
+      },
+      {
+        "name": "inline",
+        "type": "boolean | undefined",
+        "controlType": "boolean",
+        "isOptional": true,
+        "description": "If true, the input is displayed inline."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean | undefined",
+        "controlType": "boolean",
+        "isOptional": true,
+        "description": "If true, the input is disabled."
+      },
+      {
+        "name": "required",
+        "type": "boolean | undefined",
+        "controlType": "boolean",
+        "isOptional": true,
+        "description": "If true, the input is required."
+      },
+      {
+        "name": "readOnly",
+        "type": "boolean | undefined",
+        "controlType": "boolean",
+        "isOptional": true,
+        "description": "If true, the input is read-only."
+      },
+      {
+        "name": "value",
+        "type": "string | number | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "The value of the input."
+      },
+      {
+        "name": "gridPlacement",
+        "type": "{ column?: GridColumn | undefined; row?: GridRow | undefined; } | GridArea | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "Defines the grid placement for the input."
+      },
+      {
+        "name": "elevation",
+        "type": "Elevation | undefined",
+        "controlType": "number",
+        "isOptional": true,
+        "options": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "description": "The elevation level for box-shadow effects."
+      },
+      {
+        "name": "borderRadius",
+        "type": "BorderRadius | undefined",
+        "controlType": "select",
+        "isOptional": true,
+        "options": [
+          "none",
+          "xs",
+          "sm",
+          "md",
+          "lg",
+          "xl",
+          "full"
+        ],
+        "description": "The border radius of the component."
+      },
+      {
+        "name": "accent",
+        "type": "string | undefined",
+        "controlType": "color",
+        "isOptional": true,
+        "description": ""
+      },
+      {
+        "name": "accentLight",
+        "type": "string | undefined",
+        "controlType": "color",
+        "isOptional": true,
+        "description": ""
+      },
+      {
+        "name": "accentDark",
+        "type": "string | undefined",
+        "controlType": "color",
+        "isOptional": true,
+        "description": ""
+      }
+    ]
+  },
   "Marquee": {
     "displayName": "Marquee",
     "props": [
@@ -2009,10 +2667,10 @@
       },
       {
         "name": "speed",
-        "type": "number | undefined",
+        "type": "number | Partial<Record<Breakpoint, number>> | undefined",
         "controlType": "string",
         "isOptional": true,
-        "description": "A decimal from 0 to 1 representing the scroll speed."
+        "description": "A decimal from 0 to 1 representing the scroll speed, either a single value or a per-breakpoint map."
       },
       {
         "name": "elevation",
@@ -2233,7 +2891,7 @@
         "type": "ReactNode",
         "controlType": "string",
         "isOptional": true,
-        "description": ""
+        "description": "The item's label. Truncated with an ellipsis when space runs out."
       },
       {
         "name": "children",
@@ -2245,6 +2903,189 @@
       {
         "name": "icon",
         "type": "ReactNode",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "An explicit icon element, taking precedence over `iconName`."
+      },
+      {
+        "name": "iconName",
+        "type": "string | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "Name of an icon from the icon font, used when `icon` is not given."
+      },
+      {
+        "name": "title",
+        "type": "string | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "Text used for the hover hint and for the initials fallback. Defaults to\r\nthe plain text of `label`; provide it when the label is not plain text."
+      },
+      {
+        "name": "iconOnly",
+        "type": "boolean | undefined",
+        "controlType": "boolean",
+        "isOptional": true,
+        "description": "Forces icon-only rendering. When omitted, the item renders icon-only if\r\nit sits inside a collapsed Sheet (Sidebar)."
+      }
+    ]
+  },
+  "Card": {
+    "displayName": "Card",
+    "props": [
+      {
+        "name": "header",
+        "type": "ReactNode",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "The content for the card's header section."
+      },
+      {
+        "name": "headerClass",
+        "type": "string | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "Additional CSS class for the header."
+      },
+      {
+        "name": "footer",
+        "type": "ReactNode",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "The content for the card's footer section."
+      },
+      {
+        "name": "footerClass",
+        "type": "string | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "Additional CSS class for the footer."
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "The main content of the card (body)."
+      },
+      {
+        "name": "bodyClass",
+        "type": "string | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "Additional CSS class for the body."
+      },
+      {
+        "name": "orientation",
+        "type": "\"horizontal\" | \"vertical\" | undefined",
+        "controlType": "select",
+        "isOptional": true,
+        "options": [
+          "horizontal",
+          "vertical"
+        ],
+        "description": "The orientation of the card layout."
+      },
+      {
+        "name": "padding",
+        "type": "\"none\" | \"xs\" | \"s\" | \"m\" | \"l\" | undefined",
+        "controlType": "select",
+        "isOptional": true,
+        "options": [
+          "none",
+          "xs",
+          "s",
+          "m",
+          "l"
+        ],
+        "description": "The padding size for the card content."
+      },
+      {
+        "name": "type",
+        "type": "\"container\" | \"fieldset\" | undefined",
+        "controlType": "select",
+        "isOptional": true,
+        "options": [
+          "container",
+          "fieldset"
+        ],
+        "description": "The semantic element the card renders as."
+      },
+      {
+        "name": "legend",
+        "type": "ReactNode",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "The legend content, rendered when `type` is \"fieldset\"."
+      },
+      {
+        "name": "elevation",
+        "type": "Elevation | undefined",
+        "controlType": "number",
+        "isOptional": true,
+        "options": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "description": "The elevation level for box-shadow effects."
+      },
+      {
+        "name": "borderRadius",
+        "type": "BorderRadius | undefined",
+        "controlType": "select",
+        "isOptional": true,
+        "options": [
+          "none",
+          "xs",
+          "sm",
+          "md",
+          "lg",
+          "xl",
+          "full"
+        ],
+        "description": "The border radius of the component."
+      },
+      {
+        "name": "accent",
+        "type": "string | undefined",
+        "controlType": "color",
+        "isOptional": true,
+        "description": ""
+      },
+      {
+        "name": "accentLight",
+        "type": "string | undefined",
+        "controlType": "color",
+        "isOptional": true,
+        "description": ""
+      },
+      {
+        "name": "accentDark",
+        "type": "string | undefined",
+        "controlType": "color",
+        "isOptional": true,
+        "description": ""
+      },
+      {
+        "name": "bg",
+        "type": "string | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": ""
+      },
+      {
+        "name": "bgLight",
+        "type": "string | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": ""
+      },
+      {
+        "name": "bgDark",
+        "type": "string | undefined",
         "controlType": "string",
         "isOptional": true,
         "description": ""
@@ -2290,7 +3131,7 @@
         "type": "ReactElement<unknown, string | JSXElementConstructor<any>>[] | undefined",
         "controlType": "string",
         "isOptional": true,
-        "description": "Optional React elements rendered within the ActionBar."
+        "description": "Optional React elements rendered within the ActionBar. Each child may carry its own `position` prop to override `defaultPosition`."
       },
       {
         "name": "defaultPosition",
@@ -2310,6 +3151,13 @@
         "controlType": "string",
         "isOptional": true,
         "description": "Optional DOM id where modals/portals should render."
+      },
+      {
+        "name": "useAlt",
+        "type": "boolean | undefined",
+        "controlType": "boolean",
+        "isOptional": true,
+        "description": "When false, disables the automatic item/section \"alt\" swapping that responds to available width; items render statically. Defaults to true."
       },
       {
         "name": "sectionAlt",
@@ -2413,6 +3261,13 @@
         "controlType": "string",
         "isOptional": true,
         "description": "Optional configuration for an alternate section button."
+      },
+      {
+        "name": "useAlt",
+        "type": "boolean | undefined",
+        "controlType": "boolean",
+        "isOptional": true,
+        "description": "When false, disables the automatic item/section \"alt\" swapping. Defaults to true."
       }
     ]
   },
@@ -2521,6 +3376,30 @@
     "displayName": "Sidebar",
     "props": [
       {
+        "name": "side",
+        "type": "SidebarSide | undefined",
+        "controlType": "select",
+        "isOptional": true,
+        "options": [
+          "left",
+          "right",
+          "top",
+          "bottom"
+        ],
+        "description": "Which edge the sidebar is attached to. Defaults to `left`."
+      },
+      {
+        "name": "mode",
+        "type": "\"overlay\" | \"static\" | undefined",
+        "controlType": "select",
+        "isOptional": true,
+        "options": [
+          "overlay",
+          "static"
+        ],
+        "description": "How the sidebar occupies the page.\r\n- `overlay` (default): floats over the page behind a backdrop, sliding in\r\n  and out with `visible`.\r\n- `static`: rendered inline as part of the layout, always on screen."
+      },
+      {
         "name": "areaId",
         "type": "string | undefined",
         "controlType": "string",
@@ -2553,7 +3432,56 @@
         "type": "boolean | undefined",
         "controlType": "boolean",
         "isOptional": true,
-        "description": "Controls the visibility of the sidebar."
+        "description": "Controls the visibility of the sidebar. Ignored in `static` mode."
+      },
+      {
+        "name": "collapsed",
+        "type": "boolean | undefined",
+        "controlType": "boolean",
+        "isOptional": true,
+        "description": "Renders the sidebar collapsed: a rail (left/right) or bar (top/bottom)\r\nthat stays on screen but only has room for icons. Content is told about\r\nthis through the sheet context, so Menu items switch to icon-only."
+      },
+      {
+        "name": "collapsible",
+        "type": "boolean | undefined",
+        "controlType": "boolean",
+        "isOptional": true,
+        "description": "Shows the built-in collapse/expand toggle."
+      },
+      {
+        "name": "collapsedWidth",
+        "type": "string | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "Size of the collapsed rail/bar. Defaults to `3.5rem`."
+      },
+      {
+        "name": "width",
+        "type": "string | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "Size of the expanded panel along its axis."
+      },
+      {
+        "name": "dragEdge",
+        "type": "boolean | undefined",
+        "controlType": "boolean",
+        "isOptional": true,
+        "description": "Lets the collapsed state be driven by dragging the panel's inner edge."
+      },
+      {
+        "name": "dragThreshold",
+        "type": "number | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "Travel, in px, at which an edge drag is recognised. Defaults to 12."
+      },
+      {
+        "name": "handle",
+        "type": "boolean | Element | undefined",
+        "controlType": "boolean",
+        "isOptional": true,
+        "description": "The handle on the panel's inner edge. `false`/omitted for none, `true`\r\nfor the default chevron button, or an element to use as-is."
       },
       {
         "name": "elevation",
@@ -2605,78 +3533,169 @@
         "controlType": "color",
         "isOptional": true,
         "description": ""
+      },
+      {
+        "name": "bg",
+        "type": "string | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": ""
+      },
+      {
+        "name": "bgLight",
+        "type": "string | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": ""
+      },
+      {
+        "name": "bgDark",
+        "type": "string | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": ""
       }
     ]
   },
-  "Card": {
-    "displayName": "Card",
+  "Sheet": {
+    "displayName": "Sheet",
     "props": [
       {
-        "name": "header",
-        "type": "ReactNode",
-        "controlType": "string",
+        "name": "side",
+        "type": "SheetSide | undefined",
+        "controlType": "select",
         "isOptional": true,
-        "description": "The content for the card's header section."
+        "options": [
+          "left",
+          "center",
+          "right",
+          "top",
+          "bottom"
+        ],
+        "description": "Which edge the sheet is attached to. `center` is the dialog form: it\r\nfloats in the middle, scales in rather than sliding, and has no collapsed\r\nstate, since there is no edge for it to collapse toward."
       },
       {
-        "name": "headerClass",
+        "name": "mode",
+        "type": "\"overlay\" | \"static\" | undefined",
+        "controlType": "select",
+        "isOptional": true,
+        "options": [
+          "overlay",
+          "static"
+        ],
+        "description": "How the sheet occupies the page.\r\n- `overlay` (default): portaled, floats over the page behind a backdrop\r\n  and slides in and out with `visible`.\r\n- `static`: rendered inline as part of the layout, always on screen, with\r\n  no backdrop, no portal and no close affordance. Not available for\r\n  `center`, which is a dialog by definition."
+      },
+      {
+        "name": "areaId",
         "type": "string | undefined",
         "controlType": "string",
         "isOptional": true,
-        "description": "Additional CSS class for the header."
+        "description": "The ID of the DOM element to portal into. Overlay mode only."
+      },
+      {
+        "name": "header",
+        "type": "Element | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "Custom header content."
       },
       {
         "name": "footer",
-        "type": "ReactNode",
+        "type": "Element | undefined",
         "controlType": "string",
         "isOptional": true,
-        "description": "The content for the card's footer section."
-      },
-      {
-        "name": "footerClass",
-        "type": "string | undefined",
-        "controlType": "string",
-        "isOptional": true,
-        "description": "Additional CSS class for the footer."
+        "description": "Custom footer content."
       },
       {
         "name": "children",
         "type": "ReactNode",
         "controlType": "string",
         "isOptional": true,
-        "description": "The main content of the card (body)."
+        "description": "The main content."
       },
       {
-        "name": "bodyClass",
+        "name": "visible",
+        "type": "boolean | undefined",
+        "controlType": "boolean",
+        "isOptional": true,
+        "description": "Controls visibility. Ignored in `static` mode, which is always visible."
+      },
+      {
+        "name": "showClose",
+        "type": "boolean | undefined",
+        "controlType": "boolean",
+        "isOptional": true,
+        "description": "Shows the close button in the default header."
+      },
+      {
+        "name": "title",
         "type": "string | undefined",
         "controlType": "string",
         "isOptional": true,
-        "description": "Additional CSS class for the body."
+        "description": "Title rendered in the default header."
       },
       {
-        "name": "orientation",
-        "type": "\"horizontal\" | \"vertical\" | undefined",
-        "controlType": "select",
+        "name": "bgClassName",
+        "type": "string | undefined",
+        "controlType": "string",
         "isOptional": true,
-        "options": [
-          "horizontal",
-          "vertical"
-        ],
-        "description": "The orientation of the card layout."
+        "description": "Additional CSS class for the backdrop."
       },
       {
-        "name": "padding",
-        "type": "\"none\" | \"xs\" | \"s\" | \"m\" | \"l\" | undefined",
-        "controlType": "select",
+        "name": "fgClassName",
+        "type": "string | undefined",
+        "controlType": "string",
         "isOptional": true,
-        "options": [
-          "none",
-          "xs",
-          "s",
-          "m",
-          "l"
-        ],
-        "description": "The padding size for the card content."
+        "description": "Additional CSS class for the panel itself."
+      },
+      {
+        "name": "collapsed",
+        "type": "boolean | undefined",
+        "controlType": "boolean",
+        "isOptional": true,
+        "description": "Renders the sheet collapsed: a rail (left/right) or a bar (top/bottom)\r\nthat stays on screen but only has room for icons. Published on the sheet\r\ncontext, so Menu items switch to icon-only rendering. Ignored for `center`."
+      },
+      {
+        "name": "collapsible",
+        "type": "boolean | undefined",
+        "controlType": "boolean",
+        "isOptional": true,
+        "description": "Shows the built-in collapse/expand toggle."
+      },
+      {
+        "name": "collapsedSize",
+        "type": "string | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "Size of the collapsed rail/bar along the sheet's axis. Defaults to `3.5rem`."
+      },
+      {
+        "name": "size",
+        "type": "string | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "Size of the expanded panel along the sheet's axis."
+      },
+      {
+        "name": "dragEdge",
+        "type": "boolean | undefined",
+        "controlType": "boolean",
+        "isOptional": true,
+        "description": "Lets the collapsed state be driven by dragging the sheet's inner edge."
+      },
+      {
+        "name": "dragThreshold",
+        "type": "number | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "Travel, in px, at which an edge drag is recognised and committed. Defaults to 12."
+      },
+      {
+        "name": "handle",
+        "type": "boolean | Element | undefined",
+        "controlType": "boolean",
+        "isOptional": true,
+        "description": "The handle on the sheet's inner edge, centred along it. Clicking it\r\ntoggles the collapsed state. Independent of `dragEdge`.\r\n\r\n- `false` / omitted: no handle.\r\n- `true`: the default handle, a `<Button size=\"xs\">` with a chevron\r\n  pointing the way it will move the sheet.\r\n- an element: used as the handle as-is."
       },
       {
         "name": "elevation",
@@ -2726,6 +3745,27 @@
         "name": "accentDark",
         "type": "string | undefined",
         "controlType": "color",
+        "isOptional": true,
+        "description": ""
+      },
+      {
+        "name": "bg",
+        "type": "string | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": ""
+      },
+      {
+        "name": "bgLight",
+        "type": "string | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": ""
+      },
+      {
+        "name": "bgDark",
+        "type": "string | undefined",
+        "controlType": "string",
         "isOptional": true,
         "description": ""
       }
@@ -2845,6 +3885,27 @@
         "name": "accentDark",
         "type": "string | undefined",
         "controlType": "color",
+        "isOptional": true,
+        "description": ""
+      },
+      {
+        "name": "bg",
+        "type": "string | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": ""
+      },
+      {
+        "name": "bgLight",
+        "type": "string | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": ""
+      },
+      {
+        "name": "bgDark",
+        "type": "string | undefined",
+        "controlType": "string",
         "isOptional": true,
         "description": ""
       }
@@ -4337,6 +5398,84 @@
       }
     ]
   },
+  "ThemeRetint": {
+    "displayName": "ThemeRetint",
+    "props": [
+      {
+        "name": "theme",
+        "type": "ThemeConfig",
+        "controlType": "string",
+        "isOptional": false,
+        "description": "The palette to apply; anything omitted is derived (see setThemeStyle)."
+      },
+      {
+        "name": "scheme",
+        "type": "ThemeScheme | undefined",
+        "controlType": "select",
+        "isOptional": true,
+        "options": [
+          "both",
+          "light",
+          "dark"
+        ],
+        "description": "Which scheme the retint applies to. `dark` and `light` follow the theme\ncontract -- active per the system preference unless the host's\ndata-theme stamp says otherwise. `both` (default) applies always."
+      }
+    ]
+  },
+  "Theme": {
+    "displayName": "Theme",
+    "props": [
+      {
+        "name": "theme",
+        "type": "ThemeConfig | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "The palette, applied in both schemes. Anything omitted is derived from\r\n`surface` (see setThemeStyle)."
+      },
+      {
+        "name": "themeLight",
+        "type": "ThemeConfig | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "Palette overrides applied only while the light scheme is active."
+      },
+      {
+        "name": "themeDark",
+        "type": "ThemeConfig | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "Palette overrides applied only while the dark scheme is active."
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "Without children, the theme applies page-wide. With children, it scopes\r\nto that subtree alone -- including the per-scheme overrides. Themes\r\nnest: tokens resolve from the nearest enclosing Theme, and an inner\r\nTheme that only sets `themeDark` lets the outer palette show through\r\nwhile light is active.\r\n\r\nNote that custom properties follow the DOM, not the React tree: content\r\nportaled elsewhere (a Modal/Sheet with `areaId`) escapes the scope\r\nunless the portal target is itself inside the wrapper."
+      },
+      {
+        "name": "accent",
+        "type": "string | undefined",
+        "controlType": "color",
+        "isOptional": true,
+        "description": ""
+      },
+      {
+        "name": "accentLight",
+        "type": "string | undefined",
+        "controlType": "color",
+        "isOptional": true,
+        "description": ""
+      },
+      {
+        "name": "accentDark",
+        "type": "string | undefined",
+        "controlType": "color",
+        "isOptional": true,
+        "description": ""
+      }
+    ]
+  },
   "Slider": {
     "displayName": "Slider",
     "props": [
@@ -4379,6 +5518,30 @@
         "description": ""
       },
       {
+        "name": "orientation",
+        "type": "Orientation | undefined",
+        "controlType": "select",
+        "isOptional": true,
+        "options": [
+          "horizontal",
+          "vertical"
+        ],
+        "description": ""
+      },
+      {
+        "name": "animation",
+        "type": "SliderAnimation | undefined",
+        "controlType": "select",
+        "isOptional": true,
+        "options": [
+          "none",
+          "ease",
+          "bounce",
+          "linear"
+        ],
+        "description": "The transition physics applied when moving between slides. Defaults to `ease`."
+      },
+      {
         "name": "navElBackward",
         "type": "Element | undefined",
         "controlType": "string",
@@ -4419,6 +5582,13 @@
         "controlType": "string",
         "isOptional": true,
         "description": ""
+      },
+      {
+        "name": "selected",
+        "type": "number | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "The controlled active slide index. Falls back to internal state when omitted."
       },
       {
         "name": "elevation",
@@ -4580,6 +5750,69 @@
         "controlType": "string",
         "isOptional": true,
         "description": "The caption for the table."
+      },
+      {
+        "name": "pagination",
+        "type": "boolean | undefined",
+        "controlType": "boolean",
+        "isOptional": true,
+        "description": "Enables pagination. Automatically enabled when `pageSize` or `infiniteScroll` is provided."
+      },
+      {
+        "name": "pageSize",
+        "type": "number | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "The maximum number of rows displayed per page. Defaults to 10 when pagination is enabled."
+      },
+      {
+        "name": "page",
+        "type": "number | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "The current (1-based) page. Updating it moves the table to that page, enabling external pagination control."
+      },
+      {
+        "name": "header",
+        "type": "ReactNode",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "Content displayed above the table."
+      },
+      {
+        "name": "footer",
+        "type": "ReactNode",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "Content displayed below the table."
+      },
+      {
+        "name": "pagerInFooter",
+        "type": "boolean | undefined",
+        "controlType": "boolean",
+        "isOptional": true,
+        "description": "Embeds the pager in the footer. Defaults to true when pagination is enabled (unless `infiniteScroll` is on)."
+      },
+      {
+        "name": "pagerInHeader",
+        "type": "boolean | undefined",
+        "controlType": "boolean",
+        "isOptional": true,
+        "description": "Embeds the pager in the header. Defaults to false."
+      },
+      {
+        "name": "refresh",
+        "type": "boolean | undefined",
+        "controlType": "boolean",
+        "isOptional": true,
+        "description": "When true, injects a Refresh button in the table header bar."
+      },
+      {
+        "name": "infiniteScroll",
+        "type": "boolean | undefined",
+        "controlType": "boolean",
+        "isOptional": true,
+        "description": "[DRAFT] Appends the next page when the bottom of the table becomes visible,\ninstead of pager navigation. Fires `onPageMove` on each advance."
       },
       {
         "name": "elevation",
@@ -5874,110 +7107,50 @@
       }
     ]
   },
-  "Date": {
-    "displayName": "Date",
+  "BreadcrumbItem": {
+    "displayName": "BreadcrumbItem",
     "props": [
       {
-        "name": "id",
+        "name": "href",
         "type": "string | undefined",
         "controlType": "string",
         "isOptional": true,
-        "description": "The ID of the input element."
+        "description": "The destination URL for the link."
       },
       {
-        "name": "name",
-        "type": "string | undefined",
-        "controlType": "string",
+        "name": "active",
+        "type": "boolean | undefined",
+        "controlType": "boolean",
         "isOptional": true,
-        "description": "The name of the input element."
+        "description": "If true, indicates this is the active/current page."
       },
       {
-        "name": "label",
-        "type": "string | undefined",
-        "controlType": "string",
-        "isOptional": true,
-        "description": "The label text for the input."
-      },
-      {
-        "name": "labelClass",
-        "type": "string | undefined",
-        "controlType": "string",
-        "isOptional": true,
-        "description": "Additional CSS class for the label."
-      },
-      {
-        "name": "labelSeparator",
-        "type": "string | null | undefined",
-        "controlType": "string",
-        "isOptional": true,
-        "description": "Separator character to display after the label."
-      },
-      {
-        "name": "labelPosition",
-        "type": "\"after\" | \"before\" | undefined",
-        "controlType": "select",
-        "isOptional": true,
-        "options": [
-          "after",
-          "before"
-        ],
-        "description": "The position of the label relative to the input."
-      },
-      {
-        "name": "placeholder",
+        "name": "separator",
         "type": "ReactNode",
         "controlType": "string",
         "isOptional": true,
-        "description": "Placeholder text or element."
+        "description": "The separator to render after this item. Internal use mainly."
       },
       {
-        "name": "title",
-        "type": "string | undefined",
+        "name": "children",
+        "type": "ReactNode",
         "controlType": "string",
         "isOptional": true,
-        "description": "The title attribute for the input."
+        "description": "The contents of the item (e.g. label text or custom elements)."
       },
       {
-        "name": "inline",
+        "name": "truncate",
         "type": "boolean | undefined",
         "controlType": "boolean",
         "isOptional": true,
-        "description": "If true, the input is displayed inline."
+        "description": "If true, the label text will be truncated."
       },
       {
-        "name": "disabled",
-        "type": "boolean | undefined",
-        "controlType": "boolean",
-        "isOptional": true,
-        "description": "If true, the input is disabled."
-      },
-      {
-        "name": "required",
-        "type": "boolean | undefined",
-        "controlType": "boolean",
-        "isOptional": true,
-        "description": "If true, the input is required."
-      },
-      {
-        "name": "readOnly",
-        "type": "boolean | undefined",
-        "controlType": "boolean",
-        "isOptional": true,
-        "description": "If true, the input is read-only."
-      },
-      {
-        "name": "value",
+        "name": "maxLabelWidth",
         "type": "string | number | undefined",
         "controlType": "string",
         "isOptional": true,
-        "description": "The value of the input."
-      },
-      {
-        "name": "gridPlacement",
-        "type": "{ column?: GridColumn | undefined; row?: GridRow | undefined; } | GridArea | undefined",
-        "controlType": "string",
-        "isOptional": true,
-        "description": "Defines the grid placement for the input."
+        "description": "The maximum width of the label element."
       },
       {
         "name": "elevation",
@@ -6027,6 +7200,830 @@
         "name": "accentDark",
         "type": "string | undefined",
         "controlType": "color",
+        "isOptional": true,
+        "description": ""
+      }
+    ]
+  },
+  "Breadcrumb": {
+    "displayName": "Breadcrumb",
+    "props": [
+      {
+        "name": "items",
+        "type": "BreadcrumbItemConfig[] | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "List of objects defining the path. Treated as a data-driven approach."
+      },
+      {
+        "name": "separator",
+        "type": "ReactNode",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "The separator to render between items. Can be a preset string or custom node."
+      },
+      {
+        "name": "padding",
+        "type": "\"none\" | \"xs\" | \"s\" | \"m\" | \"l\" | undefined",
+        "controlType": "select",
+        "isOptional": true,
+        "options": [
+          "none",
+          "xs",
+          "s",
+          "m",
+          "l"
+        ],
+        "description": "Standard container padding."
+      },
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "Custom children for the compound component pattern."
+      },
+      {
+        "name": "truncate",
+        "type": "boolean | undefined",
+        "controlType": "boolean",
+        "isOptional": true,
+        "description": "If true, item labels are truncated when exceeding max width."
+      },
+      {
+        "name": "maxLabelWidth",
+        "type": "string | number | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "Maximum width of each individual label (e.g. '120px' or 150)."
+      },
+      {
+        "name": "elevation",
+        "type": "Elevation | undefined",
+        "controlType": "number",
+        "isOptional": true,
+        "options": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "description": "The elevation level for box-shadow effects."
+      },
+      {
+        "name": "borderRadius",
+        "type": "BorderRadius | undefined",
+        "controlType": "select",
+        "isOptional": true,
+        "options": [
+          "none",
+          "xs",
+          "sm",
+          "md",
+          "lg",
+          "xl",
+          "full"
+        ],
+        "description": "The border radius of the component."
+      },
+      {
+        "name": "accent",
+        "type": "string | undefined",
+        "controlType": "color",
+        "isOptional": true,
+        "description": ""
+      },
+      {
+        "name": "accentLight",
+        "type": "string | undefined",
+        "controlType": "color",
+        "isOptional": true,
+        "description": ""
+      },
+      {
+        "name": "accentDark",
+        "type": "string | undefined",
+        "controlType": "color",
+        "isOptional": true,
+        "description": ""
+      }
+    ]
+  },
+  "Gallery": {
+    "displayName": "Gallery",
+    "props": [
+      {
+        "name": "data",
+        "type": "T[]",
+        "controlType": "string",
+        "isOptional": false,
+        "description": "The items to render."
+      },
+      {
+        "name": "rowHeight",
+        "type": "number | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "The height of each masonry row in pixels."
+      },
+      {
+        "name": "gap",
+        "type": "string | number | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "The gap between tiles, both horizontal and vertical. A bare number is treated as pixels; a string is used as-is and must include its own unit (e.g. \"1rem\", \"2%\")."
+      },
+      {
+        "name": "ratios",
+        "type": "Ratio[] | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "The pool of ratios randomly assigned to items that don't carry their own `ratio`."
+      },
+      {
+        "name": "legendContext",
+        "type": "Record<string, unknown> | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "Arbitrary data (e.g. a timestamp, hover state) forwarded as-is to `legend`."
+      },
+      {
+        "name": "elevation",
+        "type": "Elevation | undefined",
+        "controlType": "number",
+        "isOptional": true,
+        "options": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "description": "The elevation level for box-shadow effects."
+      },
+      {
+        "name": "borderRadius",
+        "type": "BorderRadius | undefined",
+        "controlType": "select",
+        "isOptional": true,
+        "options": [
+          "none",
+          "xs",
+          "sm",
+          "md",
+          "lg",
+          "xl",
+          "full"
+        ],
+        "description": "The border radius of the component."
+      },
+      {
+        "name": "accent",
+        "type": "string | undefined",
+        "controlType": "color",
+        "isOptional": true,
+        "description": ""
+      },
+      {
+        "name": "accentLight",
+        "type": "string | undefined",
+        "controlType": "color",
+        "isOptional": true,
+        "description": ""
+      },
+      {
+        "name": "accentDark",
+        "type": "string | undefined",
+        "controlType": "color",
+        "isOptional": true,
+        "description": ""
+      }
+    ]
+  },
+  "Sandbox": {
+    "displayName": "Sandbox",
+    "props": [
+      {
+        "name": "children",
+        "type": "ReactNode",
+        "controlType": "string",
+        "isOptional": false,
+        "description": ""
+      }
+    ]
+  },
+  "NodeShape": {
+    "displayName": "NodeShape",
+    "props": [
+      {
+        "name": "node",
+        "type": "TNode",
+        "controlType": "string",
+        "isOptional": false,
+        "description": ""
+      },
+      {
+        "name": "ctx",
+        "type": "TCtx",
+        "controlType": "string",
+        "isOptional": false,
+        "description": "Preset-supplied context, the same value for every node on the canvas. The flowchart puts its\nflow direction here; the schematic puts its netlist. Opaque to the engine."
+      },
+      {
+        "name": "rotation",
+        "type": "ShapeRotation",
+        "controlType": "select",
+        "isOptional": false,
+        "options": [
+          0,
+          90,
+          180,
+          270
+        ],
+        "description": "Already resolved via the kind's own `rotation` hook, so renderers never re-derive it."
+      }
+    ]
+  },
+  "NodeView": {
+    "displayName": "NodeView",
+    "props": [
+      {
+        "name": "node",
+        "type": "TNode",
+        "controlType": "string",
+        "isOptional": false,
+        "description": ""
+      },
+      {
+        "name": "registry",
+        "type": "Readonly<Record<string, NodeKindDefinition<TNode, TCtx>>>",
+        "controlType": "string",
+        "isOptional": false,
+        "description": ""
+      },
+      {
+        "name": "ctx",
+        "type": "TCtx",
+        "controlType": "string",
+        "isOptional": false,
+        "description": "The preset's shared render context, handed to this kind's callbacks."
+      }
+    ]
+  },
+  "ConnectorView": {
+    "displayName": "ConnectorView",
+    "props": [
+      {
+        "name": "connector",
+        "type": "Connector",
+        "controlType": "string",
+        "isOptional": false,
+        "description": ""
+      },
+      {
+        "name": "nodes",
+        "type": "readonly TNode[]",
+        "controlType": "string",
+        "isOptional": false,
+        "description": ""
+      },
+      {
+        "name": "registry",
+        "type": "Readonly<Record<string, NodeKindDefinition<TNode, TCtx>>>",
+        "controlType": "string",
+        "isOptional": false,
+        "description": ""
+      },
+      {
+        "name": "ctx",
+        "type": "TCtx",
+        "controlType": "string",
+        "isOptional": false,
+        "description": ""
+      },
+      {
+        "name": "router",
+        "type": "EdgeRouter<TNode>",
+        "controlType": "string",
+        "isOptional": false,
+        "description": ""
+      },
+      {
+        "name": "dimmed",
+        "type": "boolean | undefined",
+        "controlType": "boolean",
+        "isOptional": true,
+        "description": "Fades this connector — used while it's the one being rewired by a drag-to-connect gesture, so the in-progress preview line doesn't read as a duplicate."
+      }
+    ]
+  },
+  "NodeInspector": {
+    "displayName": "NodeInspector",
+    "props": [
+      {
+        "name": "node",
+        "type": "TNode",
+        "controlType": "string",
+        "isOptional": false,
+        "description": ""
+      },
+      {
+        "name": "registry",
+        "type": "Readonly<Record<string, NodeKindDefinition<TNode, TCtx>>>",
+        "controlType": "string",
+        "isOptional": false,
+        "description": ""
+      },
+      {
+        "name": "ctx",
+        "type": "TCtx",
+        "controlType": "string",
+        "isOptional": false,
+        "description": ""
+      }
+    ]
+  },
+  "NodeEditor": {
+    "displayName": "NodeEditor",
+    "props": [
+      {
+        "name": "node",
+        "type": "TNode | null",
+        "controlType": "string",
+        "isOptional": false,
+        "description": ""
+      },
+      {
+        "name": "visible",
+        "type": "boolean",
+        "controlType": "boolean",
+        "isOptional": false,
+        "description": ""
+      },
+      {
+        "name": "registry",
+        "type": "Readonly<Record<string, NodeKindDefinition<TNode, TCtx>>>",
+        "controlType": "string",
+        "isOptional": false,
+        "description": ""
+      },
+      {
+        "name": "ctx",
+        "type": "TCtx",
+        "controlType": "string",
+        "isOptional": false,
+        "description": ""
+      },
+      {
+        "name": "dataFields",
+        "type": "NodeDataField[] | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "Fields rendered as TextInputs on the \"Data\" tab. Inferred from `node.data`'s primitive fields when omitted."
+      },
+      {
+        "name": "nodes",
+        "type": "readonly TNode[] | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "All nodes in the graph, used to populate the \"Connections\" tab's target-node picker.\r\nThat tab only renders when `nodes`, `connectors`, `onAddConnector`, and `onRemoveConnector`\r\nare all provided — omit any of them to keep NodeEditor to just Basic/Data."
+      },
+      {
+        "name": "connectors",
+        "type": "Connector[] | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "All connectors, used to list the ones touching this node on the \"Connections\" tab."
+      }
+    ]
+  },
+  "ViewportControls": {
+    "displayName": "ViewportControls",
+    "props": [
+      {
+        "name": "scale",
+        "type": "number",
+        "controlType": "number",
+        "isOptional": false,
+        "description": ""
+      }
+    ]
+  },
+  "NodePalette": {
+    "displayName": "NodePalette",
+    "props": [
+      {
+        "name": "entries",
+        "type": "PaletteEntry<any, NodeInput<TNode>>[]",
+        "controlType": "string",
+        "isOptional": false,
+        "description": ""
+      }
+    ]
+  },
+  "Canvas": {
+    "displayName": "Canvas",
+    "props": [
+      {
+        "name": "nodes",
+        "type": "NoInfer<NodeInput<TNode>>[]",
+        "controlType": "string",
+        "isOptional": false,
+        "description": ""
+      },
+      {
+        "name": "connectors",
+        "type": "Connector[]",
+        "controlType": "string",
+        "isOptional": false,
+        "description": ""
+      },
+      {
+        "name": "preset",
+        "type": "CanvasPreset<TNode, TCtx> | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "The bundle of registry, router, layout and palette that makes Canvas behave as one kind of\r\ndiagram. Defaults to `flowchartPreset` — which is what `Diagram` binds explicitly, so an\r\nunconfigured `<Canvas>` and a `<Diagram>` render identically."
+      },
+      {
+        "name": "registry",
+        "type": "Readonly<Record<string, NodeKindDefinition<TNode, TCtx>>> | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "Overrides just the preset's registry — e.g. `mergeRegistry(flowchartRegistry, { note: myKind })`."
+      },
+      {
+        "name": "router",
+        "type": "EdgeRouter<NoInfer<TNode>> | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "Overrides just the preset's edge router."
+      },
+      {
+        "name": "context",
+        "type": "NoInfer<TCtx> | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "The render context handed to every kind callback. Defaults to the preset's."
+      },
+      {
+        "name": "multiSelect",
+        "type": "boolean | undefined",
+        "controlType": "boolean",
+        "isOptional": true,
+        "description": "Whether shift/ctrl/meta-click adds to the current selection instead of replacing it. Defaults to true."
+      },
+      {
+        "name": "orientation",
+        "type": "CanvasOrientation | undefined",
+        "controlType": "select",
+        "isOptional": true,
+        "options": [
+          "portrait",
+          "landscape"
+        ],
+        "description": "The direction the diagram flows in — \"portrait\" (top-to-bottom, the default) or \"landscape\"\r\n(left-to-right)."
+      },
+      {
+        "name": "autoLayout",
+        "type": "boolean | AutoLayoutOptions | LayoutStrategy<NoInfer<TNode>> | undefined",
+        "controlType": "boolean",
+        "isOptional": true,
+        "description": "Automatically arranges nodes, re-fitting whenever the canvas resizes. `true` uses the preset's\r\ndefault arrangement; pass an options object to tune it, or a `LayoutStrategy` of your own to\r\nreplace it outright. Off by default so manual node positions are left alone."
+      },
+      {
+        "name": "editable",
+        "type": "boolean | undefined",
+        "controlType": "boolean",
+        "isOptional": true,
+        "description": "Shows a `NodeInspector` fieldset over the canvas whenever exactly one node is selected, its\r\nlegend hosting an Edit button that opens `NodeEditor` (a Basic-info tab plus a Data tab built\r\nfrom the node's `data` payload). Submitting either tab calls `onNodesChange`. Defaults to true."
+      },
+      {
+        "name": "dataFields",
+        "type": "NodeDataField[] | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "Fields rendered on `NodeEditor`'s Data tab. Inferred from the editing node's `data` when omitted."
+      },
+      {
+        "name": "paletteEntries",
+        "type": "PaletteEntry<any, NoInfer<NodeInput<TNode>>>[] | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "Entries shown in the floating \"add node\" palette. Defaults to the preset's — pass a\r\nfiltered/extended array to disable a built-in one or inject a custom one, e.g.\r\n`flowchartPaletteEntries.filter((e) => e.id !== \"loop\").concat(myEntry)`."
+      },
+      {
+        "name": "showPalette",
+        "type": "boolean | undefined",
+        "controlType": "boolean",
+        "isOptional": true,
+        "description": "Shows the floating node palette. Defaults to true when `editable`."
+      },
+      {
+        "name": "panEnabled",
+        "type": "boolean | undefined",
+        "controlType": "boolean",
+        "isOptional": true,
+        "description": "Whether dragging the empty canvas background (or plain wheel/trackpad scroll) pans the view. Defaults to true."
+      },
+      {
+        "name": "zoomEnabled",
+        "type": "boolean | undefined",
+        "controlType": "boolean",
+        "isOptional": true,
+        "description": "Whether ctrl/cmd+wheel (how browsers report trackpad pinch) and the zoom buttons work. Defaults to true."
+      },
+      {
+        "name": "minZoom",
+        "type": "number | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": ""
+      },
+      {
+        "name": "maxZoom",
+        "type": "number | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": ""
+      },
+      {
+        "name": "showZoomControls",
+        "type": "boolean | undefined",
+        "controlType": "boolean",
+        "isOptional": true,
+        "description": "Shows the floating zoom in/out/reset control. Defaults to true when `zoomEnabled`."
+      },
+      {
+        "name": "viewport",
+        "type": "Viewport | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "Controlled pan/zoom. Omit along with `onViewportChange` to let Canvas manage it internally."
+      },
+      {
+        "name": "width",
+        "type": "string | number | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": ""
+      },
+      {
+        "name": "height",
+        "type": "string | number | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": ""
+      },
+      {
+        "name": "elevation",
+        "type": "Elevation | undefined",
+        "controlType": "number",
+        "isOptional": true,
+        "options": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "description": "The elevation level for box-shadow effects."
+      },
+      {
+        "name": "borderRadius",
+        "type": "BorderRadius | undefined",
+        "controlType": "select",
+        "isOptional": true,
+        "options": [
+          "none",
+          "xs",
+          "sm",
+          "md",
+          "lg",
+          "xl",
+          "full"
+        ],
+        "description": "The border radius of the component."
+      },
+      {
+        "name": "accent",
+        "type": "string | undefined",
+        "controlType": "color",
+        "isOptional": true,
+        "description": ""
+      },
+      {
+        "name": "accentLight",
+        "type": "string | undefined",
+        "controlType": "color",
+        "isOptional": true,
+        "description": ""
+      },
+      {
+        "name": "accentDark",
+        "type": "string | undefined",
+        "controlType": "color",
+        "isOptional": true,
+        "description": ""
+      }
+    ]
+  },
+  "Diagram": {
+    "displayName": "Diagram",
+    "props": [
+      {
+        "name": "orientation",
+        "type": "CanvasOrientation | undefined",
+        "controlType": "select",
+        "isOptional": true,
+        "options": [
+          "portrait",
+          "landscape"
+        ],
+        "description": "The direction the diagram flows in — \"portrait\" (top-to-bottom, the default) or \"landscape\"\n(left-to-right). Sets the default rotation of the kinds whose ports follow the flow\n(Decision, Merge, Loop, End), drives `autoLayout`'s direction, and is set as a CSS modifier\nclass for orientation-specific styling."
+      },
+      {
+        "name": "elevation",
+        "type": "Elevation | undefined",
+        "controlType": "number",
+        "isOptional": true,
+        "options": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "description": "The elevation level for box-shadow effects."
+      },
+      {
+        "name": "borderRadius",
+        "type": "BorderRadius | undefined",
+        "controlType": "select",
+        "isOptional": true,
+        "options": [
+          "none",
+          "xs",
+          "sm",
+          "md",
+          "lg",
+          "xl",
+          "full"
+        ],
+        "description": "The border radius of the component."
+      },
+      {
+        "name": "accent",
+        "type": "string | undefined",
+        "controlType": "color",
+        "isOptional": true,
+        "description": ""
+      },
+      {
+        "name": "accentLight",
+        "type": "string | undefined",
+        "controlType": "color",
+        "isOptional": true,
+        "description": ""
+      },
+      {
+        "name": "accentDark",
+        "type": "string | undefined",
+        "controlType": "color",
+        "isOptional": true,
+        "description": ""
+      },
+      {
+        "name": "nodes",
+        "type": "NodeInput<FlowchartNode<TData>>[]",
+        "controlType": "string",
+        "isOptional": false,
+        "description": ""
+      },
+      {
+        "name": "connectors",
+        "type": "Connector[]",
+        "controlType": "string",
+        "isOptional": false,
+        "description": ""
+      },
+      {
+        "name": "registry",
+        "type": "Readonly<Record<string, NodeKindDefinition<FlowchartNode<TData>, FlowchartContext>>> | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "Overrides just the preset's registry — e.g. `mergeRegistry(flowchartRegistry, { note: myKind })`."
+      },
+      {
+        "name": "router",
+        "type": "EdgeRouter<FlowchartNode<TData>> | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "Overrides just the preset's edge router."
+      },
+      {
+        "name": "context",
+        "type": "FlowchartContext | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "The render context handed to every kind callback. Defaults to the preset's."
+      },
+      {
+        "name": "multiSelect",
+        "type": "boolean | undefined",
+        "controlType": "boolean",
+        "isOptional": true,
+        "description": "Whether shift/ctrl/meta-click adds to the current selection instead of replacing it. Defaults to true."
+      },
+      {
+        "name": "autoLayout",
+        "type": "boolean | AutoLayoutOptions | LayoutStrategy<FlowchartNode<TData>> | undefined",
+        "controlType": "boolean",
+        "isOptional": true,
+        "description": "Automatically arranges nodes, re-fitting whenever the canvas resizes. `true` uses the preset's\r\ndefault arrangement; pass an options object to tune it, or a `LayoutStrategy` of your own to\r\nreplace it outright. Off by default so manual node positions are left alone."
+      },
+      {
+        "name": "editable",
+        "type": "boolean | undefined",
+        "controlType": "boolean",
+        "isOptional": true,
+        "description": "Shows a `NodeInspector` fieldset over the canvas whenever exactly one node is selected, its\r\nlegend hosting an Edit button that opens `NodeEditor` (a Basic-info tab plus a Data tab built\r\nfrom the node's `data` payload). Submitting either tab calls `onNodesChange`. Defaults to true."
+      },
+      {
+        "name": "dataFields",
+        "type": "NodeDataField[] | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "Fields rendered on `NodeEditor`'s Data tab. Inferred from the editing node's `data` when omitted."
+      },
+      {
+        "name": "paletteEntries",
+        "type": "PaletteEntry<any, NodeInput<FlowchartNode<TData>>>[] | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "Entries shown in the floating \"add node\" palette. Defaults to the preset's — pass a\r\nfiltered/extended array to disable a built-in one or inject a custom one, e.g.\r\n`flowchartPaletteEntries.filter((e) => e.id !== \"loop\").concat(myEntry)`."
+      },
+      {
+        "name": "showPalette",
+        "type": "boolean | undefined",
+        "controlType": "boolean",
+        "isOptional": true,
+        "description": "Shows the floating node palette. Defaults to true when `editable`."
+      },
+      {
+        "name": "panEnabled",
+        "type": "boolean | undefined",
+        "controlType": "boolean",
+        "isOptional": true,
+        "description": "Whether dragging the empty canvas background (or plain wheel/trackpad scroll) pans the view. Defaults to true."
+      },
+      {
+        "name": "zoomEnabled",
+        "type": "boolean | undefined",
+        "controlType": "boolean",
+        "isOptional": true,
+        "description": "Whether ctrl/cmd+wheel (how browsers report trackpad pinch) and the zoom buttons work. Defaults to true."
+      },
+      {
+        "name": "minZoom",
+        "type": "number | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": ""
+      },
+      {
+        "name": "maxZoom",
+        "type": "number | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": ""
+      },
+      {
+        "name": "showZoomControls",
+        "type": "boolean | undefined",
+        "controlType": "boolean",
+        "isOptional": true,
+        "description": "Shows the floating zoom in/out/reset control. Defaults to true when `zoomEnabled`."
+      },
+      {
+        "name": "viewport",
+        "type": "Viewport | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": "Controlled pan/zoom. Omit along with `onViewportChange` to let Canvas manage it internally."
+      },
+      {
+        "name": "width",
+        "type": "string | number | undefined",
+        "controlType": "string",
+        "isOptional": true,
+        "description": ""
+      },
+      {
+        "name": "height",
+        "type": "string | number | undefined",
+        "controlType": "string",
         "isOptional": true,
         "description": ""
       }

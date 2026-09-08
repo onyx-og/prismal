@@ -200,6 +200,14 @@
         &:focus-visible:not(.btn-disabled) {
             color: vars.$primary-color-dark;
             background-color: vars.$primary-color-light;
+            // No border while hovered. The base keeps a transparent .1em one to
+            // match the sizing of the other variants, but the ripple `::before`
+            // is inset to the *padding* box, so that transparent band stayed
+            // unpainted and read as a stray ring around the fill -- every other
+            // variant hides it by setting a real border-color on hover, which a
+            // text button must not do. `box-sizing: border-box` keeps the outer
+            // size identical, so nothing shifts.
+            border: none;
             // Delayed by the ripple's own duration, so the real
             // background-color only "paints" the instant the ripple has
             // finished filling the button -- by then it's an invisible

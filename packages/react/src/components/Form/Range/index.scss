@@ -46,7 +46,7 @@
         width: 100%;
         display: flex;
         justify-items: start;
-        background-color: #d5d5d5;
+        background-color: var(--prismal-border);
         height: 10px;
         border-radius: var(--border-radius);
         pointer-events: none;

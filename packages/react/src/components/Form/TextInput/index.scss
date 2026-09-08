@@ -20,7 +20,8 @@
     }
 
     input {
-        background-color: white;
+        background-color: var(--prismal-surface);
+        color: var(--prismal-text);
         padding: 0.5rem 1rem;
         font-size: inherit;
         border: none;
@@ -42,7 +43,7 @@
         &.prismal-input-default:has(> input) {
             //background-color: transparent;
             // background-color: rgba(var(--color-primary-light_), 0.25);
-            border: 1px solid #dddddd;
+            border: 1px solid var(--prismal-border);
         }
 
         &.prismal-input-primary:has(> input) {

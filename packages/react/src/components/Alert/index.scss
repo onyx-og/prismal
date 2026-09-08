@@ -2,10 +2,6 @@
 @use '../../styles/utils';
 @use '../../styles/typography';
 
-:root {
-    @include vars.theme;
-}
-
 .prismal-alert {
     position: absolute;
     box-shadow: 0 15px 20px rgba(0,0,0,.1);
@@ -13,7 +9,8 @@
     bottom: 0;
     transform: translateY(100px);
     right: 0;
-    background: white;
+    background: var(--prismal-surface-raised);
+    color: var(--prismal-text);
     visibility: hidden;
     opacity: 0;
     margin: 1.5rem;

@@ -2,7 +2,7 @@
 
 > `const` **Text**: `FC`\<`TextProps`\>
 
-Defined in: [components/Text/index.tsx:53](https://github.com/onyx-og/prismal/blob/17254afab57ba6cf30b0e7f50b84dce8aff4426c/packages/react/src/components/Text/index.tsx#L53)
+Defined in: [packages/react/src/components/Text/index.tsx:53](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Text/index.tsx#L53)
 
 ## Component
 

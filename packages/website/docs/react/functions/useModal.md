@@ -2,7 +2,7 @@
 
 > **useModal**(`config?`): `UseModalReturn`
 
-Defined in: [hooks/useModal/index.tsx:31](https://github.com/onyx-og/prismal/blob/17254afab57ba6cf30b0e7f50b84dce8aff4426c/packages/react/src/hooks/useModal/index.tsx#L31)
+Defined in: [packages/react/src/hooks/useModal/index.tsx:31](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/hooks/useModal/index.tsx#L31)
 
 useModal
 

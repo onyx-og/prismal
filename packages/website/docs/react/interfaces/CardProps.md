@@ -1,6 +1,6 @@
 # Interface: CardProps
 
-Defined in: [components/Card/index.tsx:14](https://github.com/onyx-og/prismal/blob/17254afab57ba6cf30b0e7f50b84dce8aff4426c/packages/react/src/components/Card/index.tsx#L14)
+Defined in: [packages/react/src/components/Card/index.tsx:14](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Card/index.tsx#L14)
 
 ## Description
 
@@ -8,7 +8,7 @@ Props for the Card component.
 
 ## Extends
 
-- `ComponentProps`
+- `ComponentProps`.[`BgConfig`](BgConfig.md)
 
 ## Properties
 
@@ -16,7 +16,7 @@ Props for the Card component.
 
 > `optional` **accent?**: `string`
 
-Defined in: [utils/colors/index.ts:11](https://github.com/onyx-og/prismal/blob/17254afab57ba6cf30b0e7f50b84dce8aff4426c/packages/react/src/utils/colors/index.ts#L11)
+Defined in: [packages/react/src/utils/colors/index.ts:11](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/utils/colors/index.ts#L11)
 
 #### Inherited from
 
@@ -28,7 +28,7 @@ Defined in: [utils/colors/index.ts:11](https://github.com/onyx-og/prismal/blob/1
 
 > `optional` **accentDark?**: `string`
 
-Defined in: [utils/colors/index.ts:13](https://github.com/onyx-og/prismal/blob/17254afab57ba6cf30b0e7f50b84dce8aff4426c/packages/react/src/utils/colors/index.ts#L13)
+Defined in: [packages/react/src/utils/colors/index.ts:13](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/utils/colors/index.ts#L13)
 
 #### Inherited from
 
@@ -40,7 +40,7 @@ Defined in: [utils/colors/index.ts:13](https://github.com/onyx-og/prismal/blob/1
 
 > `optional` **accentLight?**: `string`
 
-Defined in: [utils/colors/index.ts:12](https://github.com/onyx-og/prismal/blob/17254afab57ba6cf30b0e7f50b84dce8aff4426c/packages/react/src/utils/colors/index.ts#L12)
+Defined in: [packages/react/src/utils/colors/index.ts:12](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/utils/colors/index.ts#L12)
 
 #### Inherited from
 
@@ -48,11 +48,53 @@ Defined in: [utils/colors/index.ts:12](https://github.com/onyx-og/prismal/blob/1
 
 ***
 
+### bg?
+
+> `optional` **bg?**: `string`
+
+Defined in: [packages/react/src/utils/colors/index.ts:53](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/utils/colors/index.ts#L53)
+
+Surface for both schemes.
+
+#### Inherited from
+
+[`BgConfig`](BgConfig.md).[`bg`](BgConfig.md#bg)
+
+***
+
+### bgDark?
+
+> `optional` **bgDark?**: `string`
+
+Defined in: [packages/react/src/utils/colors/index.ts:55](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/utils/colors/index.ts#L55)
+
+Surface only while the dark scheme is active.
+
+#### Inherited from
+
+[`BgConfig`](BgConfig.md).[`bgDark`](BgConfig.md#bgdark)
+
+***
+
+### bgLight?
+
+> `optional` **bgLight?**: `string`
+
+Defined in: [packages/react/src/utils/colors/index.ts:54](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/utils/colors/index.ts#L54)
+
+Surface only while the light scheme is active.
+
+#### Inherited from
+
+[`BgConfig`](BgConfig.md).[`bgLight`](BgConfig.md#bglight)
+
+***
+
 ### bodyClass?
 
 > `optional` **bodyClass?**: `string`
 
-Defined in: [components/Card/index.tsx:26](https://github.com/onyx-og/prismal/blob/17254afab57ba6cf30b0e7f50b84dce8aff4426c/packages/react/src/components/Card/index.tsx#L26)
+Defined in: [packages/react/src/components/Card/index.tsx:26](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Card/index.tsx#L26)
 
 Additional CSS class for the body.
 
@@ -62,7 +104,7 @@ Additional CSS class for the body.
 
 > `optional` **borderRadius?**: `BorderRadius`
 
-Defined in: [components/Component/index.ts:16](https://github.com/onyx-og/prismal/blob/17254afab57ba6cf30b0e7f50b84dce8aff4426c/packages/react/src/components/Component/index.ts#L16)
+Defined in: [packages/react/src/components/Component/index.ts:16](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Component/index.ts#L16)
 
 The border radius of the component.
 
@@ -76,7 +118,7 @@ The border radius of the component.
 
 > `optional` **children?**: `ReactNode`
 
-Defined in: [components/Card/index.tsx:24](https://github.com/onyx-og/prismal/blob/17254afab57ba6cf30b0e7f50b84dce8aff4426c/packages/react/src/components/Card/index.tsx#L24)
+Defined in: [packages/react/src/components/Card/index.tsx:24](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Card/index.tsx#L24)
 
 The main content of the card (body).
 
@@ -86,7 +128,7 @@ The main content of the card (body).
 
 > `optional` **className?**: `string`
 
-Defined in: [components/Component/index.ts:12](https://github.com/onyx-og/prismal/blob/17254afab57ba6cf30b0e7f50b84dce8aff4426c/packages/react/src/components/Component/index.ts#L12)
+Defined in: [packages/react/src/components/Component/index.ts:12](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Component/index.ts#L12)
 
 Additional CSS class for the component.
 
@@ -100,7 +142,7 @@ Additional CSS class for the component.
 
 > `optional` **data-id?**: `string` \| `number`
 
-Defined in: [components/Component/index.ts:20](https://github.com/onyx-og/prismal/blob/17254afab57ba6cf30b0e7f50b84dce8aff4426c/packages/react/src/components/Component/index.ts#L20)
+Defined in: [packages/react/src/components/Component/index.ts:20](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Component/index.ts#L20)
 
 A data-id attribute for testing or identification.
 
@@ -114,7 +156,7 @@ A data-id attribute for testing or identification.
 
 > `optional` **elevation?**: `Elevation`
 
-Defined in: [components/Component/index.ts:14](https://github.com/onyx-og/prismal/blob/17254afab57ba6cf30b0e7f50b84dce8aff4426c/packages/react/src/components/Component/index.ts#L14)
+Defined in: [packages/react/src/components/Component/index.ts:14](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Component/index.ts#L14)
 
 The elevation level for box-shadow effects.
 
@@ -128,7 +170,7 @@ The elevation level for box-shadow effects.
 
 > `optional` **footer?**: `ReactNode`
 
-Defined in: [components/Card/index.tsx:20](https://github.com/onyx-og/prismal/blob/17254afab57ba6cf30b0e7f50b84dce8aff4426c/packages/react/src/components/Card/index.tsx#L20)
+Defined in: [packages/react/src/components/Card/index.tsx:20](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Card/index.tsx#L20)
 
 The content for the card's footer section.
 
@@ -138,7 +180,7 @@ The content for the card's footer section.
 
 > `optional` **footerClass?**: `string`
 
-Defined in: [components/Card/index.tsx:22](https://github.com/onyx-og/prismal/blob/17254afab57ba6cf30b0e7f50b84dce8aff4426c/packages/react/src/components/Card/index.tsx#L22)
+Defined in: [packages/react/src/components/Card/index.tsx:22](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Card/index.tsx#L22)
 
 Additional CSS class for the footer.
 
@@ -148,7 +190,7 @@ Additional CSS class for the footer.
 
 > `optional` **header?**: `ReactNode`
 
-Defined in: [components/Card/index.tsx:16](https://github.com/onyx-og/prismal/blob/17254afab57ba6cf30b0e7f50b84dce8aff4426c/packages/react/src/components/Card/index.tsx#L16)
+Defined in: [packages/react/src/components/Card/index.tsx:16](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Card/index.tsx#L16)
 
 The content for the card's header section.
 
@@ -158,9 +200,19 @@ The content for the card's header section.
 
 > `optional` **headerClass?**: `string`
 
-Defined in: [components/Card/index.tsx:18](https://github.com/onyx-og/prismal/blob/17254afab57ba6cf30b0e7f50b84dce8aff4426c/packages/react/src/components/Card/index.tsx#L18)
+Defined in: [packages/react/src/components/Card/index.tsx:18](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Card/index.tsx#L18)
 
 Additional CSS class for the header.
+
+***
+
+### legend?
+
+> `optional` **legend?**: `ReactNode`
+
+Defined in: [packages/react/src/components/Card/index.tsx:34](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Card/index.tsx#L34)
+
+The legend content, rendered when `type` is "fieldset".
 
 ***
 
@@ -168,7 +220,7 @@ Additional CSS class for the header.
 
 > `optional` **orientation?**: `"horizontal"` \| `"vertical"`
 
-Defined in: [components/Card/index.tsx:28](https://github.com/onyx-og/prismal/blob/17254afab57ba6cf30b0e7f50b84dce8aff4426c/packages/react/src/components/Card/index.tsx#L28)
+Defined in: [packages/react/src/components/Card/index.tsx:28](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Card/index.tsx#L28)
 
 The orientation of the card layout.
 
@@ -178,7 +230,7 @@ The orientation of the card layout.
 
 > `optional` **padding?**: `"none"` \| `"xs"` \| `"s"` \| `"m"` \| `"l"`
 
-Defined in: [components/Card/index.tsx:30](https://github.com/onyx-og/prismal/blob/17254afab57ba6cf30b0e7f50b84dce8aff4426c/packages/react/src/components/Card/index.tsx#L30)
+Defined in: [packages/react/src/components/Card/index.tsx:30](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Card/index.tsx#L30)
 
 The padding size for the card content.
 
@@ -188,10 +240,20 @@ The padding size for the card content.
 
 > `optional` **style?**: `CSSProperties`
 
-Defined in: [components/Component/index.ts:18](https://github.com/onyx-og/prismal/blob/17254afab57ba6cf30b0e7f50b84dce8aff4426c/packages/react/src/components/Component/index.ts#L18)
+Defined in: [packages/react/src/components/Component/index.ts:18](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Component/index.ts#L18)
 
 Custom inline CSS styles.
 
 #### Inherited from
 
 `ComponentProps.style`
+
+***
+
+### type?
+
+> `optional` **type?**: `"fieldset"` \| `"container"`
+
+Defined in: [packages/react/src/components/Card/index.tsx:32](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Card/index.tsx#L32)
+
+The semantic element the card renders as.

@@ -12,9 +12,9 @@
         position: relative;
 
         &.type-primary {
-            background-color: white;
+            background-color: var(--prismal-surface-raised);
             padding: .5rem 2rem .5rem 1rem;
-            color: black;
+            color: var(--prismal-text);
             border-radius: var(--border-radius);
             user-select: none;
             border-style: none;
@@ -28,9 +28,24 @@
 
         &>.prismal-dropdown-content {
             list-style: none;
-            padding: 0;
             margin: 0;
             position: absolute;
+
+            // The panel's own surface (prismal-dropdown-panel-has-no-surface.md):
+            // rows sit on the panel, not on whatever happens to be behind the
+            // menu. Without this, every consumer ended up painting a per-row
+            // card as a workaround -- and re-teaching it the theme by hand.
+            // One raised surface, one border, one elevation for the panel as a
+            // whole; the tokens are already themed.
+            background: var(--prismal-surface-raised);
+            color: var(--prismal-text);
+            border: 1px solid var(--prismal-border);
+            border-radius: var(--border-radius);
+            padding: 0.25rem;
+            // Literal rather than var(--box-elevation-primary): that variable
+            // is set inline per component, so a Dropdown inside an
+            // elevation-0 Card would inherit "no shadow" for its own panel.
+            box-shadow: rgba(0, 0, 0, 0.12) 0px 1px 3px, rgba(0, 0, 0, 0.24) 0px 1px 2px;
             left: var(--dropdown-content-left, 0);
             right: var(--dropdown-content-right, auto);
             top: var(--dropdown-content-top, 100%);
@@ -61,7 +76,7 @@
             // Order is `inset(top right bottom left)`; the panel is revealed
             // from the corner it is anchored to, so a flipped panel opens
             // toward the toggle rather than away from it.
-            clip-path: inset(0 100% 100% 0);
+            clip-path: inset(0 100% 100% 0 round var(--border-radius, 0));
             transition:
                 opacity var(--motion-duration-fast) var(--motion-ease-standard),
                 clip-path var(--motion-duration-base) var(--motion-ease-standard),
@@ -166,7 +181,7 @@
 // this panel's own box. Closing needs no reverse keyframes: the closed rule's
 // clip-path snaps back behind the opacity fade.
 @keyframes prismal-dropdown-reveal {
-    from { clip-path: inset(0 100% 100% 0); }
+    from { clip-path: inset(0 100% 100% 0 round var(--border-radius, 0)); }
     50%  { clip-path: inset(0 0 100% 0); }
     99%  { clip-path: inset(0); }
     to   { clip-path: none; }

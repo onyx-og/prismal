@@ -1,6 +1,6 @@
 # Interface: ChipProps
 
-Defined in: components/Chip/index.tsx:12
+Defined in: [packages/react/src/components/Chip/index.tsx:12](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Chip/index.tsx#L12)
 
 ## Description
 
@@ -16,7 +16,7 @@ Props for the Chip component.
 
 > `optional` **accent?**: `string`
 
-Defined in: [utils/colors/index.ts:11](https://github.com/onyx-og/prismal/blob/17254afab57ba6cf30b0e7f50b84dce8aff4426c/packages/react/src/utils/colors/index.ts#L11)
+Defined in: [packages/react/src/utils/colors/index.ts:11](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/utils/colors/index.ts#L11)
 
 #### Inherited from
 
@@ -28,7 +28,7 @@ Defined in: [utils/colors/index.ts:11](https://github.com/onyx-og/prismal/blob/1
 
 > `optional` **accentDark?**: `string`
 
-Defined in: [utils/colors/index.ts:13](https://github.com/onyx-og/prismal/blob/17254afab57ba6cf30b0e7f50b84dce8aff4426c/packages/react/src/utils/colors/index.ts#L13)
+Defined in: [packages/react/src/utils/colors/index.ts:13](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/utils/colors/index.ts#L13)
 
 #### Inherited from
 
@@ -40,7 +40,7 @@ Defined in: [utils/colors/index.ts:13](https://github.com/onyx-og/prismal/blob/1
 
 > `optional` **accentLight?**: `string`
 
-Defined in: [utils/colors/index.ts:12](https://github.com/onyx-og/prismal/blob/17254afab57ba6cf30b0e7f50b84dce8aff4426c/packages/react/src/utils/colors/index.ts#L12)
+Defined in: [packages/react/src/utils/colors/index.ts:12](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/utils/colors/index.ts#L12)
 
 #### Inherited from
 
@@ -52,7 +52,7 @@ Defined in: [utils/colors/index.ts:12](https://github.com/onyx-og/prismal/blob/1
 
 > `optional` **borderRadius?**: `BorderRadius`
 
-Defined in: [components/Component/index.ts:16](https://github.com/onyx-og/prismal/blob/17254afab57ba6cf30b0e7f50b84dce8aff4426c/packages/react/src/components/Component/index.ts#L16)
+Defined in: [packages/react/src/components/Component/index.ts:16](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Component/index.ts#L16)
 
 The border radius of the component.
 
@@ -66,7 +66,7 @@ The border radius of the component.
 
 > `optional` **children?**: `ReactNode`
 
-Defined in: components/Chip/index.tsx:20
+Defined in: [packages/react/src/components/Chip/index.tsx:20](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Chip/index.tsx#L20)
 
 The content of the chip.
 
@@ -76,7 +76,7 @@ The content of the chip.
 
 > `optional` **className?**: `string`
 
-Defined in: [components/Component/index.ts:12](https://github.com/onyx-og/prismal/blob/17254afab57ba6cf30b0e7f50b84dce8aff4426c/packages/react/src/components/Component/index.ts#L12)
+Defined in: [packages/react/src/components/Component/index.ts:12](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Component/index.ts#L12)
 
 Additional CSS class for the component.
 
@@ -90,7 +90,7 @@ Additional CSS class for the component.
 
 > `optional` **data-id?**: `string` \| `number`
 
-Defined in: [components/Component/index.ts:20](https://github.com/onyx-og/prismal/blob/17254afab57ba6cf30b0e7f50b84dce8aff4426c/packages/react/src/components/Component/index.ts#L20)
+Defined in: [packages/react/src/components/Component/index.ts:20](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Component/index.ts#L20)
 
 A data-id attribute for testing or identification.
 
@@ -104,7 +104,7 @@ A data-id attribute for testing or identification.
 
 > `optional` **elevation?**: `Elevation`
 
-Defined in: [components/Component/index.ts:14](https://github.com/onyx-og/prismal/blob/17254afab57ba6cf30b0e7f50b84dce8aff4426c/packages/react/src/components/Component/index.ts#L14)
+Defined in: [packages/react/src/components/Component/index.ts:14](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Component/index.ts#L14)
 
 The elevation level for box-shadow effects.
 
@@ -118,7 +118,7 @@ The elevation level for box-shadow effects.
 
 > `optional` **iconName?**: `string`
 
-Defined in: components/Chip/index.tsx:18
+Defined in: [packages/react/src/components/Chip/index.tsx:18](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Chip/index.tsx#L18)
 
 Optional icon name to display inside the chip.
 
@@ -128,7 +128,7 @@ Optional icon name to display inside the chip.
 
 > `optional` **label?**: `string`
 
-Defined in: components/Chip/index.tsx:22
+Defined in: [packages/react/src/components/Chip/index.tsx:22](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Chip/index.tsx#L22)
 
 Optional text label to display.
 
@@ -138,7 +138,7 @@ Optional text label to display.
 
 > `optional` **size?**: `"sm"` \| `"md"` \| `"lg"`
 
-Defined in: components/Chip/index.tsx:16
+Defined in: [packages/react/src/components/Chip/index.tsx:16](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Chip/index.tsx#L16)
 
 The size of the chip. Defaults to 'sm'.
 
@@ -148,7 +148,7 @@ The size of the chip. Defaults to 'sm'.
 
 > `optional` **style?**: `CSSProperties`
 
-Defined in: [components/Component/index.ts:18](https://github.com/onyx-og/prismal/blob/17254afab57ba6cf30b0e7f50b84dce8aff4426c/packages/react/src/components/Component/index.ts#L18)
+Defined in: [packages/react/src/components/Component/index.ts:18](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Component/index.ts#L18)
 
 Custom inline CSS styles.
 
@@ -162,6 +162,6 @@ Custom inline CSS styles.
 
 > `optional` **type?**: `"text"` \| `"default"` \| `"primary"`
 
-Defined in: components/Chip/index.tsx:14
+Defined in: [packages/react/src/components/Chip/index.tsx:14](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Chip/index.tsx#L14)
 
 The visual style/type of the chip. Defaults to 'default'.

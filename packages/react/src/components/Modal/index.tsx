@@ -1,21 +1,14 @@
 import './index.scss';
-import { ReactNode, FC, useMemo, useCallback } from 'react';
-import ActionBar, { ActionBarItemConfig } from 'components/ActionBar';
-import Button from 'components/Button';
-import { createPortal } from 'react-dom';
+import { ReactNode, FC } from 'react';
+import Sheet from 'components/Sheet';
 import ComponentProps from '../Component';
-import Card from 'components/Card';
-import { useTransitionState } from 'hooks/';
-
-// Matches the --motion-duration-slow token in styles/animations.scss.
-// Keep in sync if that token is overridden for this modal's transition.
-const TRANSITION_DURATION = 400;
+import { BgConfig } from 'utils/colors';
 
 /**
  * @typedef {object} ModalProps
  * @description Props for the Modal component.
  */
-export interface ModalProps extends ComponentProps {
+export interface ModalProps extends ComponentProps, BgConfig {
     /** The ID of the DOM element where the modal should be rendered (portaled). */
     areaId?: string;
     /** Custom header content for the modal. */
@@ -43,6 +36,10 @@ export interface ModalProps extends ComponentProps {
 /**
  * @component Modal
  * @description A modal dialog component that can be rendered in a portal.
+ *
+ * Modal is the centred form of {@link Sheet} -- it is kept as its own component
+ * because `closeModal` and its dialog-only prop set are the established API, but
+ * the behaviour (portal, backdrop, enter/exit animation, header) all lives in Sheet.
  * @param {ModalProps} props The component props.
  * @returns {React.ReactElement} The rendered Modal component.
  * @example
@@ -56,80 +53,40 @@ const Modal: FC<ModalProps> = (props) => {
         areaId,
         title,
         children,
-        visible = false,
+        visible,
         closeModal,
         onClose,
-        showClose = true,
-        className,
+        showClose,
+        header, footer,
+        className, style,
         accent, accentDark, accentLight,
-        borderRadius, elevation,
+        borderRadius = 'xs', elevation,
+        bg, bgLight, bgDark,
         bgClassName, fgClassName
     } = props;
 
-    const { shouldRender, phase } = useTransitionState(visible, TRANSITION_DURATION);
-
-    let modalClass = 'prismal-modal';
-
-    if (phase === 'entered') modalClass = `${modalClass} visible`;
-    if (className) modalClass = `${modalClass} ${className}`;
-
-    let modalFgClass = 'modal-fg'; // The modal
-    let modalBgClass = 'modal-bg'; // Mask
-
-    if (bgClassName) modalBgClass = `${modalBgClass} ${bgClassName}`;
-    if (fgClassName) modalFgClass = `${modalFgClass} ${fgClassName}`;
-
-    let doCloseModal = useCallback(() => {
-        if (closeModal) closeModal();
-        if (onClose) onClose();
-    }, [closeModal, onClose]);
-
-    const modalArea = areaId ? document.getElementById(areaId) : undefined;
-
-    const headerActionBarItems = useMemo(() => {
-        let items: ActionBarItemConfig[] = [];
-        if (title) items.push({ item: <span>{title}</span>, position: 'center', key: 'modal-title', scale: false });
-        if (showClose) items.push({
-            item: <Button
-                shape='circle'
-                type="text"
-                onClick={doCloseModal} iconName='close'
-                accent={accent} accentDark={accentDark} accentLight={accentLight}
-            />,
-            position: 'right',
-            title: 'Close',
-            key: 'close-modal'
-        });
-        return items;
-    }, [title, showClose, doCloseModal, accent, accentLight, accentDark]);
-
-    const {
-        header = <ActionBar
-            items={headerActionBarItems}
-        />,
-        footer
-    } = props;
-
-    const component = <div data-id={dataId} className={modalClass}>
-        <div className={modalBgClass} onClick={doCloseModal}></div>
-        {/* `borderRadius` and `elevation` are forwarded rather than left to
-            Card's own defaults so a caller can shape the panel -- Sidebar
-            relies on this to opt out of the rounding entirely. Undefined still
-            falls through to Card's defaults, so a plain Modal is unchanged. */}
-        <Card className={modalFgClass}
-            borderRadius={borderRadius}
-            elevation={elevation}
-            header={header} footer={footer}>
-            {<div className='modal-content'>
-                {children}
-            </div>}
-        </Card>
-    </div>
-
-    if (shouldRender) {
-        if (modalArea) return createPortal(component, modalArea);
-        else return component;
-    } else return <></>;
+    return <Sheet
+        data-id={dataId}
+        side="center"
+        areaId={areaId}
+        title={title}
+        visible={visible}
+        close={closeModal}
+        onClose={onClose}
+        showClose={showClose}
+        header={header as any}
+        footer={footer as any}
+        className={className ? `prismal-modal ${className}` : 'prismal-modal'}
+        style={style}
+        accent={accent} accentDark={accentDark} accentLight={accentLight}
+        borderRadius={borderRadius}
+        elevation={elevation}
+        bg={bg} bgLight={bgLight} bgDark={bgDark}
+        bgClassName={bgClassName ? `modal-bg ${bgClassName}` : 'modal-bg'}
+        fgClassName={fgClassName ? `modal-fg ${fgClassName}` : 'modal-fg'}
+    >
+        {children}
+    </Sheet>
 }
 
 export default Modal;

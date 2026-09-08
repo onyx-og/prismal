@@ -15,7 +15,7 @@
 @supports (-webkit-appearance: none) or (-moz-appearance: none) {
     .prismal-toggle .prismal-toggle-input {
         --active: var(--color-primary);
-        --background: #fff;
+        --background: var(--prismal-surface);
         --disabled: #F6F8FF;
         --disabled-inner: #E1E6F9;
         appearance: none;

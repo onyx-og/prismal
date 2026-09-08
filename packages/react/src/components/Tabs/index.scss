@@ -49,7 +49,7 @@
                 height: 2.5rem;
                 align-items: center;
                 border-radius: var(--border-radius);
-                color: vars.$dark-color;
+                color: var(--prismal-text);
                 cursor: pointer;
                 
                 &.selected {

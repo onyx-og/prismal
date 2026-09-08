@@ -2,4 +2,31 @@
 
 > `const` **MenuItem**: `React.FC`\<`MenuItemProps`\>
 
-Defined in: [components/Menu/menu-item.tsx:12](https://github.com/onyx-og/prismal/blob/17254afab57ba6cf30b0e7f50b84dce8aff4426c/packages/react/src/components/Menu/menu-item.tsx#L12)
+Defined in: [packages/react/src/components/Menu/menu-item.tsx:41](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Menu/menu-item.tsx#L41)
+
+## Component
+
+MenuItem
+
+## Description
+
+A single menu entry. It adapts to the width it is given: the
+label truncates with an ellipsis, and inside a collapsed Sidebar (or with
+`iconOnly`) it renders as an icon alone -- `icon`, else `iconName`, else the
+label's initials -- keeping the full label as a hover hint.
+
+## Param
+
+**props**
+
+The component props.
+
+## Returns
+
+The rendered MenuItem component.
+
+## Example
+
+```ts
+<MenuItem iconName="cog" label="User Settings" onClick={open} />
+```

@@ -6,7 +6,15 @@
     position: relative;
     display: flex;
     flex-direction: column;
-    background: white;
+    // The per-scheme bg override (ComponentProps bg/bgLight/bgDark) outranks
+    // the raised-surface token; the dark rule below picks the dark slot. Both
+    // variables inherit, so an override set on any ancestor reaches here.
+    background: var(--prismal-bg-light, var(--prismal-surface-raised));
+    color: var(--prismal-text);
+
+    @include vars.dark {
+        background: var(--prismal-bg-dark, var(--prismal-surface-raised));
+    }
     box-shadow: var(--box-elevation-primary);
     grid-area: var(--card-size);
     cursor: pointer;

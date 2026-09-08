@@ -51,7 +51,7 @@ export const setBoxElevation = (
            boxElevationSecondary = "0"
             break;
         case 1:
-           boxElevation = "rgba(0, 0, 0, 0.12) 0px 1px 3px, rgba(0, 0, 0, 0.24) 0px 1px 2px";
+           boxElevation = "rgba(0, 0, 0, 0.1) 0px 0px 5px 0px, rgba(0, 0, 0, 0.1) 0px 0px 1px 0px";
            boxElevationSecondary = "rgba(0, 0, 0, 0.16) 0px 3px 6px, rgba(0, 0, 0, 0.23) 0px 3px 6px";
            break;
         case 2:

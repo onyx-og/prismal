@@ -17,7 +17,7 @@
                         z-index: 1;
                         right: 0;
                         height: 100%;
-                        border-right: solid .1em white;
+                        border-right: solid .1em var(--prismal-surface);
                     }
                 }
                 &:first-child {
@@ -48,7 +48,7 @@
                 z-index: 1;
                 right: 0;
                 height: 100%;
-                border-right: solid .1em white;
+                border-right: solid .1em var(--prismal-surface);
             }
             &:first-child {
                 border-top-left-radius: var(--border-radius);
@@ -80,7 +80,7 @@
                         bottom: 0;
                         width: 100%;
                         z-index: 1;
-                        border-bottom: solid .1em white;
+                        border-bottom: solid .1em var(--prismal-surface);
                     }
                 }
                 &:first-child {
@@ -111,7 +111,7 @@
                 bottom: 0;
                 width: 100%;
                 z-index: 1;
-                border-bottom: solid .1em white;
+                border-bottom: solid .1em var(--prismal-surface);
             }
             &:first-child {
                 border-top-right-radius: var(--border-radius);

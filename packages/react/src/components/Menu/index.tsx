@@ -7,7 +7,7 @@ import "./index.scss";
 import MenuItem from "./menu-item";
 import Button from "components/Button";
 import { useSidebar } from "hooks/";
-import { useSidebarContext } from "components/Sidebar/context";
+import { useSheetContext, isVerticalSide } from "components/Sheet/context";
 
 export interface MenuItemData {
     label: ReactNode;
@@ -67,11 +67,13 @@ const Menu: React.FC<MenuProps> = (props) => {
 
     const items = data ? renderItems(data) : children;
 
-    // A Menu inside a Sidebar is laid out as a vertical list, so the
+    // A Menu inside a left/right Sheet is laid out as a vertical list, so the
     // horizontal overflow-into-a-sidebar behaviour below does not apply --
-    // there items adapt to the panel's width instead (ellipsis truncation,
-    // or icon-only when the panel is collapsed).
-    const { inSidebar } = useSidebarContext();
+    // there items adapt to the panel's width instead (ellipsis truncation, or
+    // icon-only when the panel is collapsed). A top/bottom sheet is a bar and
+    // stays a row, so it keeps the overflow behaviour.
+    const { inSheet, side } = useSheetContext();
+    const inSidebar = inSheet && isVerticalSide(side);
 
     // Detects when the Menu no longer has room to lay its items out in a row:
     // `measureRef` always renders the items unwrapped/off-flow so its natural

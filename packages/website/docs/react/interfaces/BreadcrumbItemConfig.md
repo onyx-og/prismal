@@ -1,6 +1,6 @@
 # Interface: BreadcrumbItemConfig
 
-Defined in: components/Breadcrumb/index.tsx:8
+Defined in: [packages/react/src/components/Breadcrumb/index.tsx:8](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Breadcrumb/index.tsx#L8)
 
 ## Properties
 
@@ -8,7 +8,7 @@ Defined in: components/Breadcrumb/index.tsx:8
 
 > `optional` **href?**: `string`
 
-Defined in: components/Breadcrumb/index.tsx:12
+Defined in: [packages/react/src/components/Breadcrumb/index.tsx:12](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Breadcrumb/index.tsx#L12)
 
 The URL for the link.
 
@@ -18,7 +18,7 @@ The URL for the link.
 
 > **label**: `ReactNode`
 
-Defined in: components/Breadcrumb/index.tsx:10
+Defined in: [packages/react/src/components/Breadcrumb/index.tsx:10](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Breadcrumb/index.tsx#L10)
 
 The text or custom elements for the item's label.
 
@@ -28,7 +28,7 @@ The text or custom elements for the item's label.
 
 > `optional` **onClick?**: (`e`) => `void`
 
-Defined in: components/Breadcrumb/index.tsx:14
+Defined in: [packages/react/src/components/Breadcrumb/index.tsx:14](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Breadcrumb/index.tsx#L14)
 
 Click event handler.
 

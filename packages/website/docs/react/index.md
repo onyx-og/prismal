@@ -67,6 +67,11 @@ The library provides both stylesheet classes for direct application and SCSS uti
 
 For detailed information on available classes and mixins, please refer to the Storybook documentation for each component or the dedicated styling guide (coming soon).
 
+### Theming
+Components paint from a small set of CSS custom properties (`--prismal-surface`, `--prismal-surface-raised`, `--prismal-text`, `--prismal-text-muted`, `--prismal-border`) with light defaults, and adhere to the host's theme preference: stamp `data-theme="dark"` (or `"light"`) on `<html>`, or stamp nothing and let `prefers-color-scheme` decide. Prismal ships no theme switcher — the host owns the stamp.
+
+Retint either scheme by overriding the tokens in CSS, or scope a palette to a subtree from JS with `setThemeStyle` — pass one `surface` color and the rest of the palette is derived from it. Individual surfaces take `bg` / `bgLight` / `bgDark` props. See the theming guide in the docs for the full contract.
+
 ## Building
 To set up the development environment:
 

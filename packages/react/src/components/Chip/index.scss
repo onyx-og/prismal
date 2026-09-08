@@ -27,16 +27,13 @@
         }
     }
 
-    // Default styling (matches .component-badge of sandbox)
+    // Default styling. Painted from the theme tokens, which already swap for
+    // dark -- the old hand-picked [data-theme='dark'] blocks only honoured the
+    // explicit stamp and ignored the system preference.
     &.chip-default {
-        background-color: #f1f5f9;
-        color: #64748b;
-        border: 1px solid transparent;
-
-        [data-theme='dark'] & {
-            background-color: #1e293b;
-            color: #94a3b8;
-        }
+        background-color: var(--prismal-surface-raised);
+        color: var(--prismal-text-muted);
+        border: 1px solid var(--prismal-border);
     }
 
     // Primary styling
@@ -45,22 +42,13 @@
         color: #ffffff;
         border: 1px solid transparent;
 
-        [data-theme='dark'] & {
-            background-color: vars.$primary-color-dark;
-            color: #e2d5ff;
-        }
     }
 
     // Text styling
     &.chip-text {
         background-color: transparent;
-        color: #64748b;
-        border: 1px solid #e2e8f0;
-
-        [data-theme='dark'] & {
-            color: #94a3b8;
-            border-color: #334155;
-        }
+        color: var(--prismal-text-muted);
+        border: 1px solid var(--prismal-border);
     }
 
     // Size variants

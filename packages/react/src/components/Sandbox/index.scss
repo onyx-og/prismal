@@ -84,8 +84,8 @@
   letter-spacing: 0.05em;
   padding: 0.25rem 0.6rem;
   border-radius: 6px;
-  background: #f1f5f9;
-  color: #64748b;
+  background: var(--prismal-surface);
+  color: var(--prismal-text-muted);
   transition: all 0.2s ease;
 }
 
@@ -94,7 +94,7 @@
   position: absolute;
   top: -12px;
   right: 1.5rem;
-  background: #fff;
+  background: var(--prismal-surface-raised);
   border-radius: 50%;
   box-shadow: 0 2px 8px rgba(0,0,0,0.06);
   z-index: 10;
@@ -158,7 +158,7 @@
   p {
     margin: 0.25rem 0 0 0;
     font-size: 0.8rem;
-    color: #64748b;
+    color: var(--prismal-text-muted);
   }
 }
 
@@ -166,7 +166,7 @@
 .sandbox-tabs-nav {
   display: flex;
   gap: 0.25rem;
-  background: #f1f5f9;
+  background: var(--prismal-surface);
   padding: 0.25rem;
   border-radius: 8px;
 }
@@ -180,11 +180,11 @@
   font-weight: 600;
   border-radius: 6px;
   cursor: pointer;
-  color: #64748b;
+  color: var(--prismal-text-muted);
   transition: all 0.2s ease;
 
   &.is-active {
-    background: #fff;
+    background: var(--prismal-surface-raised);
     color: var(--color-primary);
     box-shadow: 0 1px 3px rgba(0,0,0,0.05);
   }
@@ -205,12 +205,12 @@
   label {
     font-size: 0.8rem;
     font-weight: 600;
-    color: #475569;
+    color: var(--prismal-text);
   }
 
   .prop-desc {
     font-size: 0.7rem;
-    color: #94a3b8;
+    color: var(--prismal-text-muted);
     margin: 0;
     line-height: 1.2;
   }
@@ -225,6 +225,6 @@
 .sandbox-empty-state {
   text-align: center;
   padding: 2rem 1rem;
-  color: #94a3b8;
+  color: var(--prismal-text-muted);
   font-size: 0.9rem;
 }

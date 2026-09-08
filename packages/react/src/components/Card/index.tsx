@@ -3,7 +3,7 @@ import {
 } from "react";
 import './index.scss';
 import ComponentProps from '../Component';
-import { setAccentStyle } from 'utils/colors';
+import { setAccentStyle, setBgStyle, BgConfig } from 'utils/colors';
 // FIX: Import missing utility functions `setBorderRadius`, `setPadding`, and `setBoxElevation`.
 import { setBorderRadius, setPadding, setBoxElevation } from '../../utils';
 
@@ -11,7 +11,7 @@ import { setBorderRadius, setPadding, setBoxElevation } from '../../utils';
  * @typedef {object} CardProps
  * @description Props for the Card component.
  */
-export interface CardProps extends ComponentProps {
+export interface CardProps extends ComponentProps, BgConfig {
     /** The content for the card's header section. */
     header?: ReactNode;
     /** Additional CSS class for the header. */
@@ -50,6 +50,7 @@ const Card: FC<CardProps> = (props) => {
         header, headerClass,
         footer, footerClass,
         accent, accentDark, accentLight,
+        bg, bgLight, bgDark,
         className, style = {},
         children, bodyClass,
         orientation = "vertical",
@@ -69,6 +70,7 @@ const Card: FC<CardProps> = (props) => {
 
     let style_: { [key: string]: any } = { ...style };
     setAccentStyle(style_, { accent, accentLight, accentDark });
+    setBgStyle(style_, { bg, bgLight, bgDark });
     if (borderRadius) setBorderRadius(style_, borderRadius);
     setBoxElevation(style_, elevation);
     setPadding(style_, padding);

@@ -1,5 +1,5 @@
 import {
-    useState, useCallback, FC, ReactElement
+    useState, useCallback, useMemo, useRef, FC, ReactElement
 } from 'react';
 import Modal, { ModalProps } from '../../components/Modal';
 
@@ -49,7 +49,28 @@ const useModal = (
         setState(true)
     }, []);
 
-    const _Modal: FC<ModalProps> = ( props ): ReactElement => <Modal areaId={config?.areaId} visible={state} closeModal={close} {...props}/>
+    // The values the wrapper injects, read through a ref so the wrapper's own
+    // identity can stay fixed. Written during render: the consumer re-renders
+    // whenever `state` changes, so the wrapper re-renders with it and reads the
+    // fresh values from here.
+    const latest = useRef({ state, close, areaId: config?.areaId });
+    latest.current = { state, close, areaId: config?.areaId };
+
+    /**
+     * Created once.
+     *
+     * Defining the wrapper inline gave it a new function identity on every
+     * render, and React treats a new component type as a different component:
+     * the whole modal subtree was torn down and remounted on every state
+     * change. That remount is what broke the animation -- useTransitionState
+     * re-initialised with `visible` already true, so the open state was painted
+     * on the very first frame with no closed state to transition from, and on
+     * close the tree unmounted instantly instead of playing the exit.
+     */
+    const _Modal = useMemo<FC<ModalProps>>(() => (props): ReactElement => {
+        const { state, close, areaId } = latest.current;
+        return <Modal areaId={areaId} visible={state} closeModal={close} {...props}/>;
+    }, []);
 
     return { Modal: _Modal, state, open, close }
 }

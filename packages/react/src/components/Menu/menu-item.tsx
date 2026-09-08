@@ -1,7 +1,7 @@
 import React, { ReactNode, useMemo } from "react";
 import Dropdown from "../Dropdown";
 import Icon from "components/Icon";
-import { useSidebarContext } from "components/Sidebar/context";
+import { useSheetContext } from "components/Sheet/context";
 import { getInitials, textFromNode } from "utils/";
 import "./index.scss";
 
@@ -22,7 +22,7 @@ export interface MenuItemProps {
     title?: string;
     /**
      * Forces icon-only rendering. When omitted, the item renders icon-only if
-     * it sits inside a collapsed Sidebar.
+     * it sits inside a collapsed Sheet (Sidebar).
      */
     iconOnly?: boolean;
 }
@@ -44,7 +44,7 @@ const MenuItem: React.FC<MenuItemProps> = (props) => {
         icon, iconName, title, iconOnly
     } = props;
 
-    const { collapsed } = useSidebarContext();
+    const { collapsed } = useSheetContext();
     const isIconOnly = iconOnly ?? collapsed;
 
     const hint = useMemo(

@@ -5,3 +5,16 @@
 :root {
     @include vars.theme;
 }
+// Honor the host's theme stamp, in exactly two rules (the contract from
+// prismal-theme-adherence.md): the media query rules the `system` preference,
+// and the data-theme attribute outranks it in both directions. Prismal never
+// decides the theme itself -- the host owns the stamp on <html>.
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) {
+        @include vars.theme-dark;
+    }
+}
+
+:root[data-theme='dark'] {
+    @include vars.theme-dark;
+}

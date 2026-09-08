@@ -2,7 +2,7 @@
 
 > `const` **FileInput**: `ForwardRefExoticComponent`\<`FileInputProps` & `RefAttributes`\<[`InputRefType`](../type-aliases/InputRefType.md) \| `null`\>\>
 
-Defined in: [components/Form/FileInput/index.tsx:32](https://github.com/onyx-og/prismal/blob/17254afab57ba6cf30b0e7f50b84dce8aff4426c/packages/react/src/components/Form/FileInput/index.tsx#L32)
+Defined in: [packages/react/src/components/Form/FileInput/index.tsx:32](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Form/FileInput/index.tsx#L32)
 
 ## Component
 

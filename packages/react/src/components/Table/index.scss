@@ -24,7 +24,7 @@
 .prismal-table-container table {
     font-family: vars.$font-body;
     border-collapse: collapse;
-    border: 0 solid rgb(140 140 140);
+    border: 0 solid var(--prismal-border);
     font-family: sans-serif;
     font-size: 0.8rem;
     letter-spacing: 1px;
@@ -70,7 +70,7 @@
 
     th,
     td {
-        border: 0 solid rgb(160 160 160);
+        border: 0 solid var(--prismal-border);
         padding: 8px 10px;
     }
 
