@@ -1,7 +1,8 @@
 import Icon from "components/Icon";
 import { getRandId } from "utils/";
-import { ConnectionPoint } from "../core/types";
+import { ConnectionPoint, ShapeRotation } from "../core/types";
 import { NodeKindDefinition, NodeRegistry } from "../core/registry";
+import { rotatePorts } from "../core/geometry";
 import { ComponentPin, SchematicComponent, SchematicContext, SchematicKind } from "./types";
 import { netAtPin } from "./netlist";
 import { SchematicSymbol, ValueLabel } from "./symbols/common";
@@ -36,6 +37,16 @@ export const pinsToPorts = (pins: ComponentPin[]): ConnectionPoint[] => {
     });
 };
 
+/** A part's effective rotation. Per part, not per canvas — a circuit has no single flow direction. */
+export const rotationOf = (node: SchematicComponent<any>): ShapeRotation => node.rotation ?? 0;
+
+/**
+ * A part's connection points: its pins, turned with the part. Rotating moves a pin's *side*, so a
+ * vertical resistor's leads leave the top and bottom without the pins being redeclared.
+ */
+export const portsOf = (node: SchematicComponent<any>): ConnectionPoint[] =>
+    rotatePorts(pinsToPorts(node.pins), rotationOf(node));
+
 /** The designator sits above the symbol; the value and any net labels go below it. */
 const labelAbove = (node: SchematicComponent<any>) => ({ x: node.width / 2, y: -8 });
 
@@ -47,7 +58,7 @@ const NetLabels: SchematicSymbol = ({ node, ctx }) => {
             {node.pins.map((pin) => {
                 const net = netAtPin(ctx.nets, node.id, pin.id);
                 if (!net) return null;
-                const port = pinsToPorts(node.pins).find((p) => p.id === pin.id)!;
+                const port = portsOf(node).find((p) => p.id === pin.id)!;
                 const offset = port.offset ?? 0.5;
                 const x = port.side === "left" ? -6 : port.side === "right" ? node.width + 6 : node.width * offset;
                 const y = port.side === "top" ? -4 : port.side === "bottom" ? node.height + 12 : node.height * offset - 6;
@@ -74,16 +85,34 @@ const Decorate: SchematicSymbol = (props) => (
     </>
 );
 
+/** Turns a part in place from NodeEditor, without the caller having to edit pin sides by hand. */
+const rotationField: NonNullable<Kind["fields"]>[number] = {
+    key: "rotation",
+    label: "Rotation",
+    valueType: "select",
+    options: [
+        { value: "0", label: "0 deg" },
+        { value: "90", label: "90 deg" },
+        { value: "180", label: "180 deg" },
+        { value: "270", label: "270 deg" },
+    ],
+    get: (node) => String(rotationOf(node)),
+    // The select hands back a string; a rotation is a number, so coerce rather than storing "90".
+    set: (node, value) => ({ ...node, rotation: Number(value) as ShapeRotation }),
+};
+
 /** Fields every part shares on NodeEditor's Basic tab — `data` never sees these, so without them they'd be uneditable. */
 const commonFields: Kind["fields"] = [
     { key: "designator", label: "Designator" },
     { key: "value", label: "Value" },
+    rotationField,
 ];
 
 const commonInspect = (node: SchematicComponent<any>) => [
     { label: "Designator", value: node.designator },
     ...(node.value ? [{ label: "Value", value: node.value }] : []),
     { label: "Pins", value: node.pins.length },
+    ...(rotationOf(node) ? [{ label: "Rotation", value: `${rotationOf(node)} deg` }] : []),
 ];
 
 const twoPin = (a: string, b: string): ComponentPin[] => [
@@ -101,7 +130,8 @@ const passive = (
     kind,
     label,
     render,
-    ports: (node) => pinsToPorts(node.pins),
+    ports: portsOf,
+    rotation: rotationOf,
     labelPosition: labelAbove,
     decorate: Decorate,
     inspect: commonInspect,
@@ -151,7 +181,8 @@ const ic: Kind = {
     kind: "ic",
     label: "IC",
     render: IcSymbol,
-    ports: (node) => pinsToPorts(node.pins),
+    ports: portsOf,
+    rotation: rotationOf,
     labelPosition: (node) => ({ x: node.width / 2, y: node.height / 2 }),
     decorate: Decorate,
     inspect: commonInspect,
@@ -178,7 +209,8 @@ const rail: Kind = {
     kind: "rail",
     label: "Rail",
     render: RailSymbol,
-    ports: (node) => pinsToPorts(node.pins),
+    ports: portsOf,
+    rotation: rotationOf,
     labelPosition: (node) => ({ x: node.width / 2, y: node.height + 14 }),
     inspect: (node) => [
         { label: "Designator", value: node.designator },
@@ -203,7 +235,8 @@ const testPoint: Kind = {
     kind: "test-point",
     label: "Test point",
     render: TestPointSymbol,
-    ports: (node) => pinsToPorts(node.pins),
+    ports: portsOf,
+    rotation: rotationOf,
     labelPosition: (node) => ({ x: node.width / 2, y: -8 }),
     decorate: Decorate,
     inspect: commonInspect,

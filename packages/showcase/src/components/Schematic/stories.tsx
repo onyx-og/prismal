@@ -12,19 +12,35 @@ const meta = {
 
 export default meta;
 
+/** Placement for one part: x, y, and an optional quarter-turn. */
+type Placement = [number, number] | [number, number, 0 | 90 | 180 | 270];
+
 /**
- * Takes a self-contained slice of the regulator: the named parts, laid out by hand, plus every net
- * restricted to pins those parts actually have.
+ * Takes a self-contained slice of the regulator: the named parts, placed (and optionally turned) by
+ * hand, plus every net restricted to pins those parts actually have.
  *
  * Projecting the nets matters — a net keeps its pins even when a part is absent, and the connectors
  * drawn for it are a star from its first pin, so leaving a pin on a missing part behind would drop
  * the whole net's wires rather than just that one leg.
+ *
+ * A quarter-turn also swaps the part's box, since `rotation` turns the artwork and the pins but not
+ * the node's width and height.
  */
-const slice = (at: Record<string, [number, number]>) => {
+const slice = (at: Record<string, Placement>) => {
     const ids = new Set(Object.keys(at));
     const parts = regulatorParts
         .filter((part) => ids.has(part.id))
-        .map((part) => ({ ...part, position: { x: at[part.id][0], y: at[part.id][1] } }));
+        .map((part) => {
+            const [x, y, rotation = 0] = at[part.id];
+            const turned = rotation === 90 || rotation === 270;
+            return {
+                ...part,
+                position: { x, y },
+                rotation,
+                width: turned ? part.height : part.width,
+                height: turned ? part.width : part.height,
+            };
+        });
     const nets = regulatorNets
         .map((net) => ({ ...net, pins: net.pins.filter((pin) => ids.has(pin.nodeId)) }))
         .filter((net) => net.pins.length >= 2 || (net.rail && net.pins.length >= 1));
@@ -41,7 +57,9 @@ const slice = (at: Record<string, [number, number]>) => {
  */
 export const Basic = () => {
     const initial = slice({
-        U1: [280, 60], R1: [330, 230], R2: [330, 340], C2: [520, 230], C3: [120, 340],
+        U1: [300, 60],
+        R1: [470, 190, 90], R2: [470, 330, 90],
+        C2: [610, 190, 90], C3: [340, 330, 90], C1: [140, 60, 90],
     });
     const [parts, setParts] = useState<SchematicComponent[]>(initial.parts);
     const [nets, setNets] = useState<Net[]>(initial.nets);
@@ -70,7 +88,7 @@ export const Basic = () => {
  * transitive closure over shared pins, not a list of the wires you happened to draw.
  */
 export const FromConnectors = () => {
-    const initial = slice({ U1: [260, 60], R1: [300, 250], R2: [300, 370] });
+    const initial = slice({ U1: [280, 60], R1: [470, 200, 90], R2: [470, 340, 90] });
     const [parts, setParts] = useState<SchematicComponent[]>(initial.parts);
     const [nets, setNets] = useState<Net[]>([]);
 
@@ -109,9 +127,11 @@ export const FromConnectors = () => {
  */
 export const FullSupply = () => {
     const initial = slice({
-        U1: [300, 40], R1: [350, 200], R2: [350, 310], C2: [540, 200], C3: [140, 310], C1: [120, 60],
-        U2: [300, 460], R3: [350, 620], R4: [350, 730], C5: [540, 620], C6: [140, 730], C4: [120, 480],
-        D1: [540, 460], OUT3V3: [700, 210], OUT5V: [700, 630],
+        U1: [300, 40],
+        R1: [470, 170, 90], R2: [470, 310, 90], C2: [610, 170, 90], C3: [340, 310, 90], C1: [140, 40, 90],
+        U2: [300, 470],
+        R3: [470, 600, 90], R4: [470, 740, 90], C5: [610, 600, 90], C6: [340, 740, 90], C4: [140, 470, 90],
+        D1: [760, 470, 270], OUT3V3: [760, 190], OUT5V: [760, 620],
     });
     const [parts, setParts] = useState<SchematicComponent[]>(initial.parts);
     const [nets, setNets] = useState<Net[]>(initial.nets);
@@ -161,6 +181,98 @@ export const NetGrouping = () => {
                     </div>
                 ))}
             </div>
+        </div>
+    );
+};
+
+/**
+ * A schematic turns parts individually, unlike a flowchart's single `orientation` — a circuit has no
+ * one direction of flow, so a feedback divider stands vertically while the regulator it hangs off
+ * stays horizontal.
+ *
+ * `rotation` moves the pins with the artwork: a resistor's A/B pins are declared `left`/`right`
+ * once, and at 90 degrees they resolve to `top`/`bottom`. Nothing about the part is redeclared.
+ * Rotating does *not* turn the node's box, so a vertical part wants a tall one — the slider below
+ * swaps width and height with the rotation.
+ *
+ * Rotation is display only. The breadboard solver reads `footprint`, never `rotation`, so turning a
+ * part on the canvas cannot change where it lands on the board.
+ */
+export const Rotation = () => {
+    const [rotation, setRotation] = useState<0 | 90 | 180 | 270>(90);
+    const turned = rotation === 90 || rotation === 270;
+
+    const parts: SchematicComponent[] = [
+        {
+            ...regulatorParts.find((part) => part.id === 'R1')!,
+            position: { x: 220, y: 120 },
+            rotation,
+            width: turned ? 40 : 80,
+            height: turned ? 80 : 40,
+        },
+        {
+            ...regulatorParts.find((part) => part.id === 'C2')!,
+            position: { x: 400, y: 120 },
+            rotation,
+            width: turned ? 40 : 80,
+            height: turned ? 80 : 40,
+        },
+    ];
+
+    const nets: Net[] = [
+        { id: 'n', name: 'OUT', color: '#1ABC9C', pins: [{ nodeId: 'R1', pointId: 'a' }, { nodeId: 'C2', pointId: 'a' }] },
+    ];
+
+    return (
+        <div className="schematic-demo">
+            <label className="schematic-control">
+                Rotation:{' '}
+                <input
+                    type="range" min={0} max={270} step={90} value={rotation}
+                    onChange={(event) => setRotation(Number(event.target.value) as 0 | 90 | 180 | 270)}
+                />{' '}
+                {rotation} deg
+            </label>
+            <p className="schematic-note">
+                Both parts are wired A-to-A. Whatever the rotation, the wire leaves each A terminal
+                and reaches the other without passing over the body — so you can always see which
+                terminal it lands on.
+            </p>
+            <Schematic nodes={parts} nets={nets} height={320} editable={false} />
+        </div>
+    );
+};
+
+/**
+ * The routing fix, side by side. Both wires join A to A, and the parts sit in a row.
+ *
+ * A wire leaving a left-hand terminal but needing to travel *right* used to run straight along the
+ * pin's own y — through the body and out over the opposite terminal, so there was no way to tell
+ * which end it connected to. The router now knows each endpoint's box and escapes perpendicular
+ * before doubling back. A wire that already leaves in the direction it needs to go, such as B to A
+ * along the row, still runs perfectly straight with no gratuitous jog.
+ */
+export const TerminalClarity = () => {
+    const at = (id: string, x: number): SchematicComponent => ({
+        ...regulatorParts.find((part) => part.id === id)!,
+        position: { x, y: 140 }, width: 80, height: 40,
+    });
+    const parts = [at('R1', 120), at('R2', 300), at('C2', 480)];
+
+    const nets: Net[] = [
+        // R1.a is on the left of R1, but C2.a is away to the right: this is the wire that used to
+        // cut through both resistors.
+        { id: 'n1', name: 'A-to-A', color: '#E67E22', pins: [{ nodeId: 'R1', pointId: 'a' }, { nodeId: 'C2', pointId: 'a' }] },
+        // Already pointing the right way, so it stays straight.
+        { id: 'n2', name: 'B-to-A', color: '#1ABC9C', pins: [{ nodeId: 'R1', pointId: 'b' }, { nodeId: 'R2', pointId: 'a' }] },
+    ];
+
+    return (
+        <div className="schematic-demo">
+            <p className="schematic-note">
+                Orange escapes above the bodies; teal runs straight because it never has to double back.
+            </p>
+            <Schematic nodes={parts} nets={nets} height={320} editable={false} />
         </div>
     );
 };

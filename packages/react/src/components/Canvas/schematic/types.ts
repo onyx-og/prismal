@@ -1,4 +1,4 @@
-import { CanvasNode, ConnectionPointSide, ConnectorEndpoint } from "../core/types";
+import { CanvasNode, ConnectionPointSide, ConnectorEndpoint, ShapeRotation } from "../core/types";
 
 /** Which bus strip a net belongs on. A boolean "is a rail" can't say *which* rail, so this names it. */
 export type RailPolarity = "positive" | "negative";
@@ -84,6 +84,17 @@ export interface SchematicComponent<TData = unknown> extends CanvasNode<TData> {
     value?: string;
     pins: ComponentPin[];
     footprint?: BreadboardFootprint;
+    /**
+     * Quarter-turns clockwise applied to both the symbol and its pins, so a two-terminal part can
+     * stand vertically without redeclaring which side each pin is on.
+     *
+     * A schematic rotates per *part* — unlike a flowchart, where one `orientation` turns every
+     * rotation-aware node at once, because a circuit has no single direction of flow.
+     *
+     * Rotating swaps the part's effective footprint: give a vertical part a tall `width`/`height`
+     * box, since the box is not rotated with it.
+     */
+    rotation?: ShapeRotation;
     /** Symbol tint, and the colour this part gets in the breadboard table. */
     color?: string;
 }

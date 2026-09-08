@@ -1,4 +1,4 @@
-import { FC } from "react";
+import { FC, ReactNode } from "react";
 import { NodeShapeProps } from "../../core/registry";
 import { SchematicComponent, SchematicContext } from "../types";
 
@@ -27,3 +27,33 @@ export const ValueLabel: SchematicSymbol = ({ node }) => (
         </text>
     ) : null
 );
+
+/**
+ * The box a symbol draws into. A rotated part keeps the node box it was given — only the artwork
+ * turns — so a quarter-turn swaps the width and height the symbol should draw against.
+ */
+export const frameOf = (node: SchematicComponent<any>, rotation: number) =>
+    rotation % 180 === 0
+        ? { w: node.width, h: node.height }
+        : { w: node.height, h: node.width };
+
+/**
+ * Draws its children in a frame rotated about the node's centre, so every symbol can be authored
+ * once in its natural horizontal orientation and still render vertically.
+ *
+ * Labels deliberately stay outside this: text should read horizontally whatever the part does.
+ */
+export const SymbolFrame: FC<{ node: SchematicComponent<any>; rotation: number; children: ReactNode }> = ({
+    node, rotation, children,
+}) => {
+    if (!rotation) return <>{children}</>;
+    const frame = frameOf(node, rotation);
+    return (
+        <g transform={
+            `translate(${node.width / 2} ${node.height / 2}) rotate(${rotation}) `
+            + `translate(${-frame.w / 2} ${-frame.h / 2})`
+        }>
+            {children}
+        </g>
+    );
+};

@@ -57,6 +57,8 @@ export interface OrthogonalRouterOptions {
     stub?: number;
     /** Corner radius, px. 0 (the default) gives square corners. */
     radius?: number;
+    /** Gap left around a node when a wire has to escape past its body, px. Defaults to `stub`. */
+    clearance?: number;
 }
 
 const isHorizontal = (side: ConnectionPointSide) => side === "left" || side === "right";
@@ -66,6 +68,79 @@ const inferSide = (from: Point, to: Point): ConnectionPointSide => {
     if (Math.abs(to.x - from.x) >= Math.abs(to.y - from.y)) return to.x >= from.x ? "right" : "left";
     return to.y >= from.y ? "bottom" : "top";
 };
+
+interface Box { left: number; right: number; top: number; bottom: number; cx: number; cy: number }
+
+const boxOf = (node: CanvasNode): Box => ({
+    left: node.position.x,
+    right: node.position.x + node.width,
+    top: node.position.y,
+    bottom: node.position.y + node.height,
+    cx: node.position.x + node.width / 2,
+    cy: node.position.y + node.height / 2,
+});
+
+/** The axis a wire is free to move along next, out of one endpoint. */
+type Axis = "h" | "v";
+
+/**
+ * How a wire leaves one port: the stub, plus — when it would otherwise have to double back across
+ * its own node — a perpendicular segment that clears the body first.
+ *
+ * This is what keeps a two-terminal part readable. A resistor's A and B pins sit on opposite sides at
+ * the same offset, so a wire from A heading right would run straight through the body and out over B,
+ * leaving no way to see which terminal it actually lands on. Escaping perpendicular makes the
+ * connection unambiguous and keeps the body clear, without the router needing to know about any node
+ * but this one.
+ */
+const departure = (
+    port: Point,
+    side: ConnectionPointSide | undefined,
+    stubEnd: Point,
+    node: CanvasNode,
+    target: Point,
+    clearance: number,
+): { points: Point[]; axis: Axis } => {
+    const horizontal = isHorizontal(side ?? inferSide(port, target));
+    // A loose end being dragged has no side and no node of its own to clear.
+    if (!side) return { points: [stubEnd], axis: horizontal ? "h" : "v" };
+
+    const box = boxOf(node);
+    const normal = SIDE_NORMALS[side];
+    const mustClear = horizontal
+        ? (normal.x < 0 ? target.x > box.left : target.x < box.right)
+        : (normal.y < 0 ? target.y > box.top : target.y < box.bottom);
+
+    if (!mustClear) return { points: [stubEnd], axis: horizontal ? "h" : "v" };
+
+    // The escape segment itself is perpendicular, but the wire resumes along the port's own axis
+    // once clear of the body — so the axis handed to `join` is the same either way. Only the extra
+    // waypoint differs.
+    if (horizontal) {
+        // Ties go up, so parallel wires off a row of identical parts stay parallel.
+        const y = target.y <= box.cy ? box.top - clearance : box.bottom + clearance;
+        return { points: [stubEnd, { x: stubEnd.x, y }], axis: "h" };
+    }
+    const x = target.x <= box.cx ? box.left - clearance : box.right + clearance;
+    return { points: [stubEnd, { x, y: stubEnd.y }], axis: "v" };
+};
+
+/** Orthogonal waypoints joining two points that are each already travelling along a known axis. */
+const join = (a: Point, axisA: Axis, b: Point, axisB: Axis): Point[] => {
+    if (axisA === "h" && axisB === "h") {
+        const mx = (a.x + b.x) / 2;
+        return [{ x: mx, y: a.y }, { x: mx, y: b.y }];
+    }
+    if (axisA === "v" && axisB === "v") {
+        const my = (a.y + b.y) / 2;
+        return [{ x: a.x, y: my }, { x: b.x, y: my }];
+    }
+    return axisA === "h" ? [{ x: b.x, y: a.y }] : [{ x: a.x, y: b.y }];
+};
+
+/** Drops zero-length segments, which would otherwise emit degenerate corners. */
+const dedupe = (points: Point[]): Point[] =>
+    points.filter((point, i) => i === 0 || point.x !== points[i - 1].x || point.y !== points[i - 1].y);
 
 /** Emits `M`/`L` through the given points, replacing each corner with a quarter-arc when `radius > 0`. */
 const emitPath = (points: Point[], radius: number): string => {
@@ -98,11 +173,14 @@ const emitPath = (points: Point[], radius: number): string => {
 };
 
 /**
- * Right-angled routing: a straight stub out of each port, then axis-aligned runs between them. Makes
- * no attempt to avoid other nodes — it routes between two ports, not around the diagram.
+ * Right-angled routing: a straight stub out of each port, a perpendicular escape when a wire would
+ * otherwise cross the body of the node it just left, then axis-aligned runs between the two.
+ *
+ * It clears each endpoint's *own* node only. It is not a general obstacle-avoiding router and will
+ * still cross unrelated parts.
  */
 export const orthogonalRouter = (options: OrthogonalRouterOptions = {}): EdgeRouter<any> => {
-    const { stub = 16, radius = 0 } = options;
+    const { stub = 16, radius = 0, clearance } = options;
 
     return ({ from, to }) => {
         const p1 = from.position;
@@ -113,22 +191,21 @@ export const orthogonalRouter = (options: OrthogonalRouterOptions = {}): EdgeRou
         const n2 = SIDE_NORMALS[side2];
         const s1 = { x: p1.x + n1.x * stub, y: p1.y + n1.y * stub };
         const s2 = { x: p2.x + n2.x * stub, y: p2.y + n2.y * stub };
+        const gap = clearance ?? stub;
 
-        let waypoints: Point[];
-        if (isHorizontal(side1) !== isHorizontal(side2)) {
-            // Perpendicular: one corner, taking x from whichever end leaves horizontally.
-            const corner = isHorizontal(side1) ? { x: s2.x, y: s1.y } : { x: s1.x, y: s2.y };
-            waypoints = [corner];
-        } else if (isHorizontal(side1)) {
-            // Both horizontal: jog across at the midpoint of the run.
-            const mx = (s1.x + s2.x) / 2;
-            waypoints = [{ x: mx, y: s1.y }, { x: mx, y: s2.y }];
-        } else {
-            const my = (s1.y + s2.y) / 2;
-            waypoints = [{ x: s1.x, y: my }, { x: s2.x, y: my }];
-        }
+        const d1 = departure(p1, from.side, s1, from.node, p2, gap);
+        const d2 = departure(p2, to.side, s2, to.node, p1, gap);
+        const end1 = d1.points[d1.points.length - 1];
+        const end2 = d2.points[d2.points.length - 1];
 
-        const points = [p1, s1, ...waypoints, s2, p2];
-        return { d: emitPath(points, radius), labelAnchor: midpoint(s1, s2) };
+        const points = dedupe([
+            p1,
+            ...d1.points,
+            ...join(end1, d1.axis, end2, d2.axis),
+            ...[...d2.points].reverse(),
+            p2,
+        ]);
+
+        return { d: emitPath(points, radius), labelAnchor: midpoint(end1, end2) };
     };
 };
