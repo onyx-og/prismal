@@ -121,3 +121,49 @@ export const useElScrollPosition = (
 
     return scrollPosition;
 }
+/**
+ * @typedef {'up' | 'down'} ScrollDirection
+ * @description The direction of the user's last meaningful scroll movement.
+ */
+export type ScrollDirection = 'up' | 'down';
+
+/**
+ * @function useScrollDirection
+ * @description Tracks which way the user is scrolling. Movements smaller than
+ * `minDelta` are ignored, so touchpad jitter and scroll-anchoring nudges don't
+ * flip the direction back and forth.
+ * @param {number} [minDelta=8] Minimum movement, in px, to register a direction change.
+ * @param {HTMLElement | Document} [scrollEl=document] The element to attach the scroll listener to.
+ * @returns {ScrollDirection | null} The last scroll direction, or null before any scroll.
+ * @example
+ * const direction = useScrollDirection();
+ * const hidden = direction === 'down';
+ */
+export const useScrollDirection = (
+    minDelta: number = 8,
+    scrollEl: HTMLElement | Document = document,
+): ScrollDirection | null => {
+    const [direction, setDirection] = useState<ScrollDirection | null>(null);
+
+    useEffect(() => {
+        const read = () => scrollEl instanceof Document
+            ? window.scrollY
+            : scrollEl.scrollTop;
+        let lastY = read();
+
+        const handleScroll = () => {
+            const y = read();
+            const delta = y - lastY;
+            if (Math.abs(delta) < minDelta) return;
+            lastY = y;
+            setDirection(delta > 0 ? 'down' : 'up');
+        };
+
+        scrollEl.addEventListener('scroll', handleScroll);
+        return () => {
+            scrollEl.removeEventListener('scroll', handleScroll);
+        };
+    }, [minDelta, scrollEl]);
+
+    return direction;
+}

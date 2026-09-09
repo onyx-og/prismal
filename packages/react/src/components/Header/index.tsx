@@ -5,7 +5,7 @@ import {
 import ComponentProps from "../Component";
 import "./index.scss";
 import { setAccentStyle, setBorderRadius, setBoxElevation } from "utils/";
-import { useElScrollThreshold } from "hooks/useScrollPosition";
+import { useElScrollThreshold, useScrollDirection } from "hooks/useScrollPosition";
 
 /**
  * @typedef {object} HeaderProps
@@ -22,6 +22,12 @@ export interface HeaderProps extends ComponentProps {
     sticky?: boolean;
     /** Additional CSS class to apply when the header is sticky. */
     stickyClass?: string;
+    /**
+     * Tucks the sticky header away instead of keeping it pinned: scrolling
+     * down (away from it) slides it out of view, scrolling back up (towards
+     * it) brings it back. Only meaningful together with `sticky`.
+     */
+    tuck?: boolean;
 }
 
 /**
@@ -42,7 +48,8 @@ const Header = forwardRef((props: HeaderProps, ref) => {
         accent, accentLight, accentDark,
         borderRadius, elevation,
         children,
-        sticky = true, stickyClass
+        sticky = true, stickyClass,
+        tuck = false
     } = props;
 
 
@@ -101,11 +108,13 @@ const Header = forwardRef((props: HeaderProps, ref) => {
         (headerRef.current?.clientHeight || 0) / 2
     );
 
-    useEffect(() => {
-        if (thresholdTrigger) {
-            console.log("Scrolled past the top of the header");
-        }
-    }, [thresholdTrigger]);
+    // Direction of the last meaningful scroll. Until the user scrolls up, a
+    // tucking header stays tucked -- including at the moment the flyout
+    // activates, which only happens while scrolling *down* past the header, so
+    // with `tuck` the flyout never pops in mid-scroll; it waits to be
+    // scrolled towards.
+    const scrollDirection = useScrollDirection();
+    const tucked = tuck && sticky && thresholdTrigger && scrollDirection !== 'up';
 
     /**
      * @member nav
@@ -117,6 +126,7 @@ const Header = forwardRef((props: HeaderProps, ref) => {
         if (navClass) navClass_ = `${navClass_} ${navClass}`;
         if (thresholdTrigger && sticky) {
             navClass_ = `${navClass_} prismal-header-nav-flyout`;
+            if (tucked) navClass_ = `${navClass_} prismal-header-nav-tucked`;
             if (stickyClass) {
                 navClass_ = `${navClass_} ${stickyClass}`;
             }
@@ -125,7 +135,7 @@ const Header = forwardRef((props: HeaderProps, ref) => {
         return <div ref={setLowNodeRef} className={navClass_}>
             {children}
         </div>
-    }, [thresholdTrigger, children, sticky, stickyClass, navClass, setLowNodeRef]);
+    }, [thresholdTrigger, tucked, children, sticky, stickyClass, navClass, setLowNodeRef]);
 
     return <header data-id={dataId} style={style_} ref={setHeaderRef} className={className_}>
         {nav}

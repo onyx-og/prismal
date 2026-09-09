@@ -19,6 +19,15 @@
             position: fixed;
             top: 0;
             left: 0;
+            transition: transform var(--motion-duration-base) var(--motion-ease-standard);
+        }
+
+        // The tucked form of the flyout: slid just out of view above the
+        // viewport, so revealing is a slide back down. Transform rather than
+        // top/height -- composited, and the element keeps its box (it can be
+        // measured, and the reveal has a real position to animate from).
+        &.prismal-header-nav-tucked {
+            transform: translateY(-100%);
         }
     }
 }

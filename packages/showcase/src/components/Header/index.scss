@@ -1,3 +1,5 @@
+// Translucent over the page, from the themed surface rather than literal
+// white so the demo header follows the light/dark toggle.
 .sticky-header-nav {
-    background-color: rgba(255,255,255,0.9);
+    background-color: color-mix(in srgb, var(--prismal-surface-raised) 90%, transparent);
 }

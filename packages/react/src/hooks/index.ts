@@ -6,7 +6,7 @@ import useModal from "./useModal";
 import useSidebar from "./useSidebar";
 import useTransitionState from "./useTransitionState";
 import type { TransitionPhase } from "./useTransitionState";
-import { useElScrollThreshold, useElScrollPosition, useScrollThreshold} from "hooks/useScrollPosition";
+import { useElScrollThreshold, useElScrollPosition, useScrollThreshold, useScrollDirection } from "hooks/useScrollPosition";
 import useBreakpoint from "./useBreakpoint";
 import type { Breakpoint, UseBreakpointOptions, UseBreakpointResult } from "./useBreakpoint";
 
@@ -17,7 +17,7 @@ export {
     useCursorPosition,
     useModal, useSidebar,
     useTransitionState,
-    useElScrollThreshold, useElScrollPosition, useScrollThreshold,
+    useElScrollThreshold, useElScrollPosition, useScrollThreshold, useScrollDirection,
     useBreakpoint
 }
 export type { TransitionPhase, Breakpoint, UseBreakpointOptions, UseBreakpointResult };

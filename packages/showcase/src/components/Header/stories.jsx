@@ -41,7 +41,8 @@ const meta = {
         accent: { control: 'color' },
         accentDark: { control: 'color' },
         accentLight: { control: 'color' },
-        flyOut: { control: 'boolean', defaultValue: true }
+        sticky: { control: 'boolean' },
+        tuck: { control: 'boolean' },
     },
     tags: ['!autodocs'],
 };
@@ -75,4 +76,21 @@ Default.args = {
         flexDirection: "column",
         alignItems: "center",
     }}><p style={{ flex: 1 }}>Sticky header</p></div>,
+};
+
+/**
+ * The tucking form of the sticky header: scrolling down (away from it) slides
+ * it out of view, scrolling back up (towards it) brings it back. Scroll past
+ * the header, keep going, then reverse.
+ */
+export const Tucking = {};
+Tucking.parameters = Default.parameters;
+Tucking.args = {
+    ...Default.args,
+    tuck: true,
+    children: <div style={{
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+    }}><p style={{ flex: 1 }}>Tucking header — scroll down to hide me, up to reveal me</p></div>,
 };
