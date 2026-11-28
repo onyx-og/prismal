@@ -1,5 +1,5 @@
 import {
-    FC, ReactNode, useRef, useMemo, useEffect, useCallback
+    FC, ReactNode, useRef, useMemo, useEffect, useCallback, useState
 } from 'react';
 import ComponentProps from '../Component';
 import { setAccentStyle } from 'utils/colors';
@@ -32,6 +32,10 @@ export interface DropdownProps extends ComponentProps {
     type?: 'primary' | 'default';
     /** Manually toggles visibility */
     isOpen?: boolean;
+    /** Opens the dropdown on hover in addition to click/focus */
+    hover?: boolean;
+    /** Close delay grace period in milliseconds when hover=true. Defaults to 200ms. */
+    closeDelayMs?: number;
 }
 
 /**
@@ -48,6 +52,8 @@ const Dropdown: FC<DropdownProps> = (props) => {
     const {
         toggleElement,
         isOpen = false,
+        hover = false,
+        closeDelayMs = 200,
         children,
         className, style,
         accent, accentLight, accentDark,
@@ -55,8 +61,23 @@ const Dropdown: FC<DropdownProps> = (props) => {
         type = 'primary',
     } = props;
 
+    const [isHovered, setIsHovered] = useState(false);
     const dropdownRef = useRef<HTMLDivElement | null>(null);
     const contentRef = useRef<HTMLDivElement | null>(null);
+    const closeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+    const clearCloseTimeout = useCallback(() => {
+        if (closeTimeoutRef.current !== null) {
+            clearTimeout(closeTimeoutRef.current);
+            closeTimeoutRef.current = null;
+        }
+    }, []);
+
+    useEffect(() => {
+        return () => {
+            clearCloseTimeout();
+        };
+    }, [clearCloseTimeout]);
 
     /**
      * Places the content on whichever side of the toggle it actually fits.
@@ -115,6 +136,23 @@ const Dropdown: FC<DropdownProps> = (props) => {
         }
     }, []);
 
+    const handleMouseEnter = useCallback(() => {
+        if (hover) {
+            clearCloseTimeout();
+            place();
+            setIsHovered(true);
+        }
+    }, [hover, place, clearCloseTimeout]);
+
+    const handleMouseLeave = useCallback(() => {
+        if (hover) {
+            clearCloseTimeout();
+            closeTimeoutRef.current = setTimeout(() => {
+                setIsHovered(false);
+            }, closeDelayMs);
+        }
+    }, [hover, closeDelayMs, clearCloseTimeout]);
+
     /**
      * Re-placed after every render, because the consumer can *move* the toggle
      * and nothing else would say so: a menu anchored to a cursor keeps the same
@@ -150,7 +188,9 @@ const Dropdown: FC<DropdownProps> = (props) => {
 
     let className_ = 'prismal-dropdown';
     if (className) className_ = `${className_} ${className}`;
-    if (isOpen) className_ = `${className_} is-open`;
+    if (hover) className_ = `${className_} is-hoverable`;
+    const open = isOpen || (hover && isHovered);
+    if (open) className_ = `${className_} is-open`;
 
     /**
      * @member toggleEl
@@ -166,11 +206,13 @@ const Dropdown: FC<DropdownProps> = (props) => {
     return <div
         className={className_}
         style={style_}
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
     >
         <div tabIndex={0} className={`prismal-dropdown-select type-${type}`} ref={dropdownRef}>
             {toggleEl}
             {type == 'primary' ? <div className='prismal-dropdown-toggle-btn'></div> : null}
-            <div ref={contentRef} className={`prismal-dropdown-content ${isOpen ? 'open' : ''}`}>
+            <div ref={contentRef} className={`prismal-dropdown-content ${open ? 'open' : ''}`}>
                 {children}
             </div>
         </div>

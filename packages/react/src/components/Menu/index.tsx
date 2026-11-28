@@ -4,10 +4,11 @@ import { setAccentStyle } from 'utils/colors';
 import { setBorderRadius } from 'utils/';
 import "./index.scss";
 
-import MenuItem from "./menu-item";
+import MenuItem, { MenuItemProps } from "./menu-item";
 import Button from "components/Button";
 import { useSidebar } from "hooks/";
 import { useSheetContext, isVerticalSide } from "components/Sheet/context";
+import { MenuContext, useMenuContext } from "./context";
 
 export interface MenuItemData {
     label: ReactNode;
@@ -20,14 +21,32 @@ export interface MenuItemData {
     /** Hover hint / initials source, defaulting to the label's plain text. */
     title?: string;
     className?: string;
+    /** Initial open state if rendered as an inline collapsible submenu in a sidebar. */
+    defaultOpen?: boolean;
+    /** Controlled open state for this submenu. */
+    isOpen?: boolean;
+    /** Callback when this submenu is toggled. */
+    onToggle?: (open: boolean) => void;
+    /** URL this item links to. */
+    href?: string;
+    /** Marks this item as linking to the current page. Sets aria-current="page". */
+    isCurrent?: boolean;
+    /** Explicit aria-current value ('page' | 'step' | 'location' | 'date' | 'time' | 'true' | 'false' | boolean). */
+    ariaCurrent?: 'page' | 'step' | 'location' | 'date' | 'time' | 'true' | 'false' | boolean;
 }
 
-interface MenuProps extends ComponentProps {
+export interface MenuProps extends ComponentProps {
     className?: string;
     style?: CSSProperties;
     spacing?: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
     children?: ReactNode;
     data?: MenuItemData[];
+    /**
+     * Display mode of the menu:
+     * - 'horizontal': standard horizontal bar (default outside sidebars).
+     * - 'vertical': vertical list with inline collapsible submenus (default inside sidebars).
+     */
+    mode?: 'horizontal' | 'vertical';
 }
 
 const spacingMap = {
@@ -41,8 +60,20 @@ const spacingMap = {
 const Menu: React.FC<MenuProps> = (props) => {
     const { className, style, 
         accent, accentDark, accentLight,
-        spacing = 'md', children, data
+        spacing = 'md', children, data,
+        mode
     } = props;
+
+    const parentContext = useMenuContext();
+
+    // A Menu inside a left/right Sheet is laid out as a vertical list, so the
+    // horizontal overflow-into-a-sidebar behaviour below does not apply --
+    // there items adapt to the panel's width instead (ellipsis truncation, or
+    // icon-only when the panel is collapsed). A top/bottom sheet is a bar and
+    // stays a row, so it keeps the overflow behaviour.
+    const { inSheet, side } = useSheetContext();
+    const inSidebar = inSheet && isVerticalSide(side);
+    const isVertical = mode ? mode === 'vertical' : (inSidebar || parentContext.isVertical);
 
     const style_ = {
         ...style,
@@ -54,26 +85,30 @@ const Menu: React.FC<MenuProps> = (props) => {
             <MenuItem
                 key={index}
                 label={item.label}
+                href={item.href}
+                isCurrent={item.isCurrent}
+                ariaCurrent={item.ariaCurrent}
                 onClick={item.onClick}
                 icon={item.icon}
                 iconName={item.iconName}
                 title={item.title}
                 className={item.className}
+                defaultOpen={item.defaultOpen}
+                isOpen={item.isOpen}
+                onToggle={item.onToggle}
             >
-                {item.items && <Menu spacing={spacing} data={item.items} />}
+                {item.items && (
+                    <Menu
+                        spacing={spacing}
+                        data={item.items}
+                        mode={isVertical ? 'vertical' : 'horizontal'}
+                    />
+                )}
             </MenuItem>
         ));
-    },[spacing]);
+    }, [spacing, isVertical]);
 
     const items = data ? renderItems(data) : children;
-
-    // A Menu inside a left/right Sheet is laid out as a vertical list, so the
-    // horizontal overflow-into-a-sidebar behaviour below does not apply --
-    // there items adapt to the panel's width instead (ellipsis truncation, or
-    // icon-only when the panel is collapsed). A top/bottom sheet is a bar and
-    // stays a row, so it keeps the overflow behaviour.
-    const { inSheet, side } = useSheetContext();
-    const inSidebar = inSheet && isVerticalSide(side);
 
     // Detects when the Menu no longer has room to lay its items out in a row:
     // `measureRef` always renders the items unwrapped/off-flow so its natural
@@ -83,7 +118,7 @@ const Menu: React.FC<MenuProps> = (props) => {
     const [collapsed, setCollapsed] = useState(false);
 
     useEffect(() => {
-        if (inSidebar) {
+        if (isVertical) {
             setCollapsed(false);
             return;
         }
@@ -101,37 +136,53 @@ const Menu: React.FC<MenuProps> = (props) => {
         observer.observe(wrapper);
         observer.observe(measure);
         return () => observer.disconnect();
-    }, [items, inSidebar]);
+    }, [items, isVertical]);
 
     const { Sidebar, open } = useSidebar();
 
     let menuClass = `prismal-menu ${className || ''}`;
     if (collapsed) menuClass = `${menuClass} is-collapsed`;
+    if (isVertical) menuClass = `${menuClass} is-vertical`;
     if (inSidebar) menuClass = `${menuClass} is-in-sidebar`;
 
     setAccentStyle(style_, { accent, accentLight, accentDark });
 
-    if (inSidebar) {
-        return <div className={menuClass} style={style_} ref={wrapperRef}>
-            <div className="prismal-menu-items">{items}</div>
-        </div>
+    const contextValue = {
+        isVertical,
+        spacing,
+        depth: parentContext.depth + 1
+    };
+
+    if (isVertical) {
+        return (
+            <MenuContext.Provider value={contextValue}>
+                <div className={menuClass} style={style_} ref={wrapperRef}>
+                    <div className="prismal-menu-items">{items}</div>
+                </div>
+            </MenuContext.Provider>
+        );
     }
 
-    return <div className={menuClass} style={style_} ref={wrapperRef}>
-        <div className="prismal-menu-measure" aria-hidden="true" ref={measureRef}>
-            {items}
-        </div>
-        {collapsed
-            ? <Button shape="circle" type="text" iconName="navicon" onClick={open} />
-            : <div className="prismal-menu-items">{items}</div>
-        }
-        <Sidebar>
-            <div className="prismal-menu-sidebar-items">
-                {items}
+    return (
+        <MenuContext.Provider value={contextValue}>
+            <div className={menuClass} style={style_} ref={wrapperRef}>
+                <div className="prismal-menu-measure" aria-hidden="true" ref={measureRef}>
+                    {items}
+                </div>
+                {collapsed
+                    ? <Button shape="circle" type="text" iconName="navicon" onClick={open} />
+                    : <div className="prismal-menu-items">{items}</div>
+                }
+                <Sidebar>
+                    <div className="prismal-menu-sidebar-items">
+                        {items}
+                    </div>
+                </Sidebar>
             </div>
-        </Sidebar>
-    </div>
+        </MenuContext.Provider>
+    );
 }
 
-export {MenuItem};
+export { MenuItem, MenuContext, useMenuContext };
+export type { MenuItemProps };
 export default Menu;

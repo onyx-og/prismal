@@ -22,7 +22,7 @@ import Textarea, { TextareaProps } from "./components/Form/Textarea";
 import Marquee from "./components/Marquee";
 import Dropdown from "./components/Dropdown";
 import Tooltip from "./components/Tooltip";
-import Menu, {MenuItem, MenuItemData} from "./components/Menu"
+import Menu, {MenuItem, MenuItemData, MenuContext, useMenuContext, MenuProps, MenuItemProps} from "./components/Menu";
 import List from "./components/List";
 import Masonry from "./components/Masonry";
 import Modal from "./components/Modal";
@@ -166,7 +166,8 @@ export {Icon, Card, Modal, Alert, SearchBar, Sidebar, Sheet};
 export { Form, Select, TextInput, Toggle, NumberInput, FileInput, Range, DateInput, DateInputCombo, Textarea, InputRefType };
 export type { DateRange, TextareaProps };
 export { Dropdown, Tooltip };
-export { Menu, MenuItem, MenuItemData };
+export { Menu, MenuItem, MenuItemData, MenuContext, useMenuContext };
+export type { MenuProps, MenuItemProps };
 export { LazyItem, ParallaxItem };
 export { Chip };
 export type { ChipProps };

@@ -50,6 +50,8 @@
             right: var(--dropdown-content-right, auto);
             top: var(--dropdown-content-top, 100%);
             bottom: var(--dropdown-content-bottom, auto);
+            min-width: 10rem;
+            z-index: 100;
             margin-top: var(--dropdown-content-margin-top, 0.2em);
             margin-bottom: var(--dropdown-content-margin-bottom, 0);
 
@@ -146,7 +148,8 @@
     // reach only its *own* select. A nested Dropdown's select is a descendant
     // of this one's content, so without `>` this block opened every submenu
     // inside an open dropdown at once.
-    &.is-open {
+    &.is-open,
+    &.is-hoverable:hover {
         &>.prismal-dropdown-select {
             z-index: vars.$zindex-0;
 
@@ -170,7 +173,19 @@
                 }
             }
         }
+    }
 
+    &.is-hoverable {
+        .prismal-dropdown-content::before {
+            content: '';
+            position: absolute;
+            top: -0.75rem;
+            bottom: -0.75rem;
+            left: -0.5rem;
+            right: -0.5rem;
+            pointer-events: auto;
+            z-index: -1;
+        }
     }
 }
 // Open reveal: the panel uncovers in width, then in height, and finally drops

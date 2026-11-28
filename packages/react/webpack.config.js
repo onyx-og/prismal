@@ -72,6 +72,7 @@ const components = {
         header: ['./src/components/Header/index.scss', './src/styles/theme.scss'],
         actionBar: ['./src/components/ActionBar/index.scss', './src/styles/theme.scss'],
         accordion: ['./src/components/Accordion/index.scss', './src/styles/theme.scss'],
+        menu: ['./src/components/Menu/index.scss', './src/styles/theme.scss'],
         lazyItem: ['./src/components/LazyItem/index.scss'],
         view: ['./src/components/View/index.scss', './src/styles/theme.scss'],
         tabs: ['./src/components/Tabs/index.scss', './src/styles/theme.scss'],

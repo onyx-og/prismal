@@ -46,8 +46,47 @@
     white-space: normal;
 }
 
+// Group container for a vertical/sidebar item with an inline collapsible submenu
+.prismal-menu-group {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+
+    .prismal-menu-item {
+        padding: 0.5rem 0.75rem;
+        border-radius: var(--border-radius, 6px);
+        width: 100%;
+
+        &.is-icon-only {
+            padding: 0.5rem 0;
+        }
+    }
+
+    // Collapsible submenu using a CSS grid row transition (0fr -> 1fr)
+    .prismal-menu-submenu {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows var(--motion-duration-slow, 300ms) var(--motion-ease-standard, ease);
+
+        &.is-open {
+            grid-template-rows: 1fr;
+        }
+
+        .prismal-menu-submenu-inner {
+            overflow: hidden;
+            min-height: 0;
+            padding-left: 0.75rem;
+            margin-left: 0.85rem;
+            border-left: 1px solid var(--prismal-border, rgba(127, 127, 127, 0.2));
+            margin-top: 0.25rem;
+            margin-bottom: 0.25rem;
+        }
+    }
+}
+
 // --- Item internals -------------------------------------------------------
-// An item is laid out as [icon][label]; the icon never shrinks and the label
+// An item is laid out as [icon][label][chevron]; the icon never shrinks and the label
 // absorbs whatever width is left, truncating with an ellipsis rather than
 // pushing the row wider than its container.
 .prismal-menu-item {
@@ -56,6 +95,14 @@
     gap: 0.5em;
     min-width: 0;
     max-width: 100%;
+    cursor: pointer;
+    box-sizing: border-box;
+    user-select: none;
+    transition: background-color var(--motion-duration-fast, 150ms) var(--motion-ease-standard, ease);
+
+    // &:hover {
+    //     background-color: var(--prismal-surface-raised, rgba(127, 127, 127, 0.08));
+    // }
 
     .prismal-menu-item-icon {
         display: inline-flex;
@@ -70,6 +117,22 @@
         text-overflow: ellipsis;
         white-space: nowrap;
         display: flex;
+        flex: 1 1 auto;
+    }
+
+    .prismal-menu-item-chevron {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto;
+        margin-left: auto;
+        font-size: 0.7em;
+        opacity: 0.6;
+        transition: transform var(--motion-duration-fast, 200ms) var(--motion-ease-standard, ease);
+
+        &.is-open {
+            transform: rotate(180deg);
+        }
     }
 
     // Icon-only form, used inside a collapsed Sidebar or via `iconOnly`.
@@ -94,15 +157,88 @@
     }
 }
 
-// A Menu nested in a Sidebar is a vertical list filling the panel width, so
-// its items have a definite width to truncate against.
-.prismal-menu.is-in-sidebar {
+// A Menu nested in a Sidebar (or set to vertical mode) is a vertical list filling
+// the panel width, so its items have a definite width to truncate against and
+// submenus expand inline smoothly as an accordion.
+.prismal-menu.is-in-sidebar,
+.prismal-menu.is-vertical {
     display: block;
     width: 100%;
+    overflow: visible;
 
     .prismal-menu-items {
         flex-direction: column;
         align-items: stretch;
         width: 100%;
+        gap: var(--menu-item-padding, 0.25rem);
+    }
+
+    .prismal-menu-item {
+        padding: 0.5rem 0.75rem;
+        border-radius: var(--border-radius, 6px);
+        width: 100%;
+
+        &.is-icon-only {
+            padding: 0.5rem 0;
+        }
+    }
+
+    // Collapsible submenu using a CSS grid row transition (0fr -> 1fr)
+    .prismal-menu-submenu {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows var(--motion-duration-slow, 300ms) var(--motion-ease-standard, ease);
+
+        &.is-open {
+            grid-template-rows: 1fr;
+        }
+
+        .prismal-menu-submenu-inner {
+            overflow: hidden;
+            min-height: 0;
+            padding-left: 0.75rem;
+            margin-left: 0.85rem;
+            border-left: 1px solid var(--prismal-border, rgba(127, 127, 127, 0.2));
+            margin-top: 0.25rem;
+            margin-bottom: 0.25rem;
+        }
     }
 }
+
+// When a Menu is rendered inside a Dropdown (e.g. navbar header submenu)
+.prismal-dropdown-content {
+    .prismal-menu {
+        display: block;
+        width: 100%;
+        min-width: 10rem;
+        overflow: visible;
+
+        .prismal-menu-items {
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            width: 100%;
+            gap: var(--menu-item-padding, 0.25rem);
+        }
+
+        .prismal-menu-item {
+            padding: 0.5rem 0.75rem;
+            border-radius: var(--border-radius, 6px);
+            width: 100%;
+            box-sizing: border-box;
+
+            a {
+                display: flex;
+                align-items: center;
+                width: 100%;
+                color: inherit;
+                text-decoration: none;
+            }
+
+            // &:hover {
+            //     background-color: var(--prismal-surface-raised, rgba(127, 127, 127, 0.12));
+            // }
+        }
+    }
+}
+
