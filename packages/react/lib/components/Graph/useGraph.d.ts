@@ -112,7 +112,7 @@ export declare const useGraph: ({ type, data, keys, onDataProcessed, showMarkers
             value: string;
             pos: number;
         }[];
-        layout: "horizontal" | "vertical";
+        layout: "vertical" | "horizontal";
         candles?: undefined;
         areas?: undefined;
         linePath?: undefined;

@@ -1,6 +1,6 @@
 {
   "name": "@prismal/react",
-  "version": "1.0.11",
+  "version": "1.1.0-beta.0",
   "description": "Full-spectrum design system.",
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
@@ -20,7 +20,9 @@
   "homepage": "https://onyx-og.github.io/prismal",
   "scripts": {
     "build": "rimraf --glob lib/* && webpack --node-env=production && rimraf --glob ./lib/styles/*.js",
-    "test": "jest"
+    "test": "jest",
+    "prepublishOnly": "npm run build",
+    "release:beta": "npm version prerelease --preid beta --no-git-tag-version && npm publish --tag beta"
   },
   "author": "Onyx <hello@onyx.ac> (https://onyx.ac)",
   "contributors": [

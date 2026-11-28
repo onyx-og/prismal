@@ -1,11 +1,12 @@
 import './index.scss';
 import { ReactNode, FC } from 'react';
 import ComponentProps from '../Component';
+import { BgConfig } from 'utils/colors';
 /**
  * @typedef {object} ModalProps
  * @description Props for the Modal component.
  */
-export interface ModalProps extends ComponentProps {
+export interface ModalProps extends ComponentProps, BgConfig {
     /** The ID of the DOM element where the modal should be rendered (portaled). */
     areaId?: string;
     /** Custom header content for the modal. */
@@ -32,6 +33,10 @@ export interface ModalProps extends ComponentProps {
 /**
  * @component Modal
  * @description A modal dialog component that can be rendered in a portal.
+ *
+ * Modal is the centred form of {@link Sheet} -- it is kept as its own component
+ * because `closeModal` and its dialog-only prop set are the established API, but
+ * the behaviour (portal, backdrop, enter/exit animation, header) all lives in Sheet.
  * @param {ModalProps} props The component props.
  * @returns {React.ReactElement} The rendered Modal component.
  * @example

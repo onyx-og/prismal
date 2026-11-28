@@ -35,3 +35,21 @@ export declare const getRandId: () => string;
 export declare const reCloneChildren: (children: React.ReactNode, targetType: React.ElementType, newProps: {
     [key: string]: any;
 }) => React.ReactNode;
+/**
+ * @function textFromNode
+ * @description Recursively extracts the plain text content of a ReactNode.
+ * Used where a node has to be reduced to a string (labels -> initials,
+ * tooltips, `title` attributes).
+ * @param {any} node The node to flatten.
+ * @returns {string} The concatenated text, trimmed.
+ */
+export declare const textFromNode: (node: any) => string;
+/**
+ * @function getInitials
+ * @description Derives up to `max` uppercase initials from a piece of text, used
+ * as the icon-only fallback when no icon is available.
+ * @param {string} text The source text.
+ * @param {number} [max=2] Maximum number of initials to return.
+ * @returns {string} The initials, e.g. "User Settings" -> "US".
+ */
+export declare const getInitials: (text: string, max?: number) => string;

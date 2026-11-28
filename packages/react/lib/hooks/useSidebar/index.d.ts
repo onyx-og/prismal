@@ -7,25 +7,47 @@ import { SidebarProps } from 'components/Sidebar';
  * @property {boolean} state The current visibility state of the sidebar.
  * @property {() => void} open A function to open the sidebar.
  * @property {() => void} close A function to close the sidebar.
+ * @property {boolean} collapsed Whether the sidebar is in its collapsed (icon rail) form.
+ * @property {() => void} collapse A function to collapse the sidebar to its icon rail.
+ * @property {() => void} expand A function to expand the sidebar back to full width.
+ * @property {() => void} toggleCollapsed A function to flip the collapsed state.
  */
 type UseSidebarReturn = {
     Sidebar: FC<SidebarProps>;
     state: boolean;
     open: () => void;
     close: () => void;
+    collapsed: boolean;
+    collapse: () => void;
+    expand: () => void;
+    toggleCollapsed: () => void;
 };
 /**
  * @function useSidebar
  * @description A custom hook to manage the state of a Sidebar component.
  * @param {object} [config] Configuration for the sidebar.
  * @param {string} [config.areaId] The ID of the DOM element to render the sidebar into.
+ * @param {boolean} [config.collapsible] Shows the built-in collapse/expand toggle.
+ * @param {boolean} [config.defaultCollapsed] Whether the sidebar starts collapsed.
+ * @param {'overlay'|'static'} [config.mode] Whether the sidebar floats over the page or sits in the layout.
  * @returns {UseSidebarReturn} An object containing the Sidebar component and state management functions.
  * @example
  * const { Sidebar, open } = useSidebar();
  * <Button onClick={open}>Open Sidebar</Button>
  * <Sidebar>Content</Sidebar>
+ * @example
+ * // Collapsible sidebar: items inside it fall back to icons when collapsed
+ * const { Sidebar, open } = useSidebar({ collapsible: true });
+ * <Sidebar><Menu data={items} /></Sidebar>
+ * @example
+ * // Static sidebar: always on screen, `open`/`close` are unused
+ * const { Sidebar, toggleCollapsed } = useSidebar({ mode: 'static', collapsible: true });
+ * <Sidebar><Menu data={items} /></Sidebar>
  */
 declare const useSidebar: (config?: {
     areaId?: string;
+    collapsible?: boolean;
+    defaultCollapsed?: boolean;
+    mode?: 'overlay' | 'static';
 }) => UseSidebarReturn;
 export default useSidebar;

@@ -36,3 +36,21 @@ export declare const useElScrollThreshold: (elementRef: RefObject<HTMLElement | 
  * const position = useElScrollPosition(myRef, refSet);
  */
 export declare const useElScrollPosition: (elementRef: RefObject<HTMLElement | null>, refTrigger: boolean | string | number, scrollEl?: HTMLElement | Document) => number | undefined;
+/**
+ * @typedef {'up' | 'down'} ScrollDirection
+ * @description The direction of the user's last meaningful scroll movement.
+ */
+export type ScrollDirection = 'up' | 'down';
+/**
+ * @function useScrollDirection
+ * @description Tracks which way the user is scrolling. Movements smaller than
+ * `minDelta` are ignored, so touchpad jitter and scroll-anchoring nudges don't
+ * flip the direction back and forth.
+ * @param {number} [minDelta=8] Minimum movement, in px, to register a direction change.
+ * @param {HTMLElement | Document} [scrollEl=document] The element to attach the scroll listener to.
+ * @returns {ScrollDirection | null} The last scroll direction, or null before any scroll.
+ * @example
+ * const direction = useScrollDirection();
+ * const hidden = direction === 'down';
+ */
+export declare const useScrollDirection: (minDelta?: number, scrollEl?: HTMLElement | Document) => ScrollDirection | null;

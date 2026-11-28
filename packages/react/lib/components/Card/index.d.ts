@@ -1,11 +1,12 @@
 import { ReactNode, FC } from "react";
 import './index.scss';
 import ComponentProps from '../Component';
+import { BgConfig } from 'utils/colors';
 /**
  * @typedef {object} CardProps
  * @description Props for the Card component.
  */
-export interface CardProps extends ComponentProps {
+export interface CardProps extends ComponentProps, BgConfig {
     /** The content for the card's header section. */
     header?: ReactNode;
     /** Additional CSS class for the header. */

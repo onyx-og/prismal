@@ -16,6 +16,12 @@ export interface HeaderProps extends ComponentProps {
     sticky?: boolean;
     /** Additional CSS class to apply when the header is sticky. */
     stickyClass?: string;
+    /**
+     * Tucks the sticky header away instead of keeping it pinned: scrolling
+     * down (away from it) slides it out of view, scrolling back up (towards
+     * it) brings it back. Only meaningful together with `sticky`.
+     */
+    tuck?: boolean;
 }
 /**
  * @component Header

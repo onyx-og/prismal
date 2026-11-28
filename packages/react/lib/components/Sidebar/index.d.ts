@@ -1,11 +1,24 @@
 import { JSX, FC, ReactNode } from 'react';
 import './index.scss';
+import { SheetSide } from 'components/Sheet/context';
 import ComponentProps from '../Component';
+import { BgConfig } from 'utils/colors';
+/** The edges a Sidebar can attach to. Excludes `center`, which is a Modal. */
+export type SidebarSide = Exclude<SheetSide, 'center'>;
 /**
  * @typedef {object} SidebarProps
  * @description Props for the Sidebar component.
  */
-export interface SidebarProps extends ComponentProps {
+export interface SidebarProps extends ComponentProps, BgConfig {
+    /** Which edge the sidebar is attached to. Defaults to `left`. */
+    side?: SidebarSide;
+    /**
+     * How the sidebar occupies the page.
+     * - `overlay` (default): floats over the page behind a backdrop, sliding in
+     *   and out with `visible`.
+     * - `static`: rendered inline as part of the layout, always on screen.
+     */
+    mode?: 'overlay' | 'static';
     /** The ID of the DOM element where the sidebar should be rendered. */
     areaId?: string;
     /** Callback function to close the sidebar. */
@@ -16,17 +29,50 @@ export interface SidebarProps extends ComponentProps {
     footer?: JSX.Element;
     /** The main content of the sidebar. */
     children?: ReactNode;
-    /** Controls the visibility of the sidebar. */
+    /** Controls the visibility of the sidebar. Ignored in `static` mode. */
     visible?: boolean;
+    /**
+     * Renders the sidebar collapsed: a rail (left/right) or bar (top/bottom)
+     * that stays on screen but only has room for icons. Content is told about
+     * this through the sheet context, so Menu items switch to icon-only.
+     */
+    collapsed?: boolean;
+    /** Shows the built-in collapse/expand toggle. */
+    collapsible?: boolean;
+    /** Callback invoked by the toggle, the handle and the edge drag. */
+    toggleCollapsed?: () => void;
+    /** Size of the collapsed rail/bar. Defaults to `3.5rem`. */
+    collapsedWidth?: string;
+    /** Size of the expanded panel along its axis. */
+    width?: string;
+    /** Lets the collapsed state be driven by dragging the panel's inner edge. */
+    dragEdge?: boolean;
+    /** Travel, in px, at which an edge drag is recognised. Defaults to 12. */
+    dragThreshold?: number;
+    /**
+     * The handle on the panel's inner edge. `false`/omitted for none, `true`
+     * for the default chevron button, or an element to use as-is.
+     */
+    handle?: boolean | JSX.Element;
 }
 /**
  * @component Sidebar
- * @description A sidebar component that slides in from the side, built on top of the Modal component.
+ * @description A panel attached to an edge of the screen, as an overlay or as a
+ * static part of the layout, with an expanded and a collapsed (icon rail) form.
+ *
+ * Sidebar is the edge-attached form of {@link Sheet} -- kept as its own component
+ * because `closeSidebar`/`width`/`collapsedWidth` are the established API, but the
+ * behaviour all lives in Sheet.
  * @param {SidebarProps} props The component props.
  * @returns {React.ReactElement} The rendered Sidebar component.
  * @example
  * <Sidebar visible={true} closeSidebar={() => {}}>
  *   <p>Sidebar content.</p>
+ * </Sidebar>
+ * @example
+ * // Static rail on the right, collapsible by dragging its edge
+ * <Sidebar mode="static" side="right" dragEdge handle collapsed={c} toggleCollapsed={t}>
+ *   <Menu data={items} />
  * </Sidebar>
  */
 declare const Sidebar: FC<SidebarProps>;

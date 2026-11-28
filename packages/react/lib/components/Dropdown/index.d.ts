@@ -26,6 +26,10 @@ export interface DropdownProps extends ComponentProps {
     type?: 'primary' | 'default';
     /** Manually toggles visibility */
     isOpen?: boolean;
+    /** Opens the dropdown on hover in addition to click/focus */
+    hover?: boolean;
+    /** Close delay grace period in milliseconds when hover=true. Defaults to 200ms. */
+    closeDelayMs?: number;
 }
 /**
  * @component Dropdown
