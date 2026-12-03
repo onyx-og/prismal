@@ -52,7 +52,7 @@ const Chip: FC<ChipProps> = (props) => {
 
     let style_: { [key: string]: any } = {};
     setAccentStyle(style_, { accent, accentLight, accentDark });
-    setBorderRadius(style_, borderRadius);
+    setBorderRadius(style_, borderRadius, true);
     setBoxElevation(style_, elevation);
     style_ = { ...style_, ...style };
 

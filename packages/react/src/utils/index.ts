@@ -8,112 +8,70 @@ export const setElevation = (className: string, elevation: Elevation = 0 ) => {
     }`
     return _className;
 }
+// Component slots. A component that exposes theme slots (--prismal-card-*,
+// --prismal-button-*, ...) passes `deferToTheme`: with no prop given, the
+// helper sets its inline variable to `initial` -- the guaranteed-invalid
+// value -- so the stylesheet falls through its chain: slot, then global
+// token, then built-in default. `initial` also stops an ancestor's value
+// from inheriting in, which a plain unset variable would let through.
+// Without `deferToTheme` the helpers behave as before.
+const DEFER = "initial";
+
+// Padding steps map onto the spacing scale (--prismal-space-N), so they
+// follow a theme's spacing and the host's density. An unrecognised step
+// (including "xl", which this scale has never had) falls back to xs, as before.
 export const setPadding = (
     style: {[key: string]: any},
-    padding: "none" | "xs" | "s" | "m" | "l" | "xl"
+    padding?: "none" | "xs" | "s" | "m" | "l" | "xl",
+    deferToTheme = false
 ) => {
-    let style_ : {[key: string]: any} = {},
-        padding_: string;
-    
-    switch(padding) {
-        case "none":
-            padding_ = "0";
-            break;
-        case "xs":
-            padding_ = "0.25rem";
-            break;
-        case "s":
-            padding_ = "0.5rem";
-            break;
-        case "m":
-            padding_ = "0.75rem";
-            break;
-        case "l":
-            padding_ = "1rem";
-            break;
-        default:
-            padding_ = "0.25rem";
-    }
-    style_['--box-padding'] = padding_;
-
-    return Object.assign(style, style_);
+    const steps: {[key: string]: string} = {
+        none: "0",
+        xs: "var(--prismal-space-1)",
+        s: "var(--prismal-space-2)",
+        m: "var(--prismal-space-3)",
+        l: "var(--prismal-space-4)",
+    };
+    style["--box-padding"] = padding === undefined && deferToTheme
+        ? DEFER
+        : steps[padding as string] ?? steps.xs;
+    return style;
 }
+
+// Elevation N paints --prismal-elevation-N at rest and the next step up as
+// its raised state, so a theme retints both by retinting the scale.
 export const setBoxElevation = (
     style: {[key: string]: any},
-    elevation: Elevation = 0
+    elevation?: Elevation,
+    deferToTheme = false
 ) => {
-    let _style: {[key: string]: any} = {},
-        boxElevation: string = "0",
-        boxElevationSecondary: string = "0";
-    switch(elevation) {
-        case 0:
-           boxElevation = "0"
-           boxElevationSecondary = "0"
-            break;
-        case 1:
-           boxElevation = "rgba(0, 0, 0, 0.1) 0px 0px 5px 0px, rgba(0, 0, 0, 0.1) 0px 0px 1px 0px";
-           boxElevationSecondary = "rgba(0, 0, 0, 0.16) 0px 3px 6px, rgba(0, 0, 0, 0.23) 0px 3px 6px";
-           break;
-        case 2:
-           boxElevation = "rgba(0, 0, 0, 0.16) 0px 3px 6px, rgba(0, 0, 0, 0.23) 0px 3px 6px"
-           boxElevationSecondary = "rgba(0, 0, 0, 0.19) 0px 10px 20px, rgba(0, 0, 0, 0.23) 0px 6px 6px"
-           break;
-        case 3:
-           boxElevation = "rgba(0, 0, 0, 0.19) 0px 10px 20px, rgba(0, 0, 0, 0.23) 0px 6px 6px"
-           boxElevationSecondary = "rgba(0, 0, 0, 0.25) 0px 14px 28px, rgba(0, 0, 0, 0.22) 0px 10px 10px"
-           break;
-        case 4:
-           boxElevation = "rgba(0, 0, 0, 0.25) 0px 14px 28px, rgba(0, 0, 0, 0.22) 0px 10px 10px"
-           boxElevationSecondary = "rgba(0, 0, 0, 0.3) 0px 19px 38px, rgba(0, 0, 0, 0.22) 0px 15px 12px"
-           break;
-        // case 5:
-        //    boxElevation = "rgba(0, 0, 0, 0.3) 0px 19px 38px, rgba(0, 0, 0, 0.22) 0px 15px 12px"
-        //    break;
-        default:
-            boxElevation = "0";
+    if (elevation === undefined && deferToTheme) {
+        style["--box-elevation-primary"] = DEFER;
+        style["--box-elevation-secondary"] = DEFER;
+        return style;
     }
-
-    _style['--box-elevation-primary'] = boxElevation;
-    _style['--box-elevation-secondary'] = boxElevationSecondary;
-
-    return Object.assign(style, _style);
+    const level = elevation !== undefined && elevation >= 1 && elevation <= 4 ? elevation : 0;
+    style["--box-elevation-primary"] = `var(--prismal-elevation-${level})`;
+    style["--box-elevation-secondary"] = `var(--prismal-elevation-${level ? level + 1 : 0})`;
+    return style;
 }
 export type BorderRadius = "none" | "xs" | "sm" | "md" 
     | "lg" | "xl" | "full";
 
+// Each step reads its --prismal-radius-* token. With no prop, the component
+// takes the host's --prismal-radius if one is set, else the xs step (or, with
+// deferToTheme, leaves it to the component's slot chain).
 export const setBorderRadius = (
     style: {[key: string]: any},
-    borderRadius: BorderRadius = "xs"
+    borderRadius?: BorderRadius,
+    deferToTheme = false
 ) => {
-    let _style: {[key: string]: any} = {},
-        _borderRadius;
-
-    switch(borderRadius) {
-        case "none":
-            _borderRadius = "0"
-        break;
-        case "xs":
-            _borderRadius = ".25rem"
-        break;
-        case "sm":
-            _borderRadius = ".5rem"
-        break;
-        case "md":
-            _borderRadius = ".5rem"
-        break;
-        case "lg":
-            _borderRadius = ".75rem"
-        break;
-        case "xl":
-            _borderRadius = "1rem"
-        break;
-        case "full":
-            _borderRadius = "2.5rem"
-        break;
-    }
-    _style['--border-radius'] = _borderRadius;
-
-    return Object.assign(style, _style);
+    style["--border-radius"] = borderRadius
+        ? `var(--prismal-radius-${borderRadius})`
+        : deferToTheme
+            ? DEFER
+            : "var(--prismal-radius, var(--prismal-radius-xs))";
+    return style;
 }
 
 export const getRandId = () => {

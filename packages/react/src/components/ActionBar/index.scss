@@ -7,8 +7,8 @@
     grid-template-areas: "left-area center-area right-area";
     grid-template-columns: minmax(10px, 1fr) auto minmax(10px, 1fr);
     flex-wrap: wrap;
-    padding-top: .5rem;
-    padding-bottom: .5rem;
+    padding-top: var(--prismal-space-2);
+    padding-bottom: var(--prismal-space-2);
     font-family: vars.$font-body;
 
     .prismal-actionbar-child-wref {
@@ -31,8 +31,8 @@
         // TODO: Change accordingly to prismal-actionbar children number
         box-sizing: border-box;
         align-items: center;
-        padding: 0 0.5rem;
-        gap: .5rem;
+        padding: 0 var(--prismal-space-2);
+        gap: var(--prismal-space-2);
     }
     .actionbar-left {
         grid-area: left-area;

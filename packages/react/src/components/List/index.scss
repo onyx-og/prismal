@@ -18,13 +18,13 @@
         .prismal-page-container {
             width: 100%;
             &.padding-s {
-                gap: 1rem;
+                gap: var(--prismal-space-4);
             }
             &.padding-m {
-                gap: 2rem;
+                gap: var(--prismal-space-6);
             }
             &.padding-l {
-                gap: 3rem;
+                gap: var(--prismal-space-7);
             }
         }
     }

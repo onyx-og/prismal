@@ -7,11 +7,11 @@
         flex-direction: row;
         width: 100%;
         // background-color: vars.$light-color;
-        gap: 1rem;
+        gap: var(--prismal-space-4);
         justify-content: space-evenly;
         overflow-x: auto;
         overflow-y: clip;
-        border-radius: var(--border-radius);
+        border-radius: var(--border-radius, var(--prismal-radius, 0));
         font-family: vars.$font-body;
         /*
         &::after {
@@ -48,13 +48,13 @@
                 min-width: 6rem;
                 height: 2.5rem;
                 align-items: center;
-                border-radius: var(--border-radius);
+                border-radius: var(--border-radius, var(--prismal-radius, 0));
                 color: var(--prismal-text);
                 cursor: pointer;
                 
                 &.selected {
                     color: vars.$primary-color;
-                    font-weight: bold;
+                    font-weight: var(--prismal-font-weight-bold);
                 }
 
                 &.selected::after {
@@ -70,7 +70,7 @@
     }
 
     .prismal-tab-content {
-        padding: 1rem;
+        padding: var(--prismal-space-4);
     }
 
 }

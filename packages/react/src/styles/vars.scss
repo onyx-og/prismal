@@ -23,6 +23,88 @@
     --prismal-text: #212121;
     --prismal-text-muted: #666666;
     --prismal-border: #dddddd;
+
+    // Shape tokens. The `borderRadius` prop picks a step of this scale (see
+    // setBorderRadius); a component given no prop uses --prismal-radius when
+    // the host sets one, else the xs step. Retinting a step re-rounds every
+    // component using it, so a theme can go sharp or pill-shaped in one rule.
+    --prismal-radius-none: 0;
+    --prismal-radius-xs: .25rem;
+    --prismal-radius-sm: .5rem;
+    --prismal-radius-md: .5rem;
+    --prismal-radius-lg: .75rem;
+    --prismal-radius-xl: 1rem;
+    --prismal-radius-full: 2.5rem;
+
+    // Elevation scale. The `elevation` prop paints level N as its resting
+    // shadow and level N+1 as its raised (hover/active) shadow; the
+    // .elevation-N utility classes read the same steps. A flat theme sets
+    // them all to `none`.
+    --prismal-elevation-0: none;
+    --prismal-elevation-1: rgba(0, 0, 0, 0.1) 0px 0px 5px 0px, rgba(0, 0, 0, 0.1) 0px 0px 1px 0px;
+    --prismal-elevation-2: rgba(0, 0, 0, 0.16) 0px 3px 6px, rgba(0, 0, 0, 0.23) 0px 3px 6px;
+    --prismal-elevation-3: rgba(0, 0, 0, 0.19) 0px 10px 20px, rgba(0, 0, 0, 0.23) 0px 6px 6px;
+    --prismal-elevation-4: rgba(0, 0, 0, 0.25) 0px 14px 28px, rgba(0, 0, 0, 0.22) 0px 10px 10px;
+    --prismal-elevation-5: rgba(0, 0, 0, 0.3) 0px 19px 38px, rgba(0, 0, 0, 0.22) 0px 15px 12px;
+    // Floating panels (Dropdown content). Its own token rather than an
+    // elevation step so it never inherits a host component's level.
+    --prismal-shadow-overlay: rgba(0, 0, 0, 0.12) 0px 1px 3px, rgba(0, 0, 0, 0.24) 0px 1px 2px;
+
+    // Type scale. Sizes are rem so a component's text holds steady wherever
+    // it sits; sizes that must follow their parent (Button size variants,
+    // chevrons) stay in em and are not part of the scale.
+    --prismal-font-size-xs: .75rem;
+    --prismal-font-size-sm: .875rem;
+    --prismal-font-size-md: 1rem;
+    --prismal-font-size-lg: 1.125rem;
+    --prismal-font-size-xl: 1.5rem;
+    --prismal-font-weight-regular: 400;
+    --prismal-font-weight-medium: 500;
+    --prismal-font-weight-semibold: 600;
+    --prismal-font-weight-bold: 700;
+
+    --prismal-density: 1;
+    @include space-scale;
+
+    // Stroke tokens. Hairlines (input outlines, menu rails, dividers) and the
+    // thick stroke (focus outlines, slider/toggle thumb rings) are px; button
+    // borders are em so they scale with the Button's size variant. Overlaps
+    // that hide a doubled border (ButtonGroup, SearchBar) are derived from
+    // these, so a heavier theme stroke never opens a gap.
+    --prismal-border-width: 1px;
+    --prismal-border-width-thick: 2px;
+    --prismal-control-border-width: .1em;
+
+    // Status colors. Seeded from the Sass variables so a Sass consumer's
+    // `@use ... with ($error-color: ...)` still lands; hosts without Sass
+    // retint the custom property.
+    --prismal-success: #{$success-color};
+    --prismal-warning: #{$warning-color};
+    --prismal-error: #{$error-color};
+}
+
+// Component slot chain: the instance's inline variable (set by a prop), then
+// the theme's component slot, then the given fallback (a global token).
+// Components pair it with the helpers' deferToTheme so an unset prop leaves
+// the inline variable guaranteed-invalid and the chain falls through.
+//   border-radius: vars.slot(--border-radius, --prismal-card-radius, vars.$radius-default);
+@function slot($inline, $slot, $fallback) {
+    @return var(#{$inline}, var(#{$slot}, #{$fallback}));
+}
+$radius-default: var(--prismal-radius, var(--prismal-radius-xs));
+
+// Spacing scale, multiplied by --prismal-density (1 = default). A custom
+// property's calc() resolves where it is declared, so theme.scss re-declares
+// the steps under [data-prismal-density] too: stamping that attribute on any
+// element (or <html>) rescales spacing for its subtree.
+@mixin space-scale {
+    --prismal-space-1: calc(.25rem * var(--prismal-density));
+    --prismal-space-2: calc(.5rem * var(--prismal-density));
+    --prismal-space-3: calc(.75rem * var(--prismal-density));
+    --prismal-space-4: calc(1rem * var(--prismal-density));
+    --prismal-space-5: calc(1.5rem * var(--prismal-density));
+    --prismal-space-6: calc(2rem * var(--prismal-density));
+    --prismal-space-7: calc(3rem * var(--prismal-density));
 }
 
 // The dark half of the theme tokens. Raised surfaces are deliberately a step

@@ -1,9 +1,14 @@
 @use '../../../styles/vars';
+
+// Theme slots shared by every text-like field: --prismal-field-radius,
+// -padding, -border-width, -border-color, -bg. A prop on the instance wins
+// (radius); an unset prop falls to the slot, then the global token.
+$radius: vars.slot(--border-radius, --prismal-field-radius, vars.$radius-default);
 @use '../../../styles/typography';
 @use '../../../styles/layout';
 
 .prismal-input-number {
-    gap: 1rem;
+    gap: var(--prismal-space-4);
     display: flex;
     align-items: flex-start;
     flex-direction: column;
@@ -11,7 +16,7 @@
     &.inline {
         align-items: center;
         flex-direction: row;
-        gap: 1rem;
+        gap: var(--prismal-space-4);
     }
 
     label {
@@ -23,11 +28,11 @@
         // width: 100%;
         background-color: var(--prismal-surface);
         color: var(--prismal-text);
-        padding: 0.5rem 1rem;
+        padding: var(--prismal-field-padding, var(--prismal-space-2) var(--prismal-space-4));
         font-size: inherit;
         border: none;
         background-color: transparent;
-        border-radius: var(--border-radius);
+        border-radius: $radius;
         width: 100%;
         flex: 1;
 
@@ -44,12 +49,13 @@
     .prismal-input {
         display: flex;
         position: relative;
-        border-radius: var(--border-radius);
+        border-radius: $radius;
 
         &.prismal-input-default:has(> input) {
+            background-color: var(--prismal-field-bg, transparent);
             //background-color: transparent;
             // background-color: rgba(var(--color-primary-light_), 0.25);
-            border: 1px solid var(--prismal-border);
+            border: var(--prismal-field-border-width, var(--prismal-border-width)) solid var(--prismal-field-border-color, var(--prismal-border));
         }
 
         &.prismal-input-primary:has(> input) {
@@ -86,16 +92,16 @@
 
 
     .input-errors {
-        color: vars.$error-color;
-        margin-right: .5rem;
-        margin-left: .5rem;
+        color: var(--prismal-error);
+        margin-right: var(--prismal-space-2);
+        margin-left: var(--prismal-space-2);
         @include typography.f6;
     }
 
     &.input-required {
         label::before {
             content: '•';
-            color: vars.$error-color;
+            color: var(--prismal-error);
             position: absolute;
             left: -1rem;
             font-size: inherit;

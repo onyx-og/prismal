@@ -2,8 +2,8 @@
 .prismal-marquee {
     position: relative;
     overflow: hidden;
-    padding: 0 12px;
-    border-left: 1px solid var(--prismal-text-muted);
+    padding: 0 var(--prismal-space-3);
+    border-left: var(--prismal-border-width) solid var(--prismal-text-muted);
     white-space: nowrap;
     flex-shrink: 0;
     

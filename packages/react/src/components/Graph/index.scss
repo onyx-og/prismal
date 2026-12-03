@@ -7,12 +7,12 @@
 
     .graph-title {
         text-align: center;
-        font-weight: 600; // font-semibold
-        font-size: 1.125rem; // text-lg
+        font-weight: var(--prismal-font-weight-semibold); // font-semibold
+        font-size: var(--prismal-font-size-lg); // text-lg
         line-height: 1.75rem;
         // Assuming a CSS variable for text-on-surface color
         // color: var(--color-on-surface); 
-        margin-bottom: 1rem; // mb-4
+        margin-bottom: var(--prismal-space-4); // mb-4
         flex-shrink: 0;
     }
 

@@ -33,7 +33,7 @@
 
 @mixin anim-pulse {
     &:hover, &:focus {
-        animation: pulse 0.5s;
+        animation: pulse calc(var(--motion-duration-slow) * 1.25);
         box-shadow: 0 0 0 2em transparent;
     }
     @keyframes pulse {
@@ -43,8 +43,8 @@
     }
 }
 
-@mixin transition-bounce($props: 'all', $time: 0.5s) {
-    transition: $props $time cubic-bezier(.47, 1.64, .41, .8);
+@mixin transition-bounce($props: 'all', $time: calc(var(--motion-duration-slow) * 1.25)) {
+    transition: $props $time var(--motion-ease-bounce);
 }
 
 // Shared entrance presets, built on the motion tokens above.

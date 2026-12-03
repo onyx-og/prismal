@@ -76,7 +76,7 @@ const DateInputCombo = forwardRef((props: DateInputComboProps, ref: ForwardedRef
 
     let style_: CSSProperties = {};
     setAccentStyle(style_, { accent, accentLight, accentDark });
-    setBorderRadius(style_, borderRadius);
+    setBorderRadius(style_, borderRadius, true);
 
     if (style) style_ = { ...style_, ...style };
 

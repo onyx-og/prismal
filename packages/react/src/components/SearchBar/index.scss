@@ -20,7 +20,7 @@
             border-color: var(--color-primary) !important;
         }
         .prismal-btn {
-            border-width: 1px !important;
+            border-width: var(--prismal-border-width) !important;
             border-color: var(--color-primary) !important;
         }
     }
@@ -37,7 +37,7 @@
         .prismal-btn {
             // Overlap the button's left border onto the input's right border
             // instead of drawing both side by side.
-            margin-left: -1px;
+            margin-left: calc(-1 * var(--prismal-border-width));
             border-top-left-radius: 0;
             border-bottom-left-radius: 0;
         }
@@ -47,7 +47,7 @@
         .prismal-input-text {
             // Overlap the input's left border onto the button's right border
             // instead of drawing both side by side.
-            margin-left: -1px !important;
+            margin-left: calc(-1 * var(--prismal-border-width)) !important;
             .prismal-input, .prismal-input > input {
                 border-top-left-radius: 0;
                 border-bottom-left-radius: 0;
@@ -62,6 +62,6 @@
 
     .prismal-btn {
         margin-left: auto;
-        padding: 0.5rem;
+        padding: var(--prismal-space-2);
     }
 }

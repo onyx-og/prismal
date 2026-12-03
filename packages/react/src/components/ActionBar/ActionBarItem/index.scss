@@ -1,6 +1,6 @@
 .actionbar-item {
-    padding: .25rem;
+    padding: var(--prismal-space-1);
     display: flex;
     justify-content: center;
-    gap: .25rem;
+    gap: var(--prismal-space-1);
 }

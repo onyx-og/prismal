@@ -171,7 +171,7 @@ const TextInput = forwardRef((props: TextInputProps<InputType>, ref: ForwardedRe
 
     let style_: CSSProperties = { ...style };
     setAccentStyle(style_, { accent, accentLight, accentDark });
-    setBorderRadius(style_, borderRadius);
+    setBorderRadius(style_, borderRadius, true);
 
     if (gridPlacement) {
         if (typeof gridPlacement == "string") {

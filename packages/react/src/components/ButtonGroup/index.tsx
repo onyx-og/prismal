@@ -39,7 +39,7 @@ const ButtonGroup: FC<ButtonGroupProps> = (props) => {
         "data-id": dataId,
         className, style,
         accent, accentLight, accentDark,
-        borderRadius, elevation = 0,
+        borderRadius, elevation,
         orientation = "row",
         children, type = 'default'
     } = props;
@@ -50,7 +50,7 @@ const ButtonGroup: FC<ButtonGroupProps> = (props) => {
 
     let style_: { [key: string]: any } = {};
     setAccentStyle(style_, { accent, accentLight, accentDark });
-    setBorderRadius(style_, borderRadius);
+    setBorderRadius(style_, borderRadius, true);
     // Merge and override with provided style
     style_ = { ...style_, ...style };
 

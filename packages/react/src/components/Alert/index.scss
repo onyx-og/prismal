@@ -4,22 +4,23 @@
 
 .prismal-alert {
     position: absolute;
-    box-shadow: 0 15px 20px rgba(0,0,0,.1);
+    // Theme slots: --prismal-alert-bg, -shadow, -radius (corner-radius-s).
+    box-shadow: var(--prismal-alert-shadow, 0 15px 20px rgba(0,0,0,.1));
     z-index: vars.$zindex-3;
     bottom: 0;
     transform: translateY(100px);
     right: 0;
-    background: var(--prismal-surface-raised);
+    background: var(--prismal-alert-bg, var(--prismal-surface-raised));
     color: var(--prismal-text);
     visibility: hidden;
     opacity: 0;
-    margin: 1.5rem;
+    margin: var(--prismal-space-5);
     box-sizing: border-box;
     // Bounce and no delay when hiding
-    transition: all cubic-bezier(.47,1.64,.41,.8) 1s;
+    transition: all var(--motion-ease-bounce) calc(var(--motion-duration-slow) * 2.5);
     &.visible {
         // Bounce and delay when 1s when showing
-        transition: all cubic-bezier(.47,1.64,.41,.8) 1s 1s;
+        transition: all var(--motion-ease-bounce) calc(var(--motion-duration-slow) * 2.5) calc(var(--motion-duration-slow) * 2.5);
         transform: translateX(0);
         bottom: 0;
         visibility:visible;
@@ -27,7 +28,7 @@
     }
     .alert-close {
         float: right;
-        margin: 0.25rem;
+        margin: var(--prismal-space-1);
     }
     .alert-wrapper {
         min-height: 4rem;
@@ -36,7 +37,7 @@
         display: grid;
         grid-template-columns: minmax(4rem,auto) auto;
         justify-items: stretch;
-        padding: .5rem;
+        padding: var(--prismal-space-2);
         grid-column-gap: .5rem;
         .alert-cover {
             background-color: var(--color-primary);
@@ -53,14 +54,14 @@
         .alert-content {
             display: flex;
             align-items: center;
-            gap: 1rem;
+            gap: var(--prismal-space-4);
             @include typography.f6;
             .message {
                 flex: 1;
             }
             .action {
                 display: flex;
-                gap: 1rem;
+                gap: var(--prismal-space-4);
                 flex-wrap: wrap;
                 align-items: center;
             }
@@ -68,9 +69,9 @@
     }
 
     &.corner-radius-s {
-        border-radius: .75rem;
+        border-radius: var(--prismal-alert-radius, .75rem);
         .alert-wrapper .alert-cover {
-            border-radius: .75rem;
+            border-radius: var(--prismal-alert-radius, .75rem);
         }
     }
 

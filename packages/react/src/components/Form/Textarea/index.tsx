@@ -81,7 +81,7 @@ const Textarea = forwardRef((props: TextareaProps, ref: ForwardedRef<InputRefTyp
 
     let style_: CSSProperties = {};
     setAccentStyle(style_, { accent, accentLight, accentDark });
-    setBorderRadius(style_, borderRadius);
+    setBorderRadius(style_, borderRadius, true);
     setBoxElevation(style_, elevation);
 
     if (style) style_ = { ...style_, ...style };

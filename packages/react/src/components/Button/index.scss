@@ -1,6 +1,11 @@
 @use '../../styles/vars';
 @use '../../styles/animations';
 
+// Theme slots: --prismal-button-radius, -shadow, -shadow-active,
+// -border-width. A prop on the instance wins; an unset prop falls to the
+// slot, then the global token (see vars.slot). ButtonGroup reads the same.
+$radius: vars.slot(--border-radius, --prismal-button-radius, vars.$radius-default);
+
 // Renders a small cluster of dots, hidden at scale(0) and centered on the
 // button. Growing `transform: scale(...)` on hover radiates them outward
 // until they blanket the button, giving a ripple-like color transition
@@ -31,7 +36,7 @@
     transform-origin: center;
     transition: transform var(--btn-ripple-duration, 1.2s) cubic-bezier(.22, .61, .36, 1);
     pointer-events: none;
-    clip-path: inset(0 round var(--border-radius));
+    clip-path: inset(0 round #{$radius});
 }
 
 .prismal-btn {
@@ -48,28 +53,28 @@
     isolation: isolate;
     justify-content: center;
     align-items: center;
-    gap: 0.75rem;
-    border-radius: var(--border-radius);
-    box-shadow: var(--box-elevation-secondary);
+    gap: var(--prismal-space-3);
+    border-radius: #{$radius};
+    box-shadow: vars.slot(--box-elevation-secondary, --prismal-button-shadow, var(--prismal-elevation-0));
     box-sizing: border-box;
     width: fit-content;
     // Clipped by default, so the ripple runs slow enough to actually be
     // seen filling the button's own bounds.
-    --btn-ripple-duration: 1.2s;
+    --btn-ripple-duration: calc(var(--motion-duration-slow) * 3);
 
     &.btn-anim {
         @include animations.anim-pulse;
     }
 
     &:active {
-        box-shadow: var(--box-elevation-primary);
+        box-shadow: vars.slot(--box-elevation-primary, --prismal-button-shadow-active, var(--prismal-button-shadow, var(--prismal-elevation-0)));
     }
 
     // hoverGrow lets the ripple spill past the button's own edges instead
     // of being clipped to its shape. It doesn't need the slow, contained
     // pacing above, so it speeds back up.
     &.btn-hover-grow {
-        --btn-ripple-duration: .6s;
+        --btn-ripple-duration: calc(var(--motion-duration-slow) * 1.5);
 
         &::before {
             clip-path: none !important;
@@ -87,11 +92,11 @@
 
     &.btn-default {
         background-color: transparent;
-        border: solid .1em vars.$primary-color;
+        border: solid var(--prismal-button-border-width, var(--prismal-control-border-width)) vars.$primary-color;
         color: vars.$primary-color;
         // No delay reverting back to idle -- it should snap the instant
         // hover/focus ends, in step with the ripple starting to shrink.
-        transition: border-color .4s, color .4s, background-color 0s;
+        transition: border-color var(--motion-duration-slow), color var(--motion-duration-slow), background-color 0s;
 
         &::before {
             @include ripple-dots(vars.$primary-color-light);
@@ -103,14 +108,14 @@
 
         &:hover:not(.btn-disabled),
         &:focus-visible:not(.btn-disabled) {
-            border: solid .1em vars.$primary-color-light;
+            border: solid var(--prismal-button-border-width, var(--prismal-control-border-width)) vars.$primary-color-light;
             color: vars.$primary-color-dark;
             background-color: vars.$primary-color-light;
             // Delayed by the ripple's own duration, so the real
             // background-color only "paints" the instant the ripple has
             // finished filling the button -- by then it's an invisible
             // handoff instead of a visible jump.
-            transition: border-color .4s, color .4s, background-color 0s var(--btn-ripple-duration);
+            transition: border-color var(--motion-duration-slow), color var(--motion-duration-slow), background-color 0s var(--btn-ripple-duration);
 
             &::before {
                 transform: scale(14);
@@ -123,9 +128,9 @@
             width: 100%;
             height: 100%;
             position: absolute;
-            border-radius: var(--border-radius);
+            border-radius: #{$radius};
             /* Apply the animation */
-            animation: at-ripple 0.6s linear infinite;
+            animation: at-ripple calc(var(--motion-duration-slow) * 1.5) linear infinite;
         }
 
         &.btn-disabled {
@@ -134,12 +139,12 @@
     }
 
     &.btn-primary {
-        border: solid .1em vars.$primary-color;
+        border: solid var(--prismal-button-border-width, var(--prismal-control-border-width)) vars.$primary-color;
         background-color: vars.$primary-color;
         color: vars.$light-color;
         // No delay reverting back to idle -- it should snap the instant
         // hover/focus ends, in step with the ripple starting to shrink.
-        transition: border-color .4s, color .4s, background-color 0s;
+        transition: border-color var(--motion-duration-slow), color var(--motion-duration-slow), background-color 0s;
 
         &::before {
             @include ripple-dots(vars.$primary-color-dark);
@@ -151,14 +156,14 @@
 
         &:hover:not(.btn-disabled),
         &:focus-visible:not(.btn-disabled) {
-            border: solid .1em vars.$primary-color-dark;
+            border: solid var(--prismal-button-border-width, var(--prismal-control-border-width)) vars.$primary-color-dark;
             color: vars.$primary-color-light;
             background-color: vars.$primary-color-dark;
             // Delayed by the ripple's own duration, so the real
             // background-color only "paints" the instant the ripple has
             // finished filling the button -- by then it's an invisible
             // handoff instead of a visible jump.
-            transition: border-color .4s, color .4s, background-color 0s var(--btn-ripple-duration);
+            transition: border-color var(--motion-duration-slow), color var(--motion-duration-slow), background-color 0s var(--btn-ripple-duration);
 
             &::before {
                 transform: scale(14);
@@ -170,9 +175,9 @@
             width: 100%;
             height: 100%;
             position: absolute;
-            border-radius: var(--border-radius);
+            border-radius: #{$radius};
             /* Apply the animation */
-            animation: at-ripple 0.6s linear infinite;
+            animation: at-ripple calc(var(--motion-duration-slow) * 1.5) linear infinite;
         }
 
         &.btn-disabled {
@@ -183,10 +188,10 @@
     &.btn-text {
         background-color: transparent;
         color: vars.$primary-color;
-        border: solid .1em transparent;
+        border: solid var(--prismal-button-border-width, var(--prismal-control-border-width)) transparent;
         // No delay reverting back to idle -- it should snap the instant
         // hover/focus ends, in step with the ripple starting to shrink.
-        transition: color .4s, background-color 0s;
+        transition: color var(--motion-duration-slow), background-color 0s;
 
         &::before {
             @include ripple-dots(vars.$primary-color-light);
@@ -212,7 +217,7 @@
             // background-color only "paints" the instant the ripple has
             // finished filling the button -- by then it's an invisible
             // handoff instead of a visible jump.
-            transition: color .4s, background-color 0s var(--btn-ripple-duration);
+            transition: color var(--motion-duration-slow), background-color 0s var(--btn-ripple-duration);
 
             &::before {
                 transform: scale(14);
@@ -225,9 +230,9 @@
             width: 100%;
             height: 100%;
             position: absolute;
-            border-radius: var(--border-radius);
+            border-radius: #{$radius};
             /* Apply the animation */
-            animation: at-ripple 0.6s linear infinite;
+            animation: at-ripple calc(var(--motion-duration-slow) * 1.5) linear infinite;
         }
 
         &.btn-disabled {

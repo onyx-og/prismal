@@ -54,10 +54,11 @@ const Card: FC<CardProps> = (props) => {
         className, style = {},
         children, bodyClass,
         orientation = "vertical",
-        borderRadius = 'xs', padding = 's',
-        // Flat by default: a shadow is a deliberate choice about depth, not
-        // something every card should assert. Callers that want lift ask for it.
-        elevation = 0,
+        // Radius, padding and elevation default through the theme: left
+        // unset, each falls to its --prismal-card-* slot, then the global
+        // token (xs radius, space-2 padding, and flat -- a shadow is a
+        // deliberate choice about depth, not something every card asserts).
+        borderRadius, padding, elevation,
         type = "container", legend
     } = props;
 
@@ -71,9 +72,9 @@ const Card: FC<CardProps> = (props) => {
     let style_: { [key: string]: any } = { ...style };
     setAccentStyle(style_, { accent, accentLight, accentDark });
     setBgStyle(style_, { bg, bgLight, bgDark });
-    if (borderRadius) setBorderRadius(style_, borderRadius);
-    setBoxElevation(style_, elevation);
-    setPadding(style_, padding);
+    setBorderRadius(style_, borderRadius, true);
+    setBoxElevation(style_, elevation, true);
+    setPadding(style_, padding, true);
 
     /**
      * @member header_

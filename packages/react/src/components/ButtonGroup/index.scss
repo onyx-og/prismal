@@ -1,5 +1,10 @@
 @use '../../styles/vars';
 
+// Corners and seams follow Button's slots: each button carries its own
+// inline radius (or `initial` when unset), so the group reads the same chain.
+$radius: vars.slot(--border-radius, --prismal-button-radius, vars.$radius-default);
+$stroke: var(--prismal-button-border-width, var(--prismal-control-border-width));
+
 .prismal-btn-group {
     display: flex;
     width: fit-content;
@@ -10,27 +15,27 @@
             &:has(>.prismal-btn) {
                 .prismal-btn {
                     border-radius: 0;
-                    margin-left: -.1em;
+                    margin-left: calc(-1 * $stroke);
                     &.btn-primary::after {
                         content: '';
                         position: absolute;
                         z-index: 1;
                         right: 0;
                         height: 100%;
-                        border-right: solid .1em var(--prismal-surface);
+                        border-right: solid $stroke var(--prismal-surface);
                     }
                 }
                 &:first-child {
                     .prismal-btn {
-                        border-top-left-radius: var(--border-radius);
-                        border-bottom-left-radius: var(--border-radius);
+                        border-top-left-radius: $radius;
+                        border-bottom-left-radius: $radius;
                         margin-left: 0;
                     }
                 }
                 &:last-child {
                     .prismal-btn {
-                        border-top-right-radius: var(--border-radius);
-                        border-bottom-right-radius: var(--border-radius);
+                        border-top-right-radius: $radius;
+                        border-bottom-right-radius: $radius;
                         &.btn-primary::after {
                             content: '';
                             border-right: 0;
@@ -41,23 +46,23 @@
         }
         > .prismal-btn {
             border-radius: 0;
-            margin-left: -.1em;
+            margin-left: calc(-1 * $stroke);
             &.btn-primary::after {
                 content: '';
                 position: absolute;
                 z-index: 1;
                 right: 0;
                 height: 100%;
-                border-right: solid .1em var(--prismal-surface);
+                border-right: solid $stroke var(--prismal-surface);
             }
             &:first-child {
-                border-top-left-radius: var(--border-radius);
-                border-bottom-left-radius: var(--border-radius);
+                border-top-left-radius: $radius;
+                border-bottom-left-radius: $radius;
                 margin-left: 0;
             }
             &:last-child {
-                border-top-right-radius: var(--border-radius);
-                border-bottom-right-radius: var(--border-radius);
+                border-top-right-radius: $radius;
+                border-bottom-right-radius: $radius;
                 &.btn-primary::after {
                     content: '';
                     border-right: 0;
@@ -73,26 +78,26 @@
                 .prismal-btn {
                     border-radius: 0;
                     width: auto;
-                    margin-top: -.1em;
+                    margin-top: calc(-1 * $stroke);
                     &.btn-primary::after {
                         content: '';
                         position: absolute;
                         bottom: 0;
                         width: 100%;
                         z-index: 1;
-                        border-bottom: solid .1em var(--prismal-surface);
+                        border-bottom: solid $stroke var(--prismal-surface);
                     }
                 }
                 &:first-child {
                     .prismal-btn {
-                        border-top-right-radius: var(--border-radius);
-                        border-top-left-radius: var(--border-radius);
+                        border-top-right-radius: $radius;
+                        border-top-left-radius: $radius;
                     }
                 }
                 .prismal-btn {
                     &:last-child {
-                        border-bottom-right-radius: var(--border-radius);
-                        border-bottom-left-radius: var(--border-radius);
+                        border-bottom-right-radius: $radius;
+                        border-bottom-left-radius: $radius;
                         &.btn-primary::after {
                             content: '';
                             border-bottom: 0;
@@ -104,23 +109,23 @@
         .prismal-btn {
             border-radius: 0;
             width: auto;
-            margin-top: -.1em;
+            margin-top: calc(-1 * $stroke);
             &.btn-primary::after {
                 content: '';
                 position: absolute;
                 bottom: 0;
                 width: 100%;
                 z-index: 1;
-                border-bottom: solid .1em var(--prismal-surface);
+                border-bottom: solid $stroke var(--prismal-surface);
             }
             &:first-child {
-                border-top-right-radius: var(--border-radius);
-                border-top-left-radius: var(--border-radius);
+                border-top-right-radius: $radius;
+                border-top-left-radius: $radius;
             }
 
             &:last-child {
-                border-bottom-right-radius: var(--border-radius);
-                border-bottom-left-radius: var(--border-radius);
+                border-bottom-right-radius: $radius;
+                border-bottom-left-radius: $radius;
                 &.btn-primary::after {
                     content: '';
                     border-bottom: 0;

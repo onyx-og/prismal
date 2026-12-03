@@ -4,7 +4,7 @@
     display: inline-flex;
     align-items: center;
     background: var(--breadcrumb-bg, var(--prismal-surface-raised));
-    border-radius: var(--border-radius, 0.5rem);
+    border-radius: var(--border-radius, var(--prismal-radius, 0.5rem));
     box-shadow: var(--box-elevation-primary, none);
     padding: var(--box-padding, 0.75rem 1rem);
     font-family: vars.$font-body;
@@ -29,9 +29,9 @@
         .prismal-breadcrumb-link {
             color: var(--color-primary, #6200EE);
             text-decoration: none;
-            font-size: 0.95rem;
-            font-weight: 500;
-            transition: color 0.2s ease, opacity 0.2s ease;
+            font-size: var(--prismal-font-size-md);
+            font-weight: var(--prismal-font-weight-medium);
+            transition: color var(--motion-duration-fast) ease, opacity var(--motion-duration-fast) ease;
             display: inline-flex;
             align-items: center;
 
@@ -43,7 +43,7 @@
 
             &.link-active {
                 color: var(--prismal-text);
-                font-weight: 700;
+                font-weight: var(--prismal-font-weight-bold);
                 cursor: default;
                 text-decoration: none;
             }
@@ -52,7 +52,7 @@
         .prismal-breadcrumb-separator {
             color: var(--prismal-text-muted);
             user-select: none;
-            font-size: 0.9rem;
+            font-size: var(--prismal-font-size-sm);
             display: flex;
             align-items: center;
             justify-content: center;

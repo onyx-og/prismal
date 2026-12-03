@@ -54,12 +54,12 @@
     min-width: 0;
 
     .prismal-menu-item {
-        padding: 0.5rem 0.75rem;
-        border-radius: var(--border-radius, 6px);
+        padding: var(--prismal-space-2) var(--prismal-space-3);
+        border-radius: var(--border-radius, var(--prismal-radius, 6px));
         width: 100%;
 
         &.is-icon-only {
-            padding: 0.5rem 0;
+            padding: var(--prismal-space-2) 0;
         }
     }
 
@@ -76,11 +76,11 @@
         .prismal-menu-submenu-inner {
             overflow: hidden;
             min-height: 0;
-            padding-left: 0.75rem;
+            padding-left: var(--prismal-space-3);
             margin-left: 0.85rem;
-            border-left: 1px solid var(--prismal-border, rgba(127, 127, 127, 0.2));
-            margin-top: 0.25rem;
-            margin-bottom: 0.25rem;
+            border-left: var(--prismal-border-width) solid var(--prismal-border, rgba(127, 127, 127, 0.2));
+            margin-top: var(--prismal-space-1);
+            margin-bottom: var(--prismal-space-1);
         }
     }
 }
@@ -151,7 +151,7 @@
     // still fit the same square an icon would occupy.
     .prismal-menu-item-initials {
         font-size: 0.8em;
-        font-weight: 600;
+        font-weight: var(--prismal-font-weight-semibold);
         line-height: 1;
         text-transform: uppercase;
     }
@@ -174,12 +174,12 @@
     }
 
     .prismal-menu-item {
-        padding: 0.5rem 0.75rem;
-        border-radius: var(--border-radius, 6px);
+        padding: var(--prismal-space-2) var(--prismal-space-3);
+        border-radius: var(--border-radius, var(--prismal-radius, 6px));
         width: 100%;
 
         &.is-icon-only {
-            padding: 0.5rem 0;
+            padding: var(--prismal-space-2) 0;
         }
     }
 
@@ -196,11 +196,11 @@
         .prismal-menu-submenu-inner {
             overflow: hidden;
             min-height: 0;
-            padding-left: 0.75rem;
+            padding-left: var(--prismal-space-3);
             margin-left: 0.85rem;
-            border-left: 1px solid var(--prismal-border, rgba(127, 127, 127, 0.2));
-            margin-top: 0.25rem;
-            margin-bottom: 0.25rem;
+            border-left: var(--prismal-border-width) solid var(--prismal-border, rgba(127, 127, 127, 0.2));
+            margin-top: var(--prismal-space-1);
+            margin-bottom: var(--prismal-space-1);
         }
     }
 }
@@ -222,8 +222,8 @@
         }
 
         .prismal-menu-item {
-            padding: 0.5rem 0.75rem;
-            border-radius: var(--border-radius, 6px);
+            padding: var(--prismal-space-2) var(--prismal-space-3);
+            border-radius: var(--border-radius, var(--prismal-radius, 6px));
             width: 100%;
             box-sizing: border-box;
 

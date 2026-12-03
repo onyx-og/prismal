@@ -31,9 +31,9 @@
         position: relative;
         margin: 0;
         cursor: pointer;
-        border: 1px solid var(--bc, vars.$light-grey-color);
+        border: var(--prismal-border-width) solid var(--bc, vars.$light-grey-color);
         background-color: var(--b, var(--background));
-        transition: background-color 0.3s, border-color 0.3s, box-shadow 0.2s;
+        transition: background-color var(--motion-duration-base), border-color var(--motion-duration-base), box-shadow var(--motion-duration-fast);
 
         &:after {
             content: "";
@@ -41,7 +41,7 @@
             left: 0;
             top: 0;
             position: absolute;
-            transition: transform var(--d-t, 0.3s) var(--d-t-e, ease), opacity var(--d-o, 0.2s);
+            transition: transform var(--d-t, var(--motion-duration-base)) var(--d-t-e, ease), opacity var(--d-o, var(--motion-duration-fast));
         }
 
         &.prismal-toggle-switch {
@@ -65,8 +65,8 @@
         &:checked {
             --b: var(--color-primary);
             --bc: var(--color-primary);
-            --d-o: .3s;
-            --d-t: .6s;
+            --d-o: var(--motion-duration-base);
+            --d-t: calc(var(--motion-duration-slow) * 1.5);
             --d-t-e: cubic-bezier(.2, .85, .32, 1.2);
             --x: 17px;
         }
@@ -102,7 +102,7 @@
             display: inline-block;
             vertical-align: middle;
             cursor: pointer;
-            margin-left: 4px;
+            margin-left: var(--prismal-space-1);
         }
 
         &.prismal-toggle-checkbox {
@@ -112,7 +112,7 @@
                 opacity: var(--o, 0);
                 width: 5px;
                 height: 9px;
-                border: 2px solid white;
+                border: var(--prismal-border-width-thick) solid white;
                 border-top: 0;
                 border-left: 0;
                 left: 7px;

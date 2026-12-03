@@ -1,9 +1,14 @@
 @use '../../../styles/vars';
+
+// Theme slots shared by every text-like field: --prismal-field-radius,
+// -padding, -border-width, -border-color, -bg. A prop on the instance wins
+// (radius); an unset prop falls to the slot, then the global token.
+$radius: vars.slot(--border-radius, --prismal-field-radius, vars.$radius-default);
 @use '../../../styles/typography';
 @use '../../../styles/layout';
 
 .prismal-input-textarea {
-    gap: 1rem;
+    gap: var(--prismal-space-4);
     display: flex;
     align-items: flex-start;
     flex-direction: column;
@@ -12,7 +17,7 @@
     &.inline {
         align-items: center;
         flex-direction: row;
-        gap: 1rem;
+        gap: var(--prismal-space-4);
     }
 
     // Reset the browser's default <fieldset> UA styling (groove border, min-width,
@@ -35,12 +40,12 @@
     textarea {
         background-color: var(--prismal-surface);
         color: var(--prismal-text);
-        padding: 0.5rem 1rem;
+        padding: var(--prismal-field-padding, var(--prismal-space-2) var(--prismal-space-4));
         font-size: inherit;
         font-family: inherit;
         border: none;
         background-color: transparent;
-        border-radius: var(--border-radius);
+        border-radius: $radius;
         width: 100%;
         flex: 1;
         resize: vertical;
@@ -61,11 +66,12 @@
         flex-direction: column;
         position: relative;
         width: 100%;
-        border-radius: var(--border-radius);
+        border-radius: $radius;
         box-shadow: var(--box-elevation-primary);
 
         &.prismal-input-default:has(> textarea) {
-            border: 1px solid var(--prismal-border);
+            background-color: var(--prismal-field-bg, transparent);
+            border: var(--prismal-field-border-width, var(--prismal-border-width)) solid var(--prismal-field-border-color, var(--prismal-border));
         }
 
         &.prismal-input-primary:has(> textarea) {
@@ -111,17 +117,17 @@
     &-footer {
         display: flex;
         align-items: center;
-        gap: 0.5rem;
+        gap: var(--prismal-space-2);
         width: 100%;
-        padding: 0 1rem;
+        padding: 0 var(--prismal-space-4);
     }
 
     &-header {
-        padding-top: 0.5rem;
+        padding-top: var(--prismal-space-2);
     }
 
     &-footer {
-        padding-bottom: 0.5rem;
+        padding-bottom: var(--prismal-space-2);
     }
 
     &-counter {
@@ -131,27 +137,27 @@
         @include typography.f6;
 
         &.at-limit {
-            color: vars.$error-color;
+            color: var(--prismal-error);
         }
     }
 
     &-legend {
-        padding: 0 0.5rem;
-        font-weight: 600;
+        padding: 0 var(--prismal-space-2);
+        font-weight: var(--prismal-font-weight-semibold);
         font-family: vars.$font-body;
     }
 
     .input-errors {
-        color: vars.$error-color;
-        margin-right: .5rem;
-        margin-left: .5rem;
+        color: var(--prismal-error);
+        margin-right: var(--prismal-space-2);
+        margin-left: var(--prismal-space-2);
         @include typography.f6;
     }
 
     &.input-required {
         label::before {
             content: '•';
-            color: vars.$error-color;
+            color: var(--prismal-error);
             position: absolute;
             left: -1rem;
             font-size: inherit;

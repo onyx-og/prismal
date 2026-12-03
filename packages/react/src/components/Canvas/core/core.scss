@@ -10,7 +10,7 @@
     box-sizing: border-box;
     background-color: #fafafa;
     border: 1px solid #e2e8f0;
-    border-radius: var(--border-radius, 6px);
+    border-radius: var(--border-radius, var(--prismal-radius, 6px));
     touch-action: none;
     outline: none;
 
@@ -102,7 +102,7 @@
     fill: #ffffff;
     stroke: #94a3b8;
     stroke-width: 1.5;
-    transition: stroke 0.15s ease, fill 0.15s ease;
+    transition: stroke var(--motion-duration-fast) ease, fill var(--motion-duration-fast) ease;
 
     @include vars.dark {
         fill: #1e293b;
@@ -150,7 +150,7 @@
     stroke: #94a3b8;
     stroke-width: 1.5;
     cursor: crosshair;
-    transition: fill 0.15s ease, stroke 0.15s ease, r 0.15s ease;
+    transition: fill var(--motion-duration-fast) ease, stroke var(--motion-duration-fast) ease, r var(--motion-duration-fast) ease;
 
     @include vars.dark {
         fill: #1e293b;
@@ -251,7 +251,7 @@
     padding: 2px;
     background: var(--prismal-surface-raised);
     border: 1px solid var(--prismal-border);
-    border-radius: var(--border-radius, 6px);
+    border-radius: var(--border-radius, var(--prismal-radius, 6px));
     box-shadow: rgba(0, 0, 0, 0.12) 0px 1px 3px;
 }
 
@@ -264,7 +264,7 @@
     font-family: vars.$font-body;
     font-size: 12px;
     color: var(--prismal-text);
-    border-radius: var(--border-radius, 6px);
+    border-radius: var(--border-radius, var(--prismal-radius, 6px));
 
     &:hover {
         background: #f1f5f9;
@@ -327,7 +327,7 @@
     padding: 4px;
     background: var(--prismal-surface-raised);
     border: 1px solid var(--prismal-border);
-    border-radius: var(--border-radius, 6px);
+    border-radius: var(--border-radius, var(--prismal-radius, 6px));
     box-shadow: rgba(0, 0, 0, 0.12) 0px 1px 3px;
 }
 
@@ -338,7 +338,7 @@
     padding: 4px 8px;
     border: none;
     background: none;
-    border-radius: var(--border-radius, 6px);
+    border-radius: var(--border-radius, var(--prismal-radius, 6px));
     cursor: pointer;
     font-family: vars.$font-body;
     font-size: 12px;

@@ -64,7 +64,7 @@ const Button: FC<ButtonProps> = (props) => {
         title,
         className, style,
         accent, accentDark, accentLight,
-        elevation = 0, borderRadius,
+        elevation, borderRadius,
         htmlType = 'button',
         hoverGrow = false
     } = props;
@@ -79,8 +79,8 @@ const Button: FC<ButtonProps> = (props) => {
 
     let style_: { [key: string]: any } = {};
     setAccentStyle(style_, { accent, accentLight, accentDark });
-    setBorderRadius(style_, borderRadius);
-    setBoxElevation(style_, elevation);
+    setBorderRadius(style_, borderRadius, true);
+    setBoxElevation(style_, elevation, true);
     // Merge and override with provided style
     style_ = { ...style_, ...style };
 

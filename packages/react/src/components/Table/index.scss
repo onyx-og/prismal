@@ -3,7 +3,7 @@
 .prismal-table-container {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: var(--prismal-space-2);
 
     .prismal-table-wrapper {
         overflow-x: auto;
@@ -26,13 +26,13 @@
     border-collapse: collapse;
     border: 0 solid var(--prismal-border);
     font-family: sans-serif;
-    font-size: 0.8rem;
+    font-size: var(--prismal-font-size-xs);
     letter-spacing: 1px;
 
     caption {
         caption-side: bottom;
         padding: 10px;
-        font-weight: bold;
+        font-weight: var(--prismal-font-weight-bold);
     }
 
     thead,
@@ -87,7 +87,7 @@
     }
 
     tfoot td {
-        font-weight: bold;
+        font-weight: var(--prismal-font-weight-bold);
     }
 
 }

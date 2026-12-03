@@ -1,18 +1,22 @@
 @use '../../styles/vars';
 
+// Theme slots: --prismal-chip-radius, -font-weight, -text-transform,
+// -letter-spacing. A prop on the instance wins (radius); an unset prop falls
+// to the slot, then the global token (see vars.slot).
+
 .prismal-chip {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     font-family: vars.$font-body;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    border-radius: var(--border-radius, 6px);
+    font-weight: var(--prismal-chip-font-weight, var(--prismal-font-weight-semibold));
+    text-transform: var(--prismal-chip-text-transform, uppercase);
+    letter-spacing: var(--prismal-chip-letter-spacing, 0.05em);
+    border-radius: vars.slot(--border-radius, --prismal-chip-radius, vars.$radius-default);
     box-sizing: border-box;
     width: fit-content;
     gap: 0.35rem;
-    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    transition: background var(--motion-duration-fast) ease, color var(--motion-duration-fast) ease, border-color var(--motion-duration-fast) ease, box-shadow var(--motion-duration-fast) ease;
     user-select: none;
 
     &:focus,
@@ -33,14 +37,14 @@
     &.chip-default {
         background-color: var(--prismal-surface-raised);
         color: var(--prismal-text-muted);
-        border: 1px solid var(--prismal-border);
+        border: var(--prismal-border-width) solid var(--prismal-border);
     }
 
     // Primary styling
     &.chip-primary {
         background-color: vars.$primary-color;
         color: #ffffff;
-        border: 1px solid transparent;
+        border: var(--prismal-border-width) solid transparent;
 
     }
 
@@ -48,43 +52,43 @@
     &.chip-text {
         background-color: transparent;
         color: var(--prismal-text-muted);
-        border: 1px solid var(--prismal-border);
+        border: var(--prismal-border-width) solid var(--prismal-border);
     }
 
     // Size variants
     &.chip-sm {
-        font-size: 0.75rem;
+        font-size: var(--prismal-font-size-xs);
         padding: 0.25rem 0.6rem;
         height: 1.5rem;
 
         i, svg {
             width: 0.85rem;
             height: 0.85rem;
-            font-size: 0.85rem;
+            font-size: var(--prismal-font-size-sm);
         }
     }
 
     &.chip-md {
-        font-size: 0.875rem;
+        font-size: var(--prismal-font-size-sm);
         padding: 0.35rem 0.8rem;
         height: 1.85rem;
 
         i, svg {
             width: 1rem;
             height: 1rem;
-            font-size: 1rem;
+            font-size: var(--prismal-font-size-md);
         }
     }
 
     &.chip-lg {
-        font-size: 1rem;
+        font-size: var(--prismal-font-size-md);
         padding: 0.45rem 1rem;
         height: 2.2rem;
 
         i, svg {
             width: 1.15rem;
             height: 1.15rem;
-            font-size: 1.15rem;
+            font-size: var(--prismal-font-size-lg);
         }
     }
 

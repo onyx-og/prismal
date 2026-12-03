@@ -2,6 +2,11 @@
 @use '../../styles/layout';
 @use '../../styles/vars';
 
+// Theme slots: --prismal-card-radius, -padding, -shadow, -bg, -border.
+// A prop on the instance wins; an unset prop falls to the slot, then the
+// global token (see vars.slot).
+$radius: vars.slot(--border-radius, --prismal-card-radius, vars.$radius-default);
+
 .prismal-card {
     position: relative;
     display: flex;
@@ -9,19 +14,20 @@
     // The per-scheme bg override (ComponentProps bg/bgLight/bgDark) outranks
     // the raised-surface token; the dark rule below picks the dark slot. Both
     // variables inherit, so an override set on any ancestor reaches here.
-    background: var(--prismal-bg-light, var(--prismal-surface-raised));
+    background: var(--prismal-bg-light, var(--prismal-card-bg, var(--prismal-surface-raised)));
     color: var(--prismal-text);
+    border: var(--prismal-card-border, none);
 
     @include vars.dark {
-        background: var(--prismal-bg-dark, var(--prismal-surface-raised));
+        background: var(--prismal-bg-dark, var(--prismal-card-bg, var(--prismal-surface-raised)));
     }
-    box-shadow: var(--box-elevation-primary);
+    box-shadow: vars.slot(--box-elevation-primary, --prismal-card-shadow, var(--prismal-elevation-0));
     grid-area: var(--card-size);
     cursor: pointer;
     height: auto;
     width: auto;
     font-family: vars.$font-body;
-    border-radius: var(--border-radius);
+    border-radius: $radius;
 
 
     .prismal-card-body {
@@ -34,20 +40,20 @@
     .prismal-card-footer {
         display: flex;
         flex-direction: column;
-        padding: var(--box-padding, 0.5rem);
+        padding: vars.slot(--box-padding, --prismal-card-padding, var(--prismal-space-2));
     }
 
     &.prismal-card-h {
         flex-direction: row;
 
         .prismal-card-header {
-            border-top-left-radius: var(--border-radius);
-            border-bottom-left-radius: var(--border-radius);
+            border-top-left-radius: $radius;
+            border-bottom-left-radius: $radius;
         }
 
         .prismal-card-footer {
-            border-top-right-radius: var(--border-radius);
-            border-bottom-right-radius: var(--border-radius);
+            border-top-right-radius: $radius;
+            border-bottom-right-radius: $radius;
         }
     }
 
@@ -55,13 +61,13 @@
         flex-direction: column;
 
         .prismal-card-header {
-            border-top-left-radius: var(--border-radius);
-            border-top-right-radius: var(--border-radius);
+            border-top-left-radius: $radius;
+            border-top-right-radius: $radius;
         }
 
         .prismal-card-footer {
-            border-bottom-left-radius: var(--border-radius);
-            border-bottom-right-radius: var(--border-radius);
+            border-bottom-left-radius: $radius;
+            border-bottom-right-radius: $radius;
         }
     }
 
@@ -69,14 +75,14 @@
     // built-in padding) so the fieldset variant matches the div variant's look, differing
     // only in semantics.
     &.prismal-card-fieldset {
-        border: none;
+        border: var(--prismal-card-border, none);
         min-width: 0;
         padding: 0;
         margin: 0;
     }
 
     .prismal-card-legend {
-        padding: 0 0.5rem;
-        font-weight: 600;
+        padding: 0 var(--prismal-space-2);
+        font-weight: var(--prismal-font-weight-semibold);
     }
 }
