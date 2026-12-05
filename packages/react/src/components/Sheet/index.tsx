@@ -1,5 +1,5 @@
 import {
-    JSX, FC, ReactNode, useMemo, useCallback, useEffect, useRef,
+    JSX, FC, ReactNode, useMemo, useCallback, useEffect, useLayoutEffect, useRef, useState,
     CSSProperties, PointerEvent as ReactPointerEvent
 } from 'react';
 import './index.scss';
@@ -11,6 +11,10 @@ import ComponentProps from '../Component';
 import { setBgStyle, BgConfig } from 'utils/colors';
 import { useTransitionState } from 'hooks/';
 import { SheetContext, SheetContextValue, SheetSide } from './context';
+import SheetArea, { SHEET_AREA_CLASS, SheetAreaProps, useSheetArea } from './area';
+
+// useLayoutEffect warns when rendered on the server, where there is no DOM to look up anyway.
+const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
 // Matches --motion-duration-slow in styles/animations.scss, and gates when the
 // sheet unmounts so the exit animation is not cut short. Keep in sync.
@@ -64,7 +68,13 @@ export interface SheetProps extends ComponentProps, BgConfig {
      *   `center`, which is a dialog by definition.
      */
     mode?: 'overlay' | 'static';
-    /** The ID of the DOM element to portal into. Overlay mode only. */
+    /**
+     * The ID of the DOM element to portal into. Overlay mode only. Without it,
+     * an overlay inside a SheetArea portals into that area, and anywhere else
+     * renders in place. Either way, a target that is a SheetArea (or carries
+     * its `prismal-sheet-area` class) contains the sheet; any other target
+     * leaves it covering the window.
+     */
     areaId?: string;
     /** Custom header content. */
     header?: JSX.Element;
@@ -173,6 +183,19 @@ const Sheet: FC<SheetProps> = (props) => {
 
     const { shouldRender, phase } = useTransitionState(isStatic || visible, TRANSITION_DURATION);
 
+    // --- Portal target -----------------------------------------------------
+    // Looked up after render rather than during it: rendering must not touch
+    // the DOM (it isn't there on the server), and a target that mounts after
+    // the sheet is still found. Looked up again on each open, which is when
+    // a late target matters; a closed sheet renders nothing anyway.
+    const enclosingArea = useSheetArea();
+    const [areaById, setAreaById] = useState<HTMLElement | null>(null);
+    useIsomorphicLayoutEffect(() => {
+        setAreaById(areaId ? document.getElementById(areaId) : null);
+    }, [areaId, shouldRender]);
+    const target = areaId ? areaById : enclosingArea;
+    const contained = !!target?.classList.contains(SHEET_AREA_CLASS);
+
     const doClose = useCallback(() => {
         close?.();
         onClose?.();
@@ -263,6 +286,7 @@ const Sheet: FC<SheetProps> = (props) => {
     if (phase === 'entered') sheetClass = `${sheetClass} visible`;
     if (collapsed) sheetClass = `${sheetClass} is-collapsed`;
     if (isStatic) sheetClass = `${sheetClass} is-static`;
+    else if (contained) sheetClass = `${sheetClass} is-contained`;
     if (className) sheetClass = `${sheetClass} ${className}`;
 
     let bgClass = 'sheet-bg';
@@ -407,10 +431,9 @@ const Sheet: FC<SheetProps> = (props) => {
         {panel}
     </div>;
 
-    const area = areaId ? document.getElementById(areaId) : undefined;
-    return area ? createPortal(component, area) : component;
+    return target ? createPortal(component, target) : component;
 }
 
-export { SheetContext };
-export type { SheetContextValue, SheetSide };
+export { SheetContext, SheetArea, useSheetArea };
+export type { SheetContextValue, SheetSide, SheetAreaProps };
 export default Sheet;

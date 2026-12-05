@@ -1,3 +1,4 @@
+@use 'sass:map';
 @use '../../styles/utils';
 @use '../../styles/vars';
 @use '../../styles/animations';
@@ -320,11 +321,68 @@
     }
 }
 
+// --- Contained -----------------------------------------------------------
+// An overlay inside a SheetArea covers the area, not the window: positioned
+// against it, sized against it (container units and percentages in place of
+// viewport units), and clipped to it, so the slide-in starts at the area's
+// edge instead of drifting across the rest of the page.
+.prismal-sheet-area {
+    position: relative;
+    container: prismal-sheet-area / inline-size;
+}
+
+.prismal-sheet.is-contained {
+    position: absolute;
+    overflow: clip;
+    // Covers the area, but never more than a screen's height: an area taller
+    // than the viewport (a tall device frame, a page that grows with its
+    // content) would otherwise stretch the sheet and its centred dialog past
+    // what can be seen at once. `dvh` follows mobile browser chrome; `vh` is
+    // the fallback where it isn't supported.
+    bottom: auto;
+    height: 100%;
+    max-height: 100vh;
+    max-height: 100dvh;
+
+    .sheet-panel {
+        max-width: 100%;
+        max-height: 100%;
+    }
+
+    // Expanded only: the collapsed rail/bar keeps its own size, set above.
+    &:not(.is-collapsed) {
+        &.is-side-left,
+        &.is-side-right {
+            .sheet-panel {
+                width: var(--sheet-size, calc(250px + 10cqw));
+            }
+        }
+
+        &.is-side-top,
+        &.is-side-bottom {
+            .sheet-panel {
+                height: var(--sheet-size, 40%);
+            }
+        }
+    }
+}
+
 // On small screens there is no room beside the page for a left or right sheet,
 // so it takes the full width. A collapsed one still narrows to its rail rather
-// than covering everything.
+// than covering everything. A contained sheet asks its area instead of the window.
+@container prismal-sheet-area (max-width: #{map.get(utils.$breakpoints, sm)}) {
+    .prismal-sheet.is-contained {
+        &:not(.is-collapsed) {
+            &.is-side-left .sheet-panel,
+            &.is-side-right .sheet-panel {
+                width: 100%;
+            }
+        }
+    }
+}
+
 @include utils.mq_max(sm) {
-    .prismal-sheet:not(.is-static) {
+    .prismal-sheet:not(.is-static):not(.is-contained) {
         &.is-side-left .sheet-panel,
         &.is-side-right .sheet-panel {
             width: 100vw;
