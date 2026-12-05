@@ -1,23 +1,28 @@
 import {
-    MouseEvent, ReactNode, FC, useCallback
+    MouseEvent, ReactNode, FC, AriaAttributes, useCallback
 } from 'react';
 import Icon from 'components/Icon';
 import ComponentProps from '../Component';
 import './index.scss';
 import { setAccentStyle } from 'utils/colors';
 // FIX: Import missing utility functions `setBorderRadius` and `setBoxElevation`.
-import { setBorderRadius, setBoxElevation } from '../../utils';
+import { setBorderRadius, setBoxElevation, pickAria } from '../../utils';
 
 /**
  * @typedef {object} ButtonProps
  * @description Props for the Button component.
  */
-export interface ButtonProps extends ComponentProps {
+export interface ButtonProps extends ComponentProps, AriaAttributes {
     /** The name attribute for the button element. */
     name?: string;
     /** The name of the icon to display. */
     iconName?: string;
-    /** The title attribute for the button, used for tooltips. */
+    /**
+     * Tooltip text (the native `title` attribute). It is never rendered as the
+     * button's content -- pass the label as children. On an icon-only button
+     * (no children) it also becomes the accessible name, unless `aria-label`
+     * is given.
+     */
     title?: string;
     /** Click event handler. */
     onClick?: (e: MouseEvent<HTMLButtonElement>) => void;
@@ -93,7 +98,12 @@ const Button: FC<ButtonProps> = (props) => {
         if (onClick) onClick(e);
     }, [onClick]);
 
+    const hasLabel = children != null && children !== false && children !== '';
+
     return <button
+        // An icon-only button would otherwise have no accessible name.
+        aria-label={!hasLabel ? title : undefined}
+        {...pickAria(props)}
         data-id={dataId}
         name={name}
         title={title}
@@ -104,7 +114,7 @@ const Button: FC<ButtonProps> = (props) => {
         onClick={(disabled || readOnly) ? undefined : onClick_} className={btnClass}
     >
         {iconName && <Icon name={iconName} />}
-        {title || children}
+        {children}
     </button>
 }
 

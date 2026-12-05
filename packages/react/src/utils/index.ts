@@ -150,3 +150,18 @@ export const getInitials = (text: string, max: number = 2): string => {
     if (words.length === 1) return words[0].slice(0, max).toUpperCase();
     return words.slice(0, max).map(w => w[0]).join('').toUpperCase();
 }
+
+/**
+ * @function pickAria
+ * @description Collects the `aria-*` attributes from a props object, so a
+ * component can forward them to the element that carries its semantics.
+ * @param {object} props The component props.
+ * @returns {object} Only the `aria-*` entries.
+ */
+export const pickAria = (props: { [key: string]: any }) => {
+    const aria: { [key: string]: any } = {};
+    for (const key in props) {
+        if (key.startsWith("aria-")) aria[key] = props[key];
+    }
+    return aria;
+}
