@@ -25,6 +25,16 @@ interface AlertBaseProps extends ComponentProps {
     cornerRadius?: false | 's' | 'm' | 'l';
     /** Whether to apply a transition effect. */
     transition?: boolean;
+    /**
+     * The live-region role. `status` (the default) is announced politely;
+     * use `alert` for errors that need immediate attention.
+     */
+    role?: 'status' | 'alert';
+    /**
+     * Renders in normal document flow instead of as a positioned toast, and
+     * shows/hides immediately with no enter or exit delay.
+     */
+    inline?: boolean;
 }
 
 /**
@@ -75,7 +85,9 @@ const Alert: FC<AlertProps> = (props) => {
         message,
         action,
         className,
-        accent, accentDark, accentLight
+        accent, accentDark, accentLight,
+        role = 'status',
+        inline = false
     } = props;
 
     const [mounted, mount] = useState(false);
@@ -87,12 +99,17 @@ const Alert: FC<AlertProps> = (props) => {
     let style: { [key: string]: any } = {};
     style = setAccentStyle(style, { accent, accentLight, accentDark });
 
+    if (inline) alertClass = `${alertClass} inline`;
     if (className) alertClass = `${alertClass} ${className}`;
 
     useLayoutEffect(() => {
         let unmountTimeoutId: number,
             visiblityTimeoutId: number;
-        if (visible) {
+        if (inline) {
+            // No toast choreography: appear and disappear on the spot.
+            mount(visible);
+            setVisibility(visible);
+        } else if (visible) {
             mount(visible);
             visiblityTimeoutId = window.setTimeout(() => setVisibility(true), 150)
         } else {
@@ -104,7 +121,7 @@ const Alert: FC<AlertProps> = (props) => {
             if (unmountTimeoutId) window.clearTimeout(unmountTimeoutId);
             if (visiblityTimeoutId) window.clearTimeout(visiblityTimeoutId);
         }
-    }, [visible]);
+    }, [visible, inline]);
 
     if (visibility) {
         alertClass = `${alertClass} visible`;
@@ -123,7 +140,7 @@ const Alert: FC<AlertProps> = (props) => {
     const content = children ?
         <>
             {children}
-            {showClose && <div className='action'><Button onClick={closeAlert} className='alert-close'
+            {showClose && <div className='action'><Button onClick={closeAlert} className='alert-close' title='Close'
                 iconName='close' shape='circle'
             /></div>}
         </> : <>
@@ -132,7 +149,7 @@ const Alert: FC<AlertProps> = (props) => {
             </div>
             {(action || showClose) ? <div className='action'>
                 {action}
-                {showClose && <Button onClick={closeAlert} className='alert-close'
+                {showClose && <Button onClick={closeAlert} className='alert-close' title='Close'
                     iconName='close' shape='circle'
                 />}
             </div> : null}
@@ -141,6 +158,7 @@ const Alert: FC<AlertProps> = (props) => {
     return (mounted ? <>
         <div
             className={alertClass}
+            role={role}
             style={style}
         >
             <div className='alert-wrapper'>

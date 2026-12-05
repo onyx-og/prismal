@@ -19,8 +19,9 @@
     // Bounce and no delay when hiding
     transition: all var(--motion-ease-bounce) calc(var(--motion-duration-slow) * 2.5);
     &.visible {
-        // Bounce and delay when 1s when showing
-        transition: all var(--motion-ease-bounce) calc(var(--motion-duration-slow) * 2.5) calc(var(--motion-duration-slow) * 2.5);
+        // Bounce, after a delay, when showing. Override the delay with
+        // --prismal-alert-enter-delay (e.g. 0s).
+        transition: all var(--motion-ease-bounce) calc(var(--motion-duration-slow) * 2.5) var(--prismal-alert-enter-delay, calc(var(--motion-duration-slow) * 2.5));
         transform: translateX(0);
         bottom: 0;
         visibility:visible;
@@ -76,5 +77,21 @@
     }
 
     // TODO: Corner radius l, m
-    
+
+    // In-flow variant: no positioning, offset or motion -- it sits where it's
+    // rendered and shows/hides immediately.
+    &.inline {
+        position: relative;
+        z-index: auto;
+        bottom: auto;
+        right: auto;
+        margin: 0;
+        transform: none;
+        box-shadow: var(--prismal-alert-shadow, none);
+        border: var(--prismal-border-width) solid var(--prismal-border);
+        &, &.visible {
+            transition: none;
+        }
+    }
+
 }
