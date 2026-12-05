@@ -17,9 +17,15 @@ export interface SelectOption {
  * @typedef {object} SelectProps
  * @description Props for the Select component.
  */
-export interface SelectProps extends InputProps {
+export interface SelectProps extends Omit<InputProps, 'value'> {
     /** If true, allows multiple options to be selected. */
     multiple?: boolean;
+    /**
+     * The selection (an array when `multiple`). Overrides the options'
+     * `selected` flags. When it changes, the select follows without firing
+     * onChange, so it works controlled too.
+     */
+    value?: string | string[];
     /** The array of options to display. */
     options: SelectOption[];
     /** The placeholder text or element. */

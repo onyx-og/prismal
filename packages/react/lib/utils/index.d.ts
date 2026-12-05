@@ -3,24 +3,18 @@ export type Elevation = 0 | 1 | 2 | 3 | 4;
 export declare const setElevation: (className: string, elevation?: Elevation) => string;
 export declare const setPadding: (style: {
     [key: string]: any;
-}, padding: "none" | "xs" | "s" | "m" | "l" | "xl") => {
-    [key: string]: any;
-} & {
+}, padding?: "none" | "xs" | "s" | "m" | "l" | "xl", deferToTheme?: boolean) => {
     [key: string]: any;
 };
 export declare const setBoxElevation: (style: {
     [key: string]: any;
-}, elevation?: Elevation) => {
-    [key: string]: any;
-} & {
+}, elevation?: Elevation, deferToTheme?: boolean) => {
     [key: string]: any;
 };
 export type BorderRadius = "none" | "xs" | "sm" | "md" | "lg" | "xl" | "full";
 export declare const setBorderRadius: (style: {
     [key: string]: any;
-}, borderRadius?: BorderRadius) => {
-    [key: string]: any;
-} & {
+}, borderRadius?: BorderRadius, deferToTheme?: boolean) => {
     [key: string]: any;
 };
 export declare const getRandId: () => string;
@@ -53,3 +47,15 @@ export declare const textFromNode: (node: any) => string;
  * @returns {string} The initials, e.g. "User Settings" -> "US".
  */
 export declare const getInitials: (text: string, max?: number) => string;
+/**
+ * @function pickAria
+ * @description Collects the `aria-*` attributes from a props object, so a
+ * component can forward them to the element that carries its semantics.
+ * @param {object} props The component props.
+ * @returns {object} Only the `aria-*` entries.
+ */
+export declare const pickAria: (props: {
+    [key: string]: any;
+}) => {
+    [key: string]: any;
+};

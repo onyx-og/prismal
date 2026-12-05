@@ -1,16 +1,21 @@
-import { MouseEvent, ReactNode, FC } from 'react';
+import { MouseEvent, ReactNode, FC, AriaAttributes } from 'react';
 import ComponentProps from '../Component';
 import './index.scss';
 /**
  * @typedef {object} ButtonProps
  * @description Props for the Button component.
  */
-export interface ButtonProps extends ComponentProps {
+export interface ButtonProps extends ComponentProps, AriaAttributes {
     /** The name attribute for the button element. */
     name?: string;
     /** The name of the icon to display. */
     iconName?: string;
-    /** The title attribute for the button, used for tooltips. */
+    /**
+     * Tooltip text (the native `title` attribute). It is never rendered as the
+     * button's content -- pass the label as children. On an icon-only button
+     * (no children) it also becomes the accessible name, unless `aria-label`
+     * is given.
+     */
     title?: string;
     /** Click event handler. */
     onClick?: (e: MouseEvent<HTMLButtonElement>) => void;

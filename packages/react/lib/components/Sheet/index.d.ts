@@ -3,6 +3,7 @@ import './index.scss';
 import ComponentProps from '../Component';
 import { BgConfig } from 'utils/colors';
 import { SheetContext, SheetContextValue, SheetSide } from './context';
+import SheetArea, { SheetAreaProps, useSheetArea } from './area';
 /**
  * @typedef {object} SheetProps
  * @description Props for the Sheet component.
@@ -23,7 +24,13 @@ export interface SheetProps extends ComponentProps, BgConfig {
      *   `center`, which is a dialog by definition.
      */
     mode?: 'overlay' | 'static';
-    /** The ID of the DOM element to portal into. Overlay mode only. */
+    /**
+     * The ID of the DOM element to portal into. Overlay mode only. Without it,
+     * an overlay inside a SheetArea portals into that area, and anywhere else
+     * renders in place. Either way, a target that is a SheetArea (or carries
+     * its `prismal-sheet-area` class) contains the sheet; any other target
+     * leaves it covering the window.
+     */
     areaId?: string;
     /** Custom header content. */
     header?: JSX.Element;
@@ -94,6 +101,6 @@ export interface SheetProps extends ComponentProps, BgConfig {
  * </Sheet>
  */
 declare const Sheet: FC<SheetProps>;
-export { SheetContext };
-export type { SheetContextValue, SheetSide };
+export { SheetContext, SheetArea, useSheetArea };
+export type { SheetContextValue, SheetSide, SheetAreaProps };
 export default Sheet;

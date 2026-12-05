@@ -20,6 +20,16 @@ interface AlertBaseProps extends ComponentProps {
     cornerRadius?: false | 's' | 'm' | 'l';
     /** Whether to apply a transition effect. */
     transition?: boolean;
+    /**
+     * The live-region role. `status` (the default) is announced politely;
+     * use `alert` for errors that need immediate attention.
+     */
+    role?: 'status' | 'alert';
+    /**
+     * Renders in normal document flow instead of as a positioned toast, and
+     * shows/hides immediately with no enter or exit delay.
+     */
+    inline?: boolean;
 }
 /**
  * @typedef {object} AlertCustomProps

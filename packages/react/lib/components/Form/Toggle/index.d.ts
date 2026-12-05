@@ -8,7 +8,12 @@ import "./index.scss";
 export interface ToggleProps extends InputProps {
     /** The type of toggle to render. */
     type?: "checkbox" | "switch";
-    /** The initial checked state of the toggle. */
+    /**
+     * The checked state. Passed once, it's the initial state; when it changes,
+     * the toggle follows without firing onChange, so it works controlled too.
+     * A state that differs at mount (restored by the browser) is reported
+     * through onChange.
+     */
     checked?: boolean;
     /** Not used. */
     placeholder?: never;

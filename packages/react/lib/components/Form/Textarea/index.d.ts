@@ -1,11 +1,11 @@
-import { ReactNode } from "react";
+import { ReactNode, AriaAttributes, KeyboardEventHandler, FocusEventHandler } from "react";
 import { InputProps, InputRefType } from "../types";
 import "./index.scss";
 /**
  * @typedef {object} TextareaProps
  * @description Props for the Textarea component.
  */
-export interface TextareaProps extends InputProps {
+export interface TextareaProps extends Omit<InputProps, 'onBlur'>, AriaAttributes {
     /** The number of visible text lines. */
     rows?: number;
     /** The visible width, in average character widths. */
@@ -34,6 +34,20 @@ export interface TextareaProps extends InputProps {
     legend?: ReactNode;
     /** Callback for when the textarea value changes. */
     onChange?: (arg?: string) => void;
+    /** Key down handler on the textarea itself (e.g. Enter-to-send). */
+    onKeyDown?: KeyboardEventHandler<HTMLTextAreaElement>;
+    /** Key up handler on the textarea itself. */
+    onKeyUp?: KeyboardEventHandler<HTMLTextAreaElement>;
+    /** Focus handler on the textarea itself. */
+    onFocus?: FocusEventHandler<HTMLTextAreaElement>;
+    /** Blur handler on the textarea itself. */
+    onBlur?: FocusEventHandler<HTMLTextAreaElement>;
+    /** Focuses the textarea on mount. */
+    autoFocus?: boolean;
+    /** The native autocomplete hint. */
+    autoComplete?: string;
+    /** Whether the browser spellchecks the content. */
+    spellCheck?: boolean;
 }
 /**
  * @component Textarea
