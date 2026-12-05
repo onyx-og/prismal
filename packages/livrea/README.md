@@ -2,7 +2,7 @@
 
 Prismal components as [livrea](https://github.com/onyx-ac/livrea) blocks. Theme authors place them in slots and tune them in livrea's visual builder. The app renders them with real `@prismal/react` components.
 
-> **Status: beta scaffold.** It needs livrea's block API (`defineBlock`, `field.blocks`, `useOverlayLayer`), which is on livrea's `develop` branch and not in a published release yet. Until it is, `livrea` is a dev dependency on a local checkout (`file:../../../onyx-ac/livrea/packages/livrea`). Point that at the release once it's out. The Sheet adapter also needs `SheetArea`, which comes after `@prismal/react@1.1.0-beta.0`.
+> **Status: beta.** Needs `livrea@^0.2.0-beta.0` (the block API: `defineBlock`, `field.blocks`, `useOverlayLayer`) and `@prismal/react@^1.1.0-beta.1` (`SheetArea`). Both are on npm's `beta` tag: `npm i livrea@beta @prismal/react@beta @prismal/livrea@beta`.
 
 ## Two entry points, two sides
 
