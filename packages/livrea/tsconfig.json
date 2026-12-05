@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2022", "DOM"],
+    "strict": true,
+    "noImplicitReturns": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "skipLibCheck": true,
+    // React's runtime by default (the adapters); theme-side files opt into livrea's with a
+    // `/** @jsxImportSource livrea */` pragma.
+    "jsx": "react-jsx",
+    "noEmit": true
+  },
+  "include": ["src"]
+}

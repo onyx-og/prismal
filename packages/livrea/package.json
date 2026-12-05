@@ -1,0 +1,62 @@
+{
+  "name": "@prismal/livrea",
+  "version": "0.1.0-beta.0",
+  "description": "Prismal components as livrea blocks: theme-side blocks and the React adapters that render them.",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "default": "./dist/react/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "rimraf dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "prepublishOnly": "npm run build",
+    "release:beta": "npm version prerelease --preid beta --no-git-tag-version && npm publish --tag beta"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/onyx-og/prismal.git",
+    "directory": "packages/livrea"
+  },
+  "homepage": "https://onyx-og.github.io/prismal",
+  "keywords": [
+    "prismal",
+    "livrea",
+    "theme",
+    "blocks",
+    "react"
+  ],
+  "author": "Onyx <hello@onyx.ac> (https://onyx.ac)",
+  "license": "CC-BY-SA-4.0",
+  "peerDependencies": {
+    "@prismal/react": "^1.1.0-beta.0",
+    "livrea": ">=0.1.0",
+    "react": "^18.2.0 || ^19.0.0",
+    "react-dom": "^18.2.0 || ^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@prismal/react": { "optional": true },
+    "react": { "optional": true },
+    "react-dom": { "optional": true }
+  },
+  "devDependencies": {
+    "@prismal/react": "*",
+    "@types/react": "^19.2.5",
+    "@types/react-dom": "^19.2.3",
+    "livrea": "file:../../../onyx-ac/livrea/packages/livrea",
+    "rimraf": "^6.0.1",
+    "typescript": "~5.8.3"
+  }
+}
