@@ -4,6 +4,7 @@ import {
     useState, useEffect, useCallback, useMemo, useRef
 } from "react";
 import { InputProps, InputRefType } from "../types";
+import useReportedValue from "../useReportedValue";
 import { setBorderRadius, setAccentStyle } from "utils/";
 import "./index.scss";
 
@@ -105,14 +106,46 @@ const DateInput = forwardRef((props: DateInputProps, ref: ForwardedRef<InputRefT
         return errorMessages;
     }, [validator, required, min, max]);
 
+    /**
+     * @function applyDate
+     * @description The single path a value takes into the component, whether
+     * from picking, the ref's `setValue`/`clear`, the `value` prop, or a date
+     * the browser restored before mount.
+     * @param {string} value The new value (already in the DOM), YYYY-MM-DD or "".
+     * @param {object} opts `validate`: true re-runs validation, false drops shown
+     * errors, 'if-shown' re-runs it only while errors are displayed. `report`:
+     * whether to call onChange.
+     */
+    const applyDate = useCallback((value: string, opts: {
+        validate?: boolean | 'if-shown', report?: boolean
+    } = {}) => {
+        const { validate = true, report = true } = opts;
+        if (validate === true || (validate === 'if-shown' && isNotValid.current.length)) checkValidity();
+        else if (validate === false) markNotValid([]);
+        if (report && onChange) onChange(value);
+    }, [onChange, checkValidity]);
+
+    useReportedValue(inputRef, value, (domValue, report) =>
+        applyDate(domValue, { validate: 'if-shown', report }));
+
     useImperativeHandle(ref, () => ({
         isInputRefType: true,
         name: name,
         checkValidity,
         getValidity: () => isNotValid.current,
         getValue: () => inputRef.current?.value,
+        setValue: (value: string) => {
+            if (!inputRef.current) return;
+            inputRef.current.value = value ?? '';
+            applyDate(inputRef.current.value);
+        },
+        clear: () => {
+            if (!inputRef.current) return;
+            inputRef.current.value = '';
+            applyDate('', { validate: false });
+        },
         element: inputRef.current
-    }), [name, checkValidity]);
+    }), [name, checkValidity, applyDate]);
 
     const className_ = useMemo(() => {
         let className_ = "prismal-input-date";
@@ -130,10 +163,8 @@ const DateInput = forwardRef((props: DateInputProps, ref: ForwardedRef<InputRefT
      */
     const doOnChange = useCallback((event: ChangeEvent<HTMLInputElement>) => {
         if (disabled) return;
-        const evtValue = event.currentTarget.value;
-        checkValidity();
-        onChange && onChange(evtValue);
-    }, [onChange, disabled, checkValidity]);
+        applyDate(event.currentTarget.value);
+    }, [disabled, applyDate]);
 
     /**
      * @member label_

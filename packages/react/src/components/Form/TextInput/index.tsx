@@ -7,6 +7,7 @@ import './index.scss';
 import { setAccentStyle } from 'utils/colors';
 import { Accepted, InputProps, InputRefType, InputType } from '../types';
 import { setBorderRadius } from 'utils/';
+import useReportedValue from '../useReportedValue';
 
 /**
  * @typedef {object} TextInputProps
@@ -98,6 +99,28 @@ const TextInput = forwardRef((props: TextInputProps<InputType>, ref: ForwardedRe
     }, [validator, required, htmlType]);
 
 
+    /**
+     * @function applyText
+     * @description The single path a text value takes into the component,
+     * whether from typing, the ref's `setValue`/`clear`, the `value` prop, or
+     * text the browser restored before mount.
+     * @param {string} value The new value (already in the DOM).
+     * @param {object} opts `validate`: true re-runs validation, false drops shown
+     * errors, 'if-shown' re-runs it only while errors are displayed. `report`:
+     * whether to call onChange.
+     */
+    const applyText = useCallback((value: string, opts: {
+        validate?: boolean | 'if-shown', report?: boolean
+    } = {}) => {
+        const { validate = true, report = true } = opts;
+        if (report && onChange) onChange(value);
+        if (validate === true || (validate === 'if-shown' && isInvalid.current.length)) checkValidity();
+        else if (validate === false) markInvalid([]);
+    }, [onChange, checkValidity]);
+
+    useReportedValue(inputRef, value, (domValue, report) =>
+        applyText(domValue, { validate: 'if-shown', report }), { enabled: htmlType !== 'file' });
+
     /* Adds new properties to the returned ref:
      * a method to know whether the component is valid or not.
      * a method to trigger the field validation
@@ -113,8 +136,22 @@ const TextInput = forwardRef((props: TextInputProps<InputType>, ref: ForwardedRe
             }
             return inputRef.current?.value
         },
+        // File inputs can't be assigned a value, so these stay text-only.
+        setValue: htmlType === 'file' ? undefined : (value: string) => {
+            if (!inputRef.current) return;
+            inputRef.current.value = value;
+            applyText(value);
+        },
+        clear: () => {
+            if (!inputRef.current) return;
+            inputRef.current.value = '';
+            if (htmlType === 'file') {
+                onChange && onChange(undefined);
+                markInvalid([]);
+            } else applyText('', { validate: false });
+        },
         element: inputRef.current
-    }), [name, checkValidity, htmlType, multiple]);
+    }), [name, checkValidity, htmlType, multiple, onChange, applyText]);
 
     let className_ = useMemo(() => {
         let className_ = 'prismal-input-text';
@@ -136,15 +173,18 @@ const TextInput = forwardRef((props: TextInputProps<InputType>, ref: ForwardedRe
      * @description Handles the input's change event, triggers validation, and calls the onChange prop.
      */
     const onValueChange = useCallback(() => {
-        if (!disabled) {
-            // FIX: Convert FileList to File[] for multiple file inputs to match onChange type.
-            const value = htmlType === 'file'
-                ? (multiple && inputRef.current?.files ? Array.from(inputRef.current.files) : inputRef.current?.files?.[0])
-                : inputRef?.current?.value;
-            onChange && onChange(value);
-            checkValidity();
+        if (disabled) return;
+        if (htmlType !== 'file') {
+            applyText(inputRef.current?.value ?? '');
+            return;
         }
-    }, [onChange, disabled, checkValidity, htmlType, multiple]);
+        // FIX: Convert FileList to File[] for multiple file inputs to match onChange type.
+        const files = multiple && inputRef.current?.files
+            ? Array.from(inputRef.current.files)
+            : inputRef.current?.files?.[0];
+        onChange && onChange(files);
+        checkValidity();
+    }, [onChange, disabled, checkValidity, htmlType, multiple, applyText]);
 
     /**
      * @function onKeyUp

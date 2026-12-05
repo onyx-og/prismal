@@ -4,6 +4,7 @@ import {
     useState, useEffect, useCallback, useMemo, useRef
 } from "react";
 import { InputProps, InputRefType } from "../types";
+import useReportedValue from "../useReportedValue";
 import { setBorderRadius, setAccentStyle } from "utils/";
 import "./index.scss";
 
@@ -130,14 +131,52 @@ const DateInputCombo = forwardRef((props: DateInputComboProps, ref: ForwardedRef
         return errorMessages;
     }, [validator, required, min, max]);
 
+    /**
+     * @function applyRange
+     * @description The single path the interval takes into the component,
+     * whether from picking, the ref's `setValue`/`clear`, the `value` prop, or
+     * dates the browser restored before mount. Reads both fields from the DOM.
+     * @param {object} opts `validate`: true re-runs validation, false drops shown
+     * errors, 'if-shown' re-runs it only while errors are displayed. `report`:
+     * whether to call onChange.
+     */
+    const applyRange = useCallback((opts: {
+        validate?: boolean | 'if-shown', report?: boolean
+    } = {}) => {
+        const { validate = true, report = true } = opts;
+        const from = fromRef.current?.value;
+        const to = toRef.current?.value;
+        setFromValue(from);
+        setToValue(to);
+        if (validate === true || (validate === 'if-shown' && isNotValid.current.length)) checkValidity();
+        else if (validate === false) markNotValid([]);
+        if (report && onChange) onChange({ from, to });
+    }, [onChange, checkValidity]);
+
+    const syncField = (_: string, report: boolean) => applyRange({ validate: 'if-shown', report });
+    useReportedValue(fromRef, value?.from, syncField);
+    useReportedValue(toRef, value?.to, syncField);
+
     useImperativeHandle(ref, () => ({
         isInputRefType: true,
         name: name,
         checkValidity,
         getValidity: () => isNotValid.current,
         getValue: () => ({ from: fromRef.current?.value, to: toRef.current?.value }),
+        setValue: (value: DateRange) => {
+            if (!fromRef.current || !toRef.current) return;
+            fromRef.current.value = value?.from ?? '';
+            toRef.current.value = value?.to ?? '';
+            applyRange();
+        },
+        clear: () => {
+            if (!fromRef.current || !toRef.current) return;
+            fromRef.current.value = '';
+            toRef.current.value = '';
+            applyRange({ validate: false });
+        },
         element: fromRef.current
-    }), [name, checkValidity]);
+    }), [name, checkValidity, applyRange]);
 
     const className_ = useMemo(() => {
         let className_ = "prismal-input-date-combo";
@@ -153,26 +192,20 @@ const DateInputCombo = forwardRef((props: DateInputComboProps, ref: ForwardedRef
      * @description Handles the "from" field's change event, triggers validation, and calls the onChange prop.
      * @param {ChangeEvent<HTMLInputElement>} event The input change event.
      */
-    const doOnChangeFrom = useCallback((event: ChangeEvent<HTMLInputElement>) => {
+    const doOnChangeFrom = useCallback((_: ChangeEvent<HTMLInputElement>) => {
         if (disabled) return;
-        const evtValue = event.currentTarget.value;
-        setFromValue(evtValue);
-        checkValidity();
-        onChange && onChange({ from: evtValue, to: toRef.current?.value });
-    }, [onChange, disabled, checkValidity]);
+        applyRange();
+    }, [disabled, applyRange]);
 
     /**
      * @function doOnChangeTo
      * @description Handles the "to" field's change event, triggers validation, and calls the onChange prop.
      * @param {ChangeEvent<HTMLInputElement>} event The input change event.
      */
-    const doOnChangeTo = useCallback((event: ChangeEvent<HTMLInputElement>) => {
+    const doOnChangeTo = useCallback((_: ChangeEvent<HTMLInputElement>) => {
         if (disabled) return;
-        const evtValue = event.currentTarget.value;
-        setToValue(evtValue);
-        checkValidity();
-        onChange && onChange({ from: fromRef.current?.value, to: evtValue });
-    }, [onChange, disabled, checkValidity]);
+        applyRange();
+    }, [disabled, applyRange]);
 
     /**
      * @member label_

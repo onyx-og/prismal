@@ -5,6 +5,7 @@ import {
     forwardRef, ForwardedRef, useRef, ChangeEvent
 } from "react";
 import { setBorderRadius, setAccentStyle } from 'utils/';
+import useReportedValue from '../useReportedValue';
 
 import "./index.scss";  
 
@@ -104,14 +105,46 @@ const NumberInput = forwardRef((props: NumberInputProps, ref: ForwardedRef<Input
         return errorMessages;
     }, [validator, required]);
     
+    /**
+     * @function applyNumber
+     * @description The single path a value takes into the component, whether
+     * from typing, the ref's `setValue`/`clear`, the `value` prop, or a value
+     * the browser restored before mount. An empty field reports `undefined`.
+     * @param {string} raw The input's new value (already in the DOM).
+     * @param {object} opts `validate`: true re-runs validation, false drops shown
+     * errors, 'if-shown' re-runs it only while errors are displayed. `report`:
+     * whether to call onChange.
+     */
+    const applyNumber = useCallback((raw: string, opts: {
+        validate?: boolean | 'if-shown', report?: boolean
+    } = {}) => {
+        const { validate = true, report = true } = opts;
+        if (validate === true || (validate === 'if-shown' && isNotValid.current.length)) checkValidity();
+        else if (validate === false) markNotValid([]);
+        if (report && onChange) onChange(raw === '' ? undefined : Number(raw));
+    }, [onChange, checkValidity]);
+
+    useReportedValue(inputRef, value, (domValue, report) =>
+        applyNumber(domValue, { validate: 'if-shown', report }));
+
     useImperativeHandle(ref, () => ({
         isInputRefType: true,
         name: name,
         checkValidity,
         getValidity: () => isNotValid.current,
         getValue: () => inputRef.current?.value,
+        setValue: (value: string | number) => {
+            if (!inputRef.current) return;
+            inputRef.current.value = String(value);
+            applyNumber(inputRef.current.value);
+        },
+        clear: () => {
+            if (!inputRef.current) return;
+            inputRef.current.value = '';
+            applyNumber('', { validate: false });
+        },
         element: inputRef.current
-    }), [name, checkValidity]);
+    }), [name, checkValidity, applyNumber]);
 
     const className_ = useMemo(() => {
         let className_ = "prismal-input-number";
@@ -139,10 +172,8 @@ const NumberInput = forwardRef((props: NumberInputProps, ref: ForwardedRef<Input
      * @param {ChangeEvent<HTMLInputElement>} event The input change event.
      */
     const doOnChange = useCallback((event: ChangeEvent<HTMLInputElement>) => {
-        const evtValue = Number(event.currentTarget.value);
-        checkValidity();
-        onChange && onChange(evtValue);
-    }, [onChange, checkValidity]);
+        applyNumber(event.currentTarget.value);
+    }, [applyNumber]);
 
     /**
      * @member label_

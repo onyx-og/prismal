@@ -4,6 +4,7 @@ import {
     useRef, useState
 } from "react";
 import { InputProps, InputRefType } from "../types";
+import useReportedValue, { textAccess } from "../useReportedValue";
 import { setAccentStyle, setBorderRadius } from "utils/";
 import "./index.scss";
 
@@ -94,6 +95,40 @@ const Range = forwardRef((props: RangeProps, ref: ForwardedRef<InputRefType>) =>
         return errorMessages;
     }, [validator, required]);
 
+    /**
+     * @function applyRange
+     * @description The single path a value takes into the component, whether
+     * from dragging, the ref's `setValue`/`clear`, the `value` prop, or a value
+     * the browser restored before mount.
+     * @param {string} raw The input's new value (already in the DOM).
+     * @param {object} opts `validate`: true re-runs validation, false drops shown
+     * errors, 'if-shown' re-runs it only while errors are displayed. `report`:
+     * whether to call onChange.
+     */
+    const applyRange = useCallback((raw: string, opts: {
+        validate?: boolean | 'if-shown', report?: boolean
+    } = {}) => {
+        const { validate = true, report = true } = opts;
+        const value = Number(raw);
+        setCurrentValue(value);
+        if (validate === true || (validate === 'if-shown' && isNotValid.current.length)) checkValidity();
+        else if (validate === false) markNotValid([]);
+        if (report && onChange) onChange(value);
+    }, [onChange, checkValidity]);
+
+    // The browser clamps a range's value into [min, max], so the prop is
+    // clamped the same way before comparing -- otherwise a Range with min > 0
+    // and the default value of 0 would look restored on every mount.
+    const rangeAccess = useMemo(() => ({
+        ...textAccess,
+        fromProp: (prop: string | number | null | undefined) =>
+            String(Math.min(max, Math.max(min, Number(prop ?? 0)))),
+        equal: (a: string, b: string) => Number(a) === Number(b)
+    }), [min, max]);
+
+    useReportedValue(inputRef, value, (domValue, report) =>
+        applyRange(domValue, { validate: 'if-shown', report }), { access: rangeAccess });
+
     useImperativeHandle(ref, () => ({
         isInputRefType: true,
         name,
@@ -103,8 +138,19 @@ const Range = forwardRef((props: RangeProps, ref: ForwardedRef<InputRefType>) =>
             const value = inputRef.current?.value;
             return value !== undefined ? Number(value) : undefined;
         },
+        setValue: (value: number | string) => {
+            if (!inputRef.current) return;
+            inputRef.current.value = String(value);
+            // Read back: the browser has clamped and snapped it to the step.
+            applyRange(inputRef.current.value);
+        },
+        clear: () => {
+            if (!inputRef.current) return;
+            inputRef.current.value = String(min);
+            applyRange(inputRef.current.value, { validate: false });
+        },
         element: inputRef.current
-    }), [name, checkValidity]);
+    }), [name, checkValidity, applyRange, min]);
 
     /**
      * @function doOnChange
@@ -113,11 +159,8 @@ const Range = forwardRef((props: RangeProps, ref: ForwardedRef<InputRefType>) =>
      */
     const doOnChange = useCallback((event: ChangeEvent<HTMLInputElement>) => {
         if (readOnly) return;
-        const evtValue = Number(event.currentTarget.value);
-        setCurrentValue(evtValue);
-        checkValidity();
-        onChange && onChange(evtValue);
-    }, [onChange, checkValidity, readOnly]);
+        applyRange(event.currentTarget.value);
+    }, [applyRange, readOnly]);
 
     let style_: CSSProperties = {};
     setAccentStyle(style_, { accent, accentLight, accentDark });

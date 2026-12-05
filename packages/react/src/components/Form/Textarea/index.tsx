@@ -1,17 +1,19 @@
 import {
-    CSSProperties, ReactNode, ChangeEvent,
+    CSSProperties, ReactNode, ChangeEvent, AriaAttributes,
+    KeyboardEventHandler, FocusEventHandler,
     forwardRef, ForwardedRef, useImperativeHandle,
     useState, useEffect, useCallback, useMemo, useRef
 } from "react";
 import { InputProps, InputRefType } from "../types";
-import { setBorderRadius, setAccentStyle, setBoxElevation } from "utils/";
+import useReportedValue from "../useReportedValue";
+import { setBorderRadius, setAccentStyle, setBoxElevation, pickAria } from "utils/";
 import "./index.scss";
 
 /**
  * @typedef {object} TextareaProps
  * @description Props for the Textarea component.
  */
-export interface TextareaProps extends InputProps {
+export interface TextareaProps extends Omit<InputProps, 'onBlur'>, AriaAttributes {
     /** The number of visible text lines. */
     rows?: number;
     /** The visible width, in average character widths. */
@@ -40,6 +42,20 @@ export interface TextareaProps extends InputProps {
     legend?: ReactNode;
     /** Callback for when the textarea value changes. */
     onChange?: (arg?: string) => void;
+    /** Key down handler on the textarea itself (e.g. Enter-to-send). */
+    onKeyDown?: KeyboardEventHandler<HTMLTextAreaElement>;
+    /** Key up handler on the textarea itself. */
+    onKeyUp?: KeyboardEventHandler<HTMLTextAreaElement>;
+    /** Focus handler on the textarea itself. */
+    onFocus?: FocusEventHandler<HTMLTextAreaElement>;
+    /** Blur handler on the textarea itself. */
+    onBlur?: FocusEventHandler<HTMLTextAreaElement>;
+    /** Focuses the textarea on mount. */
+    autoFocus?: boolean;
+    /** The native autocomplete hint. */
+    autoComplete?: string;
+    /** Whether the browser spellchecks the content. */
+    spellCheck?: boolean;
 }
 
 /**
@@ -61,6 +77,8 @@ const Textarea = forwardRef((props: TextareaProps, ref: ForwardedRef<InputRefTyp
         resize,
         autogrow = true,
         onChange, validator,
+        onKeyDown, onKeyUp, onFocus, onBlur,
+        autoFocus, autoComplete, spellCheck,
         required = false,
         readOnly = false,
         disabled = false,
@@ -148,14 +166,48 @@ const Textarea = forwardRef((props: TextareaProps, ref: ForwardedRef<InputRefTyp
         return errorMessages;
     }, [validator, required]);
 
+    /**
+     * @function applyValue
+     * @description The single path every value change runs through, whether it
+     * came from typing, the ref's `setValue`/`clear`, the `value` prop, or text
+     * the browser restored before mount.
+     * @param {string} value The textarea's new value (already in the DOM).
+     * @param {object} opts `validate`: true re-runs validation, false drops shown
+     * errors, 'if-shown' re-runs it only while errors are displayed. `report`:
+     * whether to call onChange.
+     */
+    const applyValue = useCallback((value: string, opts: {
+        validate?: boolean | 'if-shown', report?: boolean
+    } = {}) => {
+        const { validate = true, report = true } = opts;
+        setLength(value.length);
+        resizeToFit();
+        if (validate === true || (validate === 'if-shown' && isNotValid.current.length)) checkValidity();
+        else if (validate === false) markNotValid([]);
+        if (report && onChange) onChange(value);
+    }, [onChange, checkValidity, resizeToFit]);
+
+    useReportedValue(textareaRef, value, (domValue, report) =>
+        applyValue(domValue, { validate: 'if-shown', report }));
+
     useImperativeHandle(ref, () => ({
         isInputRefType: true,
         name: name,
         checkValidity,
         getValidity: () => isNotValid.current,
         getValue: () => textareaRef.current?.value,
+        setValue: (value: string) => {
+            if (!textareaRef.current) return;
+            textareaRef.current.value = value;
+            applyValue(value);
+        },
+        clear: () => {
+            if (!textareaRef.current) return;
+            textareaRef.current.value = "";
+            applyValue("", { validate: false });
+        },
         element: textareaRef.current
-    }), [name, checkValidity]);
+    }), [name, checkValidity, applyValue]);
 
     const className_ = useMemo(() => {
         let className_ = "prismal-input-textarea";
@@ -173,12 +225,8 @@ const Textarea = forwardRef((props: TextareaProps, ref: ForwardedRef<InputRefTyp
      */
     const doOnChange = useCallback((event: ChangeEvent<HTMLTextAreaElement>) => {
         if (disabled) return;
-        const evtValue = event.currentTarget.value;
-        setLength(evtValue.length);
-        resizeToFit();
-        checkValidity();
-        onChange && onChange(evtValue);
-    }, [onChange, disabled, checkValidity, resizeToFit]);
+        applyValue(event.currentTarget.value);
+    }, [disabled, applyValue]);
 
     /**
      * @member label_
@@ -270,6 +318,14 @@ const Textarea = forwardRef((props: TextareaProps, ref: ForwardedRef<InputRefTyp
         <div className={inputClass}>
             {header_}
             <textarea ref={textareaRef} onChange={doOnChange}
+                {...pickAria(props)}
+                onKeyDown={onKeyDown}
+                onKeyUp={onKeyUp}
+                onFocus={onFocus}
+                onBlur={onBlur}
+                autoFocus={autoFocus}
+                autoComplete={autoComplete}
+                spellCheck={spellCheck}
                 className={textareaClass}
                 id={id} name={name}
                 rows={rows} cols={cols}

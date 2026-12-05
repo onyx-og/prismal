@@ -32,7 +32,14 @@ export interface InputProps extends ComponentProps {
     required?: boolean;
     /** If true, the input is read-only. */
     readOnly?: boolean;
-    /** The value of the input. */
+    /**
+     * The value of the input. Passed once, it's the initial value; when it
+     * changes, the new value is written into the field without firing
+     * onChange (the parent already has it), so it works as a controlled value
+     * too. Inputs also report, through onChange, any value the field holds at
+     * mount that differs from this prop, such as a value the browser restores
+     * on back/forward navigation or autofill.
+     */
     value?: string | number;
     /** Callback for when the input value changes. */
     onChange?: (arg?: any) => void;
@@ -76,4 +83,18 @@ export type InputRefType = {
     getValidity: () => (string | boolean)[];
     /** A function to get the current value of the input. */
     getValue: (args?: any) => any;
+    /**
+     * Sets the value programmatically, running the same path as user input:
+     * resizing, validation and `onChange` all fire. The value takes the same
+     * shape `getValue` returns (a string, a number for NumberInput/Range, a
+     * boolean for Toggle, `{ from, to }` for DateInputCombo, an array for a
+     * multiple Select). Not available on file inputs.
+     */
+    setValue?: (value: any) => void;
+    /**
+     * Empties the input (unchecks a Toggle, moves a Range to `min`) and fires
+     * `onChange`. Clears any shown errors without re-validating, so a required
+     * field doesn't flag itself as empty right after a submit.
+     */
+    clear?: () => void;
 }

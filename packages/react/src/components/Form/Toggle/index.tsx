@@ -4,6 +4,7 @@ import {
     CSSProperties, ChangeEvent, useImperativeHandle
 } from "react";
 import { InputProps, InputRefType } from '../types';
+import useReportedValue, { checkedAccess } from '../useReportedValue';
 import { setAccentStyle } from 'utils/colors';
 import { setBorderRadius } from 'utils/';
 import "./index.scss";
@@ -15,7 +16,12 @@ import "./index.scss";
 export interface ToggleProps extends InputProps {
     /** The type of toggle to render. */
     type?: "checkbox" | "switch";
-    /** The initial checked state of the toggle. */
+    /**
+     * The checked state. Passed once, it's the initial state; when it changes,
+     * the toggle follows without firing onChange, so it works controlled too.
+     * A state that differs at mount (restored by the browser) is reported
+     * through onChange.
+     */
     checked?: boolean;
     /** Not used. */
     placeholder?: never;
@@ -96,14 +102,47 @@ const Toggle = forwardRef((props: ToggleProps, ref: ForwardedRef<InputRefType>):
         return errorMessages;
     }, [validator, required]);
 
+    /**
+     * @function applyChecked
+     * @description The single path a state takes into the component, whether
+     * from clicking, the ref's `setValue`/`clear`, the `checked` prop, or a
+     * state the browser restored before mount.
+     * @param {boolean} value The new checked state (already in the DOM).
+     * @param {object} opts `validate`: true re-runs validation, false drops shown
+     * errors, 'if-shown' re-runs it only while errors are displayed. `report`:
+     * whether to call onChange.
+     */
+    const applyChecked = useCallback((value: boolean, opts: {
+        validate?: boolean | 'if-shown', report?: boolean
+    } = {}) => {
+        const { validate = true, report = true } = opts;
+        if (validate === true || (validate === 'if-shown' && isNotValid.current.length)) checkValidity();
+        else if (validate === false) markNotValid([]);
+        if (report && onChange) onChange(value);
+    }, [onChange, checkValidity]);
+
+    // `checked` plays the role `value` does on the other inputs.
+    useReportedValue(inputRef, props.checked, (domValue, report) =>
+        applyChecked(domValue, { validate: 'if-shown', report }), { access: checkedAccess });
+
     useImperativeHandle(ref, () => ({
         isInputRefType: true,
         name,
         checkValidity,
         getValidity: () => isNotValid.current,
         getValue: () => inputRef.current?.checked,
+        setValue: (value: boolean) => {
+            if (!inputRef.current) return;
+            inputRef.current.checked = !!value;
+            applyChecked(!!value);
+        },
+        clear: () => {
+            if (!inputRef.current) return;
+            inputRef.current.checked = false;
+            applyChecked(false, { validate: false });
+        },
         element: inputRef.current
-    }), [isNotValid, name, checkValidity]);
+    }), [name, checkValidity, applyChecked]);
 
     /**
      * @function doOnChange
@@ -111,10 +150,8 @@ const Toggle = forwardRef((props: ToggleProps, ref: ForwardedRef<InputRefType>):
      * @param {ChangeEvent<HTMLInputElement>} event The input change event.
      */
     const doOnChange = useCallback((event: ChangeEvent<HTMLInputElement>) => {
-        const evtValue = event.currentTarget.checked;
-        checkValidity();
-        onChange && onChange(evtValue);
-    }, [onChange, checkValidity]);
+        applyChecked(event.currentTarget.checked);
+    }, [applyChecked]);
 
     /**
      * @member label_

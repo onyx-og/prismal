@@ -22,12 +22,29 @@ export interface SelectOption {
 }
 
 /**
+ * @function sameSelection
+ * @description Compares two selections, order-sensitively for arrays.
+ */
+const sameSelection = (a?: string | string[], b?: string | string[]) => {
+    if (Array.isArray(a) && Array.isArray(b)) {
+        return a.length === b.length && a.every((v, i) => v === b[i]);
+    }
+    return a === b;
+}
+
+/**
  * @typedef {object} SelectProps
  * @description Props for the Select component.
  */
-export interface SelectProps extends InputProps {
+export interface SelectProps extends Omit<InputProps, 'value'> {
     /** If true, allows multiple options to be selected. */
     multiple?: boolean;
+    /**
+     * The selection (an array when `multiple`). Overrides the options'
+     * `selected` flags. When it changes, the select follows without firing
+     * onChange, so it works controlled too.
+     */
+    value?: string | string[];
     /** The array of options to display. */
     options: SelectOption[];
     /** The placeholder text or element. */
@@ -62,29 +79,131 @@ const Select = forwardRef((props: SelectProps, ref: ForwardedRef<InputRefType>) 
         multiple = false,
         onChange, validator,
         options, gridPlacement,
-        fetchOptions, orderOptions
+        fetchOptions, orderOptions,
+        value
     } = props;
 
-    const [selected, setSelected] = useState<string | string[]>();
+    const inputRef = useRef<HTMLSelectElement>(null);
+    const [isNotValid_, markNotValid] = useState<(string | boolean)[]>([]);
+    const isNotValid = useRef<(string | boolean)[]>([]);
 
     useEffect(() => {
-        let selected_ = options
-            .filter((i) => i.selected)
-            .map((i) => i.value);
-        if (multiple) {
-            // If multiple enabled
-            // all selections are good
-            setSelected(selected_);
-        } else if (selected_.length) {
-            // If not in multiple mode
-            // take the first selection
-            setSelected(selected_[0])
-        } else if (!placeholder) {
-            // If no initial selection
-            // and no placeholder, set the first option as selected
-            setSelected(options[0].value)
+        isNotValid.current = isNotValid_;
+    }, [isNotValid_]);
+
+    /**
+     * @function checkValidity
+     * @description Checks the validity of the select input.
+     * @param {string | string[]} [current] The selection to check; defaults to
+     * the DOM's, which lags a state update by one render.
+     * @returns {(string|boolean)[]} An array of error messages, or an empty array if valid.
+     */
+    const checkValidity = useCallback((current?: string | string[]) => {
+        const value = current ?? inputRef?.current?.value;
+        const empty = Array.isArray(value) ? !value.length : !value;
+        let errorMessages = [];
+        // If provided, perform validator method
+        if (validator) {
+            let result = validator(Array.isArray(value) ? value.join(',') : value!);
+            // When the validator returns true or message
+            // is invalid
+            if (result) errorMessages.push(result);
         }
+        // When field is required and is missing value, add the error
+        if (required && empty) errorMessages.push('This field is mandatory');
+        markNotValid(errorMessages);
+        return errorMessages;
+    }, [validator, required]);
+
+    const [selected, setSelected] = useState<string | string[]>();
+    // Mirrors `selected` for callbacks that must see the latest value.
+    const selectedRef = useRef<string | string[]>(undefined);
+
+    /**
+     * @function select
+     * @description The single path a selection takes into the component,
+     * whether from the user, the ref's `setValue`/`clear`, the `value` prop,
+     * the options, or a selection the browser restored before mount.
+     * @param {string | string[]} next The new selection.
+     * @param {object} opts `validate`: true re-runs validation, false drops shown
+     * errors, 'if-shown' re-runs it only while errors are displayed. `report`:
+     * whether to call onChange.
+     */
+    const select = useCallback((next: string | string[] | undefined, opts: {
+        validate?: boolean | 'if-shown', report?: boolean
+    } = {}) => {
+        const { validate = true, report = true } = opts;
+        if (next === undefined) return;
+        if (sameSelection(selectedRef.current, next)) return;
+        selectedRef.current = next;
+        setSelected(next);
+        if (validate === true || (validate === 'if-shown' && isNotValid.current.length)) checkValidity(next);
+        else if (validate === false) markNotValid([]);
+        if (report && onChange) (onChange as (arg: string | string[]) => void)(next);
+    }, [onChange, checkValidity]);
+
+    /**
+     * @function readDom
+     * @description The selection currently shown by the DOM, if any.
+     * @returns {string | string[] | undefined}
+     */
+    const readDom = useCallback(() => {
+        const el = inputRef.current;
+        if (!el) return undefined;
+        if (multiple) {
+            const values = Array.from(el.selectedOptions, o => o.value).filter(Boolean);
+            return values.length ? values : undefined;
+        }
+        return el.value || undefined;
+    }, [multiple]);
+
+    // Initial selection, recomputed when the options change. The `value` prop
+    // wins over the options' `selected` flags. On mount, a different selection
+    // already in the DOM (restored by the browser) wins over both.
+    const mounted = useRef(false);
+    useEffect(() => {
+        let initial: string | string[] | undefined;
+        if (value !== undefined) {
+            initial = value;
+        } else {
+            const flagged = options.filter((i) => i.selected).map((i) => i.value);
+            if (multiple) initial = flagged;
+            else if (flagged.length) initial = flagged[0];
+            // If no initial selection and no placeholder, select the first option
+            else if (!placeholder && options.length) initial = options[0].value;
+        }
+        if (!mounted.current) {
+            mounted.current = true;
+            const restored = readDom();
+            if (restored !== undefined && !sameSelection(restored, initial)) initial = restored;
+        }
+        select(initial, { validate: 'if-shown' });
+        // `value` is handled by its own effect below; `select` changes with onChange.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [options, multiple, placeholder]);
+
+    // Controlled use: a new `value` is shown without firing onChange.
+    const valueMounted = useRef(false);
+    useEffect(() => {
+        if (!valueMounted.current) {
+            valueMounted.current = true;
+            return;
+        }
+        if (value !== undefined) select(value, { validate: 'if-shown', report: false });
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [Array.isArray(value) ? value.join('\u0000') : value]);
+
+    // Some browsers restore form state late, on `load`.
+    useEffect(() => {
+        if (document.readyState === "complete") return;
+        const check = () => {
+            const restored = readDom();
+            if (restored !== undefined) select(restored, { validate: 'if-shown' });
+        };
+        window.addEventListener("load", check, { once: true });
+        return () => window.removeEventListener("load", check);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
 
     /**
      * @function setSelection
@@ -92,20 +211,14 @@ const Select = forwardRef((props: SelectProps, ref: ForwardedRef<InputRefType>) 
      * @param {string} value The value of the option to select or deselect.
      */
     const setSelection = useCallback((value: string) => {
-        if (!multiple) setSelected(value);
-        else if (typeof selected == "object" && selected.includes(value)) {
-            let selection = [...selected];
-            selection = [
-                ...selection.slice(0, selected.indexOf(value)),
-                ...selection.slice(selected.indexOf(value) + 1, selection.length)
-            ];
-            setSelected(selection)
-        } else if (typeof selected == "object") {
-            let selection = [...selected];
-            selection.push(value);
-            setSelected(selection);
+        const current = selectedRef.current;
+        if (!multiple) select(value);
+        else if (Array.isArray(current) && current.includes(value)) {
+            select(current.filter(v => v !== value));
+        } else if (Array.isArray(current)) {
+            select([...current, value]);
         }
-    }, [selected, multiple])
+    }, [select, multiple])
 
     /**
      * @member options_
@@ -143,55 +256,16 @@ const Select = forwardRef((props: SelectProps, ref: ForwardedRef<InputRefType>) 
         }
     }
 
-    useEffect(() => {
-        if (selected && onChange) {
-            if (multiple) {
-                let selected_ = selected as string[]
-                onChange(selected_);
-            } else {
-                let selected_ = selected as string;
-                onChange(selected_);
-            }
-        };
-    }, [selected, multiple, onChange]);
-
-    const inputRef = useRef<HTMLSelectElement>(null);
-    const [isNotValid_, markNotValid] = useState<(string | boolean)[]>([]);
-    const isNotValid = useRef<(string | boolean)[]>([]);
-
-    useEffect(() => {
-        isNotValid.current = isNotValid_;
-    }, [isNotValid_]);
-
-    /**
-     * @function checkValidity
-     * @description Checks the validity of the select input.
-     * @returns {(string|boolean)[]} An array of error messages, or an empty array if valid.
-     */
-    const checkValidity = useCallback(() => {
-        const value = inputRef?.current?.value;
-        let errorMessages = [];
-        // If provided, perform validator method
-        if (validator) {
-            let result = validator(value!);
-            // When the validator returns true or message
-            // is invalid
-            if (result) errorMessages.push(result);
-        }
-        // When field is required and is missing value, add the error
-        if (required && !value) errorMessages.push('This field is mandatory');
-        markNotValid(errorMessages);
-        return errorMessages;
-    }, [validator, required]);
-
     useImperativeHandle(ref, () => ({
         isInputRefType: true,
         name,
-        checkValidity,
+        checkValidity: () => checkValidity(selectedRef.current),
         getValidity: () => isNotValid.current,
-        getValue: () => inputRef.current?.value,
+        getValue: () => multiple ? selectedRef.current : inputRef.current?.value,
+        setValue: (value: string | string[]) => select(value),
+        clear: () => select(multiple ? [] : '', { validate: false }),
         element: inputRef.current
-    }), [name, checkValidity]);
+    }), [name, checkValidity, select, multiple]);
 
     const className_ = useMemo(() => {
         let className_ = "prismal-input-select";
@@ -207,7 +281,7 @@ const Select = forwardRef((props: SelectProps, ref: ForwardedRef<InputRefType>) 
             required={required}
             disabled={disabled}
             value={selected}
-            onChange={(e) => setSelected(multiple ? Array.from(e.target.selectedOptions, option => option.value) : e.target.value)}
+            onChange={(e) => select(multiple ? Array.from(e.target.selectedOptions, option => option.value) : e.target.value)}
         >
             <option value="">{placeholder}</option>
             {options_}
