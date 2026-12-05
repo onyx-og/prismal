@@ -52,10 +52,12 @@ both directions. That's the whole contract:
 - **`data-theme="dark"`** → dark, even on a light OS
 - **`data-theme="light"`** → light, even on a dark OS
 
-There is deliberately no `ThemeProvider` and no theme prop. The stamp has to
-reach plain CSS in host stylesheets anyway, and a prop would let two
-subtrees disagree about the scheme. One attribute on `<html>`, readable by
-every stylesheet on the page, is the whole API.
+There is deliberately no `ThemeProvider` or prop for selecting the active
+scheme. The stamp has to reach plain CSS in host stylesheets anyway, and a
+React prop would let separate subtrees disagree about the scheme. `<Theme>`
+does accept palette props, but those only retint tokens; the host's stamp (or
+the system preference) still selects light or dark. One attribute on `<html>`,
+readable by every stylesheet on the page, is the whole scheme-selection API.
 
 ## Retinting: the `<Theme>` component
 
