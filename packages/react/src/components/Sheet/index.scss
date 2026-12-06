@@ -155,6 +155,19 @@
             overflow: hidden;
         }
 
+        // Nothing in a rail is meant to be reached by scrolling sideways (or,
+        // in a bar, up and down); content wider than the rail is clipped
+        // rather than given a scrollbar.
+        &.is-side-left .sheet-content,
+        &.is-side-right .sheet-content {
+            overflow-x: hidden;
+        }
+
+        &.is-side-top .sheet-content,
+        &.is-side-bottom .sheet-content {
+            overflow-y: hidden;
+        }
+
         &.is-side-left .sheet-panel,
         &.is-side-right .sheet-panel {
             width: var(--sheet-collapsed-size, 3.5rem);

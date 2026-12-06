@@ -104,6 +104,34 @@
     //     background-color: var(--prismal-surface-raised, rgba(127, 127, 127, 0.08));
     // }
 
+    // Links, whether the row itself or a link in its label, read as menu
+    // items: no underline, no visited purple.
+    &,
+    & a {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    & a:visited,
+    &.is-link:visited {
+        color: inherit;
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: -2px;
+    }
+
+    // The item for the page being shown.
+    &.is-current {
+        color: var(--color-primary);
+        font-weight: var(--prismal-font-weight-semibold);
+
+        & a {
+            color: inherit;
+        }
+    }
+
     .prismal-menu-item-icon {
         display: inline-flex;
         align-items: center;
@@ -180,6 +208,11 @@
 
         &.is-icon-only {
             padding: var(--prismal-space-2) 0;
+        }
+
+        // Padded rows have room for a highlight, not just the colour.
+        &.is-current {
+            background-color: rgba(var(--color-primary-light_), 0.18);
         }
     }
 

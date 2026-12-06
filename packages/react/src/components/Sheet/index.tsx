@@ -102,7 +102,10 @@ export interface SheetProps extends ComponentProps, BgConfig {
      * context, so Menu items switch to icon-only rendering. Ignored for `center`.
      */
     collapsed?: boolean;
-    /** Shows the built-in collapse/expand toggle. */
+    /**
+     * Shows the built-in collapse/expand toggle. Not shown when `handle` is
+     * set: the handle does the same job.
+     */
     collapsible?: boolean;
     /** Callback invoked by the toggle, the handle and the edge drag. */
     toggleCollapsed?: () => void;
@@ -135,6 +138,7 @@ export interface SheetProps extends ComponentProps, BgConfig {
  * Every edge form supports an expanded and a collapsed state, and can be either an
  * overlay or a static part of the layout. The current state is published on an
  * internal context so nested content adapts without the consumer wiring anything up.
+ * @aliases Drawer, Bottom sheet, Side sheet, Offcanvas, ~Dialog, ~Panel
  * @param {SheetProps} props The component props.
  * @returns {React.ReactElement} The rendered Sheet component.
  * @example
@@ -305,7 +309,10 @@ const Sheet: FC<SheetProps> = (props) => {
 
     // --- Content -----------------------------------------------------------
     const context = useMemo<SheetContextValue>(
-        () => ({ inSheet: true, collapsed, side }), [collapsed, side]);
+        () => ({
+            inSheet: true, collapsed, side,
+            expand: collapsed && toggleCollapsed ? toggleCollapsed : undefined
+        }), [collapsed, side, toggleCollapsed]);
 
     /**
      * Puts a slot inside the sheet context.
@@ -346,23 +353,25 @@ const Sheet: FC<SheetProps> = (props) => {
             : undefined
     } = props;
 
+    // `handle` carries both "is there one" and "which one": anything truthy
+    // shows a handle, and `true` specifically means the default one.
+    const showHandle = !!handle && !isCentered;
+
     // The toggle lives in the content flow rather than the header so it
-    // survives a caller-provided `header` and stays put once collapsed.
-    const toggle = (collapsible && !isCentered)
-        // `title` is rendered as label text by Button, so the hover hint goes
-        // on the wrapper instead to keep the toggle strictly icon-only.
-        ? <div className="sheet-collapse-toggle" title={collapsed ? 'Expand' : 'Collapse'}>
+    // survives a caller-provided `header` and stays put once collapsed. The
+    // edge handle does the same job, so with a handle there is no toggle:
+    // one control, not two.
+    const toggle = (collapsible && !isCentered && !showHandle)
+        ? <div className="sheet-collapse-toggle">
             <Button
                 shape="circle" type="text"
+                title={collapsed ? 'Expand' : 'Collapse'}
                 onClick={toggleCollapsed}
                 iconName={CHEVRON[edgeSide][collapsed ? 'collapsed' : 'expanded']}
             />
         </div>
         : null;
 
-    // `handle` carries both "is there one" and "which one": anything truthy
-    // shows a handle, and `true` specifically means the default one.
-    const showHandle = !!handle && !isCentered;
     const draggable = dragEdge && !isCentered;
 
     // The edge sits on the panel's inner face and carries both affordances. It

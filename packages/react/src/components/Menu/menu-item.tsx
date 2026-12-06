@@ -56,6 +56,7 @@ export interface MenuItemProps {
  *
  * In vertical/sidebar menus (when not collapsed), an item with children renders
  * as an inline collapsible accordion section with an expandable chevron.
+ * @aliases Nav item, Menu entry, ~List item
  * @param {MenuItemProps} props The component props.
  * @returns {React.ReactElement} The rendered MenuItem component.
  * @example
@@ -69,7 +70,7 @@ const MenuItem: React.FC<MenuItemProps> = (props) => {
         href, isCurrent, ariaCurrent
     } = props;
 
-    const { collapsed, inSheet, side } = useSheetContext();
+    const { collapsed, inSheet, side, expand } = useSheetContext();
     const isIconOnly = iconOnly ?? collapsed;
 
     const { isVertical: menuIsVertical } = useMenuContext();
@@ -95,36 +96,56 @@ const MenuItem: React.FC<MenuItemProps> = (props) => {
             : null;
     }, [icon, iconName, isIconOnly, hint]);
 
-    const handleToggle = (e: React.MouseEvent) => {
+    const setExpanded = (next: boolean) => {
+        if (isOpen === undefined) setUncontrolledOpen(next);
+        onToggle?.(next);
+    };
+
+    const handleToggle = (e: React.SyntheticEvent) => {
         if (children) {
             e.stopPropagation();
-            const next = !isExpanded;
-            if (isOpen === undefined) {
-                setUncontrolledOpen(next);
-            }
-            onToggle?.(next);
+            setExpanded(!isExpanded);
         }
-        if (onClick) {
-            onClick();
-        }
+        onClick?.();
+    };
+
+    // In a collapsed rail there is no room for a submenu, and a flyout would
+    // be clipped by the rail (and scroll it sideways). The item expands the
+    // rail instead, with its submenu open.
+    const expandsRail = Boolean(children) && isIconOnly && isVertical && !!expand;
+    const handleExpandRail = (e: React.SyntheticEvent) => {
+        e.stopPropagation();
+        expand?.();
+        if (!isExpanded) setExpanded(true);
+        onClick?.();
     };
 
     const currentVal = ariaCurrent
         ? (typeof ariaCurrent === 'string' ? ariaCurrent : 'page')
         : (isCurrent ? 'page' : undefined);
 
+    const isInlineAccordion = Boolean(children) && isVertical && !isIconOnly;
+
+    // An item with `href` is itself the link -- the whole row, so it works
+    // the same icon-only in a collapsed rail, where no label is rendered. A
+    // label that is already an element (a router Link) stays the link, and an
+    // item that toggles a submenu keeps the row as its button, linking only
+    // through the label.
+    const labelIsElement = React.isValidElement(label);
+    const rowIsLink = !!href && !labelIsElement && !children;
+
     const resolvedLabel = useMemo(() => {
         if (!label) return label;
-        if (currentVal && React.isValidElement(label)) {
+        if (currentVal && labelIsElement) {
             return React.cloneElement(label as React.ReactElement<any>, {
                 'aria-current': currentVal,
             });
         }
-        if (href && typeof label === 'string') {
+        if (href && !rowIsLink && typeof label === 'string') {
             return <a href={href} aria-current={currentVal}>{label}</a>;
         }
         return label;
-    }, [label, href, currentVal]);
+    }, [label, href, currentVal, labelIsElement, rowIsLink]);
 
     let itemClass = `prismal-menu-item ${className || ''}`;
     if (isIconOnly) itemClass = `${itemClass} is-icon-only`;
@@ -132,43 +153,51 @@ const MenuItem: React.FC<MenuItemProps> = (props) => {
     if (isExpanded) itemClass = `${itemClass} is-expanded`;
     if (currentVal) itemClass = `${itemClass} is-current`;
 
-    const isInlineAccordion = Boolean(children) && isVertical && !isIconOnly;
+    if (rowIsLink) itemClass = `${itemClass} is-link`;
 
-    const content = (
-        <div
-            className={itemClass}
-            onClick={isInlineAccordion ? handleToggle : onClick}
-            title={hint || undefined}
-            role={onClick || isInlineAccordion ? "button" : (href ? "link" : undefined)}
-            tabIndex={onClick || isInlineAccordion ? 0 : undefined}
-            onKeyDown={(e) => {
+    const inner = <>
+        {iconNode && <span className="prismal-menu-item-icon">{iconNode}</span>}
+        {!isIconOnly && <span className="prismal-menu-item-label">{resolvedLabel}</span>}
+        {/* Icon-only, the chevron would sit on top of the icon. */}
+        {Boolean(children) && !isIconOnly && (
+            <span className={`prismal-menu-item-chevron ${isExpanded ? 'is-open' : ''}`} aria-hidden="true">
+                <Icon name="chevron-down" />
+            </span>
+        )}
+    </>;
+
+    const common = {
+        className: itemClass,
+        title: hint || undefined,
+        'aria-label': isIconOnly ? (hint || undefined) : undefined,
+        'aria-current': currentVal,
+    };
+
+    let content: React.ReactElement;
+    if (rowIsLink) {
+        // A real link: focusable, Enter follows it, middle-click opens a tab.
+        content = <a {...common} href={href} onClick={onClick ? () => onClick() : undefined}>{inner}</a>;
+    } else {
+        const activate = expandsRail ? handleExpandRail
+            : isInlineAccordion ? handleToggle
+                : onClick ? () => onClick() : undefined;
+        content = <div
+            {...common}
+            onClick={activate}
+            role={activate ? "button" : undefined}
+            tabIndex={activate ? 0 : undefined}
+            onKeyDown={activate ? (e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault();
-                    if (isInlineAccordion) {
-                        handleToggle(e as any);
-                    } else if (onClick) {
-                        onClick();
-                    }
+                    activate(e);
                 }
-            }}
-            aria-expanded={isInlineAccordion ? isExpanded : undefined}
-            aria-label={isIconOnly ? (hint || undefined) : undefined}
-            aria-current={currentVal}
-        >
-            {iconNode && <span
-                className="prismal-menu-item-icon"
-                title={hint || undefined}
-            >{iconNode}</span>}
-            {!isIconOnly && <span className="prismal-menu-item-label">{resolvedLabel}</span>}
-            {Boolean(children) && (
-                <span className={`prismal-menu-item-chevron ${isExpanded ? 'is-open' : ''}`} aria-hidden="true">
-                    <Icon name="chevron-down" />
-                </span>
-            )}
-        </div>
-    );
+            } : undefined}
+            aria-expanded={isInlineAccordion || expandsRail ? isExpanded && !expandsRail : undefined}
+        >{inner}</div>;
+    }
 
     if (children) {
+        if (expandsRail) return content;
         if (isInlineAccordion) {
             return (
                 <div className="prismal-menu-group">
