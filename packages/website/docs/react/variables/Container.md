@@ -2,7 +2,7 @@
 
 > `const` **Container**: `FC`\<`ContainerProps`\>
 
-Defined in: [packages/react/src/components/Container/index.tsx:59](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Container/index.tsx#L59)
+Defined in: [packages/react/src/components/Container/index.tsx:60](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Container/index.tsx#L60)
 
 ## Component
 
@@ -11,6 +11,10 @@ Container
 ## Description
 
 A flexible container component with responsive properties for layout and visibility.
+
+## Aliases
+
+Box, Responsive container, ~Flex, ~Grid item
 
 ## Param
 

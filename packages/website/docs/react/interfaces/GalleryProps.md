@@ -1,6 +1,6 @@
 # Interface: GalleryProps\<T\>
 
-Defined in: [packages/react/src/components/Gallery/index.tsx:19](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Gallery/index.tsx#L19)
+Defined in: [packages/react/src/components/Gallery/index.tsx:19](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Gallery/index.tsx#L19)
 
 ## Extends
 
@@ -18,7 +18,7 @@ Defined in: [packages/react/src/components/Gallery/index.tsx:19](https://github.
 
 > `optional` **accent?**: `string`
 
-Defined in: [packages/react/src/utils/colors/index.ts:11](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/utils/colors/index.ts#L11)
+Defined in: [packages/react/src/utils/colors/index.ts:11](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/utils/colors/index.ts#L11)
 
 #### Inherited from
 
@@ -30,7 +30,7 @@ Defined in: [packages/react/src/utils/colors/index.ts:11](https://github.com/ony
 
 > `optional` **accentDark?**: `string`
 
-Defined in: [packages/react/src/utils/colors/index.ts:13](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/utils/colors/index.ts#L13)
+Defined in: [packages/react/src/utils/colors/index.ts:13](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/utils/colors/index.ts#L13)
 
 #### Inherited from
 
@@ -42,7 +42,7 @@ Defined in: [packages/react/src/utils/colors/index.ts:13](https://github.com/ony
 
 > `optional` **accentLight?**: `string`
 
-Defined in: [packages/react/src/utils/colors/index.ts:12](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/utils/colors/index.ts#L12)
+Defined in: [packages/react/src/utils/colors/index.ts:12](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/utils/colors/index.ts#L12)
 
 #### Inherited from
 
@@ -54,7 +54,7 @@ Defined in: [packages/react/src/utils/colors/index.ts:12](https://github.com/ony
 
 > `optional` **borderRadius?**: `BorderRadius`
 
-Defined in: [packages/react/src/components/Component/index.ts:16](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Component/index.ts#L16)
+Defined in: [packages/react/src/components/Component/index.ts:16](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Component/index.ts#L16)
 
 The border radius of the component.
 
@@ -68,7 +68,7 @@ The border radius of the component.
 
 > `optional` **className?**: `string`
 
-Defined in: [packages/react/src/components/Component/index.ts:12](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Component/index.ts#L12)
+Defined in: [packages/react/src/components/Component/index.ts:12](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Component/index.ts#L12)
 
 Additional CSS class for the component.
 
@@ -82,7 +82,7 @@ Additional CSS class for the component.
 
 > **data**: `T`[]
 
-Defined in: [packages/react/src/components/Gallery/index.tsx:21](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Gallery/index.tsx#L21)
+Defined in: [packages/react/src/components/Gallery/index.tsx:21](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Gallery/index.tsx#L21)
 
 The items to render.
 
@@ -92,7 +92,7 @@ The items to render.
 
 > `optional` **data-id?**: `string` \| `number`
 
-Defined in: [packages/react/src/components/Component/index.ts:20](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Component/index.ts#L20)
+Defined in: [packages/react/src/components/Component/index.ts:20](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Component/index.ts#L20)
 
 A data-id attribute for testing or identification.
 
@@ -106,7 +106,7 @@ A data-id attribute for testing or identification.
 
 > `optional` **elevation?**: `Elevation`
 
-Defined in: [packages/react/src/components/Component/index.ts:14](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Component/index.ts#L14)
+Defined in: [packages/react/src/components/Component/index.ts:14](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Component/index.ts#L14)
 
 The elevation level for box-shadow effects.
 
@@ -120,7 +120,7 @@ The elevation level for box-shadow effects.
 
 > `optional` **gap?**: `string` \| `number`
 
-Defined in: [packages/react/src/components/Gallery/index.tsx:27](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Gallery/index.tsx#L27)
+Defined in: [packages/react/src/components/Gallery/index.tsx:27](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Gallery/index.tsx#L27)
 
 The gap between tiles, both horizontal and vertical. A bare number is treated as pixels; a string is used as-is and must include its own unit (e.g. "1rem", "2%").
 
@@ -130,7 +130,7 @@ The gap between tiles, both horizontal and vertical. A bare number is treated as
 
 > **itemRenderer**: (`item`) => `ReactNode`
 
-Defined in: [packages/react/src/components/Gallery/index.tsx:23](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Gallery/index.tsx#L23)
+Defined in: [packages/react/src/components/Gallery/index.tsx:23](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Gallery/index.tsx#L23)
 
 Renders a single item's content; the tile's aspect ratio is applied by Gallery, not the renderer.
 
@@ -150,7 +150,7 @@ Renders a single item's content; the tile's aspect ratio is applied by Gallery, 
 
 > `optional` **legend?**: (`item`, `context`) => `ReactNode`
 
-Defined in: [packages/react/src/components/Gallery/index.tsx:33](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Gallery/index.tsx#L33)
+Defined in: [packages/react/src/components/Gallery/index.tsx:33](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Gallery/index.tsx#L33)
 
 Renders a legend for a given item. `context` is passed through from `legendContext` untouched — Gallery has no opinion on its shape.
 
@@ -174,7 +174,7 @@ Renders a legend for a given item. `context` is passed through from `legendConte
 
 > `optional` **legendContext?**: `Record`\<`string`, `unknown`\>
 
-Defined in: [packages/react/src/components/Gallery/index.tsx:35](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Gallery/index.tsx#L35)
+Defined in: [packages/react/src/components/Gallery/index.tsx:35](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Gallery/index.tsx#L35)
 
 Arbitrary data (e.g. a timestamp, hover state) forwarded as-is to `legend`.
 
@@ -184,7 +184,7 @@ Arbitrary data (e.g. a timestamp, hover state) forwarded as-is to `legend`.
 
 > `optional` **onLoadMore?**: () => `void`
 
-Defined in: [packages/react/src/components/Gallery/index.tsx:31](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Gallery/index.tsx#L31)
+Defined in: [packages/react/src/components/Gallery/index.tsx:31](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Gallery/index.tsx#L31)
 
 Called when the trailing sentinel scrolls into view, so the consumer can load and append more data.
 
@@ -198,7 +198,7 @@ Called when the trailing sentinel scrolls into view, so the consumer can load an
 
 > `optional` **ratios?**: `Ratio`[]
 
-Defined in: [packages/react/src/components/Gallery/index.tsx:29](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Gallery/index.tsx#L29)
+Defined in: [packages/react/src/components/Gallery/index.tsx:29](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Gallery/index.tsx#L29)
 
 The pool of ratios randomly assigned to items that don't carry their own `ratio`.
 
@@ -208,7 +208,7 @@ The pool of ratios randomly assigned to items that don't carry their own `ratio`
 
 > `optional` **rowHeight?**: `number`
 
-Defined in: [packages/react/src/components/Gallery/index.tsx:25](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Gallery/index.tsx#L25)
+Defined in: [packages/react/src/components/Gallery/index.tsx:25](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Gallery/index.tsx#L25)
 
 The height of each masonry row in pixels.
 
@@ -218,7 +218,7 @@ The height of each masonry row in pixels.
 
 > `optional` **style?**: `CSSProperties`
 
-Defined in: [packages/react/src/components/Component/index.ts:18](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Component/index.ts#L18)
+Defined in: [packages/react/src/components/Component/index.ts:18](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Component/index.ts#L18)
 
 Custom inline CSS styles.
 

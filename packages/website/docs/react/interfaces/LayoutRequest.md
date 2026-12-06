@@ -1,6 +1,6 @@
 # Interface: LayoutRequest\<TNode\>
 
-Defined in: packages/react/src/components/Canvas/core/layout.ts:4
+Defined in: [packages/react/src/components/Canvas/core/layout.ts:4](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Canvas/core/layout.ts#L4)
 
 ## Type Parameters
 
@@ -14,7 +14,7 @@ Defined in: packages/react/src/components/Canvas/core/layout.ts:4
 
 > **connectors**: readonly [`Connector`](Connector.md)[]
 
-Defined in: packages/react/src/components/Canvas/core/layout.ts:6
+Defined in: [packages/react/src/components/Canvas/core/layout.ts:6](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Canvas/core/layout.ts#L6)
 
 ***
 
@@ -22,7 +22,7 @@ Defined in: packages/react/src/components/Canvas/core/layout.ts:6
 
 > **nodes**: readonly `TNode`[]
 
-Defined in: packages/react/src/components/Canvas/core/layout.ts:5
+Defined in: [packages/react/src/components/Canvas/core/layout.ts:5](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Canvas/core/layout.ts#L5)
 
 ***
 
@@ -30,7 +30,7 @@ Defined in: packages/react/src/components/Canvas/core/layout.ts:5
 
 > **size**: `object`
 
-Defined in: packages/react/src/components/Canvas/core/layout.ts:8
+Defined in: [packages/react/src/components/Canvas/core/layout.ts:8](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Canvas/core/layout.ts#L8)
 
 The container's current size, in content-space px.
 

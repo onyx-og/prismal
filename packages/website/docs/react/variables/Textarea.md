@@ -2,7 +2,7 @@
 
 > `const` **Textarea**: `ForwardRefExoticComponent`\<[`TextareaProps`](../interfaces/TextareaProps.md) & `RefAttributes`\<[`InputRefType`](../type-aliases/InputRefType.md)\>\>
 
-Defined in: [packages/react/src/components/Form/Textarea/index.tsx:55](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Form/Textarea/index.tsx#L55)
+Defined in: [packages/react/src/components/Form/Textarea/index.tsx:72](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Form/Textarea/index.tsx#L72)
 
 ## Component
 
@@ -12,6 +12,10 @@ Textarea
 
 A multi-line text input component for forms, with optional header, footer, and legend sections.
 Grows automatically to fit its content unless `autogrow` is set to false.
+
+## Aliases
+
+Text area, Multiline input, Multiline text field, Composer
 
 ## Param
 

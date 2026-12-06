@@ -2,7 +2,7 @@
 
 > `const` **Alert**: `FC`\<`AlertProps`\>
 
-Defined in: [packages/react/src/components/Alert/index.tsx:66](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Alert/index.tsx#L66)
+Defined in: [packages/react/src/components/Alert/index.tsx:77](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Alert/index.tsx#L77)
 
 ## Component
 
@@ -11,6 +11,10 @@ Alert
 ## Description
 
 A component to display alert messages.
+
+## Aliases
+
+Toast, Snackbar, Notification, Callout, ~Banner, ~Message
 
 ## Param
 

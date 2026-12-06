@@ -2,7 +2,7 @@
 
 > `const` **ButtonGroup**: `FC`\<`ButtonGroupProps`\>
 
-Defined in: [packages/react/src/components/ButtonGroup/index.tsx:37](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/ButtonGroup/index.tsx#L37)
+Defined in: [packages/react/src/components/ButtonGroup/index.tsx:38](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/ButtonGroup/index.tsx#L38)
 
 ## Component
 
@@ -11,6 +11,10 @@ ButtonGroup
 ## Description
 
 A component to group multiple Button components together, with a shared style and orientation.
+
+## Aliases
+
+Button bar, Button set, ~Segmented control, ~Toggle group
 
 ## Param
 

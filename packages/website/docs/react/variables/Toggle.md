@@ -2,7 +2,7 @@
 
 > `const` **Toggle**: `ForwardRefExoticComponent`\<`ToggleProps` & `RefAttributes`\<[`InputRefType`](../type-aliases/InputRefType.md)\>\>
 
-Defined in: [packages/react/src/components/Form/Toggle/index.tsx:39](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Form/Toggle/index.tsx#L39)
+Defined in: [packages/react/src/components/Form/Toggle/index.tsx:46](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Form/Toggle/index.tsx#L46)
 
 ## Component
 
@@ -11,6 +11,10 @@ Toggle
 ## Description
 
 A checkbox or switch input component for forms.
+
+## Aliases
+
+Switch, Checkbox, Check box
 
 ## Credits
 

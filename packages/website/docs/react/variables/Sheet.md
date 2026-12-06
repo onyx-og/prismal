@@ -2,7 +2,7 @@
 
 > `const` **Sheet**: `FC`\<`SheetProps`\>
 
-Defined in: packages/react/src/components/Sheet/index.tsx:138
+Defined in: [packages/react/src/components/Sheet/index.tsx:152](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Sheet/index.tsx#L152)
 
 ## Component
 
@@ -17,6 +17,10 @@ It is the shared implementation behind Modal (`side="center"`) and Sidebar
 Every edge form supports an expanded and a collapsed state, and can be either an
 overlay or a static part of the layout. The current state is published on an
 internal context so nested content adapts without the consumer wiring anything up.
+
+## Aliases
+
+Drawer, Bottom sheet, Side sheet, Offcanvas, ~Dialog, ~Panel
 
 ## Param
 

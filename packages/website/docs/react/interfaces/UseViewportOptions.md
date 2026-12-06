@@ -1,6 +1,6 @@
 # Interface: UseViewportOptions
 
-Defined in: [packages/react/src/components/Canvas/core/useViewport.ts:19](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Canvas/core/useViewport.ts#L19)
+Defined in: [packages/react/src/components/Canvas/core/useViewport.ts:19](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Canvas/core/useViewport.ts#L19)
 
 ## Properties
 
@@ -8,7 +8,7 @@ Defined in: [packages/react/src/components/Canvas/core/useViewport.ts:19](https:
 
 > `optional` **maxZoom?**: `number`
 
-Defined in: [packages/react/src/components/Canvas/core/useViewport.ts:24](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Canvas/core/useViewport.ts#L24)
+Defined in: [packages/react/src/components/Canvas/core/useViewport.ts:24](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Canvas/core/useViewport.ts#L24)
 
 ***
 
@@ -16,7 +16,7 @@ Defined in: [packages/react/src/components/Canvas/core/useViewport.ts:24](https:
 
 > `optional` **minZoom?**: `number`
 
-Defined in: [packages/react/src/components/Canvas/core/useViewport.ts:23](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Canvas/core/useViewport.ts#L23)
+Defined in: [packages/react/src/components/Canvas/core/useViewport.ts:23](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Canvas/core/useViewport.ts#L23)
 
 ***
 
@@ -24,7 +24,7 @@ Defined in: [packages/react/src/components/Canvas/core/useViewport.ts:23](https:
 
 > `optional` **onViewportChange?**: (`viewport`) => `void`
 
-Defined in: [packages/react/src/components/Canvas/core/useViewport.ts:22](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Canvas/core/useViewport.ts#L22)
+Defined in: [packages/react/src/components/Canvas/core/useViewport.ts:22](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Canvas/core/useViewport.ts#L22)
 
 #### Parameters
 
@@ -42,7 +42,7 @@ Defined in: [packages/react/src/components/Canvas/core/useViewport.ts:22](https:
 
 > `optional` **panEnabled?**: `boolean`
 
-Defined in: [packages/react/src/components/Canvas/core/useViewport.ts:27](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Canvas/core/useViewport.ts#L27)
+Defined in: [packages/react/src/components/Canvas/core/useViewport.ts:27](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Canvas/core/useViewport.ts#L27)
 
 ***
 
@@ -50,7 +50,7 @@ Defined in: [packages/react/src/components/Canvas/core/useViewport.ts:27](https:
 
 > `optional` **viewport?**: [`Viewport`](Viewport.md)
 
-Defined in: [packages/react/src/components/Canvas/core/useViewport.ts:21](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Canvas/core/useViewport.ts#L21)
+Defined in: [packages/react/src/components/Canvas/core/useViewport.ts:21](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Canvas/core/useViewport.ts#L21)
 
 Controlled viewport. Omit to let the hook manage pan/zoom internally.
 
@@ -60,7 +60,7 @@ Controlled viewport. Omit to let the hook manage pan/zoom internally.
 
 > `optional` **zoomEnabled?**: `boolean`
 
-Defined in: [packages/react/src/components/Canvas/core/useViewport.ts:28](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Canvas/core/useViewport.ts#L28)
+Defined in: [packages/react/src/components/Canvas/core/useViewport.ts:28](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Canvas/core/useViewport.ts#L28)
 
 ***
 
@@ -68,6 +68,6 @@ Defined in: [packages/react/src/components/Canvas/core/useViewport.ts:28](https:
 
 > `optional` **zoomStep?**: `number`
 
-Defined in: [packages/react/src/components/Canvas/core/useViewport.ts:26](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Canvas/core/useViewport.ts#L26)
+Defined in: [packages/react/src/components/Canvas/core/useViewport.ts:26](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Canvas/core/useViewport.ts#L26)
 
 Multiplier applied per zoom-in step (button or ctrl/pinch-wheel notch). Defaults to 1.2.

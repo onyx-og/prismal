@@ -2,7 +2,7 @@
 
 > `const` **Text**: `FC`\<`TextProps`\>
 
-Defined in: [packages/react/src/components/Text/index.tsx:53](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Text/index.tsx#L53)
+Defined in: [packages/react/src/components/Text/index.tsx:54](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Text/index.tsx#L54)
 
 ## Component
 
@@ -11,6 +11,10 @@ Text
 ## Description
 
 A component for rendering text elements like headings and body text with responsive sizing.
+
+## Aliases
+
+Typography, Heading, Title, Paragraph
 
 ## Param
 

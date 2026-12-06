@@ -2,7 +2,7 @@
 
 > `const` **Theme**: `FC`\<`ThemeProps`\>
 
-Defined in: packages/react/src/components/Theme/index.tsx:56
+Defined in: [packages/react/src/components/Theme/index.tsx:57](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Theme/index.tsx#L57)
 
 ## Component
 
@@ -17,6 +17,10 @@ decides light vs dark itself -- the host's `data-theme` stamp (or the
 system preference) keeps that role, exactly per the theme contract.
 
 Mount once at the app root for a brand:
+
+## Aliases
+
+ThemeProvider, Theme provider, ~Color mode
 
 ## Examples
 

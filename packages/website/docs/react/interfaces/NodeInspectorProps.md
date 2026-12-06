@@ -1,6 +1,6 @@
 # Interface: NodeInspectorProps\<TNode, TCtx\>
 
-Defined in: [packages/react/src/components/Canvas/core/NodeInspector.tsx:7](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Canvas/core/NodeInspector.tsx#L7)
+Defined in: [packages/react/src/components/Canvas/core/NodeInspector.tsx:7](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Canvas/core/NodeInspector.tsx#L7)
 
 ## Type Parameters
 
@@ -18,7 +18,7 @@ Defined in: [packages/react/src/components/Canvas/core/NodeInspector.tsx:7](http
 
 > `optional` **className?**: `string`
 
-Defined in: [packages/react/src/components/Canvas/core/NodeInspector.tsx:12](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Canvas/core/NodeInspector.tsx#L12)
+Defined in: [packages/react/src/components/Canvas/core/NodeInspector.tsx:12](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Canvas/core/NodeInspector.tsx#L12)
 
 ***
 
@@ -26,7 +26,7 @@ Defined in: [packages/react/src/components/Canvas/core/NodeInspector.tsx:12](htt
 
 > **ctx**: `TCtx`
 
-Defined in: [packages/react/src/components/Canvas/core/NodeInspector.tsx:10](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Canvas/core/NodeInspector.tsx#L10)
+Defined in: [packages/react/src/components/Canvas/core/NodeInspector.tsx:10](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Canvas/core/NodeInspector.tsx#L10)
 
 ***
 
@@ -34,7 +34,7 @@ Defined in: [packages/react/src/components/Canvas/core/NodeInspector.tsx:10](htt
 
 > **node**: `TNode`
 
-Defined in: [packages/react/src/components/Canvas/core/NodeInspector.tsx:8](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Canvas/core/NodeInspector.tsx#L8)
+Defined in: [packages/react/src/components/Canvas/core/NodeInspector.tsx:8](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Canvas/core/NodeInspector.tsx#L8)
 
 ***
 
@@ -42,7 +42,7 @@ Defined in: [packages/react/src/components/Canvas/core/NodeInspector.tsx:8](http
 
 > `optional` **onEdit?**: () => `void`
 
-Defined in: [packages/react/src/components/Canvas/core/NodeInspector.tsx:11](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Canvas/core/NodeInspector.tsx#L11)
+Defined in: [packages/react/src/components/Canvas/core/NodeInspector.tsx:11](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Canvas/core/NodeInspector.tsx#L11)
 
 #### Returns
 
@@ -54,4 +54,4 @@ Defined in: [packages/react/src/components/Canvas/core/NodeInspector.tsx:11](htt
 
 > **registry**: [`NodeRegistry`](../type-aliases/NodeRegistry.md)\<`TNode`, `TCtx`\>
 
-Defined in: [packages/react/src/components/Canvas/core/NodeInspector.tsx:9](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Canvas/core/NodeInspector.tsx#L9)
+Defined in: [packages/react/src/components/Canvas/core/NodeInspector.tsx:9](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Canvas/core/NodeInspector.tsx#L9)

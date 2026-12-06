@@ -1,6 +1,6 @@
 # Interface: NodeDataField
 
-Defined in: [packages/react/src/components/Canvas/core/NodeEditor.tsx:12](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Canvas/core/NodeEditor.tsx#L12)
+Defined in: [packages/react/src/components/Canvas/core/NodeEditor.tsx:12](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Canvas/core/NodeEditor.tsx#L12)
 
 ## Properties
 
@@ -8,7 +8,7 @@ Defined in: [packages/react/src/components/Canvas/core/NodeEditor.tsx:12](https:
 
 > **key**: `string`
 
-Defined in: [packages/react/src/components/Canvas/core/NodeEditor.tsx:14](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Canvas/core/NodeEditor.tsx#L14)
+Defined in: [packages/react/src/components/Canvas/core/NodeEditor.tsx:14](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Canvas/core/NodeEditor.tsx#L14)
 
 Key into the node's `data` object.
 
@@ -18,7 +18,7 @@ Key into the node's `data` object.
 
 > `optional` **label?**: `string`
 
-Defined in: [packages/react/src/components/Canvas/core/NodeEditor.tsx:15](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Canvas/core/NodeEditor.tsx#L15)
+Defined in: [packages/react/src/components/Canvas/core/NodeEditor.tsx:15](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Canvas/core/NodeEditor.tsx#L15)
 
 ***
 
@@ -26,6 +26,6 @@ Defined in: [packages/react/src/components/Canvas/core/NodeEditor.tsx:15](https:
 
 > `optional` **valueType?**: `"string"` \| `"number"`
 
-Defined in: [packages/react/src/components/Canvas/core/NodeEditor.tsx:17](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Canvas/core/NodeEditor.tsx#L17)
+Defined in: [packages/react/src/components/Canvas/core/NodeEditor.tsx:17](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Canvas/core/NodeEditor.tsx#L17)
 
 Coerces the submitted string back to this type when merging into `data`. Defaults to "string".

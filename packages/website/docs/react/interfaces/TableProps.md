@@ -1,6 +1,6 @@
 # Interface: TableProps
 
-Defined in: [packages/react/src/components/Table/index.tsx:25](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Table/index.tsx#L25)
+Defined in: [packages/react/src/components/Table/index.tsx:25](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Table/index.tsx#L25)
 
 ## Description
 
@@ -16,7 +16,7 @@ Props for the Table component.
 
 > `optional` **accent?**: `string`
 
-Defined in: [packages/react/src/utils/colors/index.ts:11](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/utils/colors/index.ts#L11)
+Defined in: [packages/react/src/utils/colors/index.ts:11](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/utils/colors/index.ts#L11)
 
 #### Inherited from
 
@@ -28,7 +28,7 @@ Defined in: [packages/react/src/utils/colors/index.ts:11](https://github.com/ony
 
 > `optional` **accentDark?**: `string`
 
-Defined in: [packages/react/src/utils/colors/index.ts:13](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/utils/colors/index.ts#L13)
+Defined in: [packages/react/src/utils/colors/index.ts:13](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/utils/colors/index.ts#L13)
 
 #### Inherited from
 
@@ -40,7 +40,7 @@ Defined in: [packages/react/src/utils/colors/index.ts:13](https://github.com/ony
 
 > `optional` **accentLight?**: `string`
 
-Defined in: [packages/react/src/utils/colors/index.ts:12](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/utils/colors/index.ts#L12)
+Defined in: [packages/react/src/utils/colors/index.ts:12](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/utils/colors/index.ts#L12)
 
 #### Inherited from
 
@@ -52,7 +52,7 @@ Defined in: [packages/react/src/utils/colors/index.ts:12](https://github.com/ony
 
 > `optional` **borderRadius?**: `BorderRadius`
 
-Defined in: [packages/react/src/components/Component/index.ts:16](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Component/index.ts#L16)
+Defined in: [packages/react/src/components/Component/index.ts:16](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Component/index.ts#L16)
 
 The border radius of the component.
 
@@ -66,7 +66,7 @@ The border radius of the component.
 
 > `optional` **caption?**: `ReactNode`
 
-Defined in: [packages/react/src/components/Table/index.tsx:31](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Table/index.tsx#L31)
+Defined in: [packages/react/src/components/Table/index.tsx:31](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Table/index.tsx#L31)
 
 The caption for the table.
 
@@ -76,7 +76,7 @@ The caption for the table.
 
 > `optional` **cellRenderer?**: (`props`) => `Element`
 
-Defined in: [packages/react/src/components/Table/index.tsx:33](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Table/index.tsx#L33)
+Defined in: [packages/react/src/components/Table/index.tsx:33](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Table/index.tsx#L33)
 
 A function to custom render table cells.
 
@@ -106,7 +106,7 @@ A function to custom render table cells.
 
 > `optional` **className?**: `string`
 
-Defined in: [packages/react/src/components/Component/index.ts:12](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Component/index.ts#L12)
+Defined in: [packages/react/src/components/Component/index.ts:12](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Component/index.ts#L12)
 
 Additional CSS class for the component.
 
@@ -120,7 +120,7 @@ Additional CSS class for the component.
 
 > **data**: \{\[`keyX`: `string`\]: `object`; \} \| `object`[]
 
-Defined in: [packages/react/src/components/Table/index.tsx:27](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Table/index.tsx#L27)
+Defined in: [packages/react/src/components/Table/index.tsx:27](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Table/index.tsx#L27)
 
 The data for the table, either as an object of objects or an array of objects.
 
@@ -130,7 +130,7 @@ The data for the table, either as an object of objects or an array of objects.
 
 > `optional` **data-id?**: `string` \| `number`
 
-Defined in: [packages/react/src/components/Component/index.ts:20](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Component/index.ts#L20)
+Defined in: [packages/react/src/components/Component/index.ts:20](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Component/index.ts#L20)
 
 A data-id attribute for testing or identification.
 
@@ -144,7 +144,7 @@ A data-id attribute for testing or identification.
 
 > `optional` **elevation?**: `Elevation`
 
-Defined in: [packages/react/src/components/Component/index.ts:14](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Component/index.ts#L14)
+Defined in: [packages/react/src/components/Component/index.ts:14](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Component/index.ts#L14)
 
 The elevation level for box-shadow effects.
 
@@ -158,7 +158,7 @@ The elevation level for box-shadow effects.
 
 > `optional` **footer?**: `ReactNode`
 
-Defined in: [packages/react/src/components/Table/index.tsx:46](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Table/index.tsx#L46)
+Defined in: [packages/react/src/components/Table/index.tsx:46](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Table/index.tsx#L46)
 
 Content displayed below the table.
 
@@ -168,7 +168,7 @@ Content displayed below the table.
 
 > `optional` **header?**: `ReactNode`
 
-Defined in: [packages/react/src/components/Table/index.tsx:44](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Table/index.tsx#L44)
+Defined in: [packages/react/src/components/Table/index.tsx:44](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Table/index.tsx#L44)
 
 Content displayed above the table.
 
@@ -178,7 +178,7 @@ Content displayed above the table.
 
 > `optional` **infiniteScroll?**: `boolean`
 
-Defined in: [packages/react/src/components/Table/index.tsx:57](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Table/index.tsx#L57)
+Defined in: [packages/react/src/components/Table/index.tsx:57](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Table/index.tsx#L57)
 
 [DRAFT] Appends the next page when the bottom of the table becomes visible,
 instead of pager navigation. Fires `onPageMove` on each advance.
@@ -189,7 +189,7 @@ instead of pager navigation. Fires `onPageMove` on each advance.
 
 > `optional` **onPageMove?**: (`page`, `pageCount`) => `void`
 
-Defined in: [packages/react/src/components/Table/index.tsx:42](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Table/index.tsx#L42)
+Defined in: [packages/react/src/components/Table/index.tsx:42](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Table/index.tsx#L42)
 
 Fired when the displayed page changes. Receives the target page and the count of currently
 loaded pages; a target beyond the page count signals demand for data not yet fetched.
@@ -214,7 +214,7 @@ loaded pages; a target beyond the page count signals demand for data not yet fet
 
 > `optional` **onRefresh?**: () => `void`
 
-Defined in: [packages/react/src/components/Table/index.tsx:54](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Table/index.tsx#L54)
+Defined in: [packages/react/src/components/Table/index.tsx:54](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Table/index.tsx#L54)
 
 Called when the Refresh button is pressed.
 
@@ -228,7 +228,7 @@ Called when the Refresh button is pressed.
 
 > `optional` **page?**: `number`
 
-Defined in: [packages/react/src/components/Table/index.tsx:39](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Table/index.tsx#L39)
+Defined in: [packages/react/src/components/Table/index.tsx:39](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Table/index.tsx#L39)
 
 The current (1-based) page. Updating it moves the table to that page, enabling external pagination control.
 
@@ -238,7 +238,7 @@ The current (1-based) page. Updating it moves the table to that page, enabling e
 
 > `optional` **pagerInFooter?**: `boolean`
 
-Defined in: [packages/react/src/components/Table/index.tsx:48](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Table/index.tsx#L48)
+Defined in: [packages/react/src/components/Table/index.tsx:48](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Table/index.tsx#L48)
 
 Embeds the pager in the footer. Defaults to true when pagination is enabled (unless `infiniteScroll` is on).
 
@@ -248,7 +248,7 @@ Embeds the pager in the footer. Defaults to true when pagination is enabled (unl
 
 > `optional` **pagerInHeader?**: `boolean`
 
-Defined in: [packages/react/src/components/Table/index.tsx:50](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Table/index.tsx#L50)
+Defined in: [packages/react/src/components/Table/index.tsx:50](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Table/index.tsx#L50)
 
 Embeds the pager in the header. Defaults to false.
 
@@ -258,7 +258,7 @@ Embeds the pager in the header. Defaults to false.
 
 > `optional` **pageSize?**: `number`
 
-Defined in: [packages/react/src/components/Table/index.tsx:37](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Table/index.tsx#L37)
+Defined in: [packages/react/src/components/Table/index.tsx:37](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Table/index.tsx#L37)
 
 The maximum number of rows displayed per page. Defaults to 10 when pagination is enabled.
 
@@ -268,7 +268,7 @@ The maximum number of rows displayed per page. Defaults to 10 when pagination is
 
 > `optional` **pagination?**: `boolean`
 
-Defined in: [packages/react/src/components/Table/index.tsx:35](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Table/index.tsx#L35)
+Defined in: [packages/react/src/components/Table/index.tsx:35](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Table/index.tsx#L35)
 
 Enables pagination. Automatically enabled when `pageSize` or `infiniteScroll` is provided.
 
@@ -278,7 +278,7 @@ Enables pagination. Automatically enabled when `pageSize` or `infiniteScroll` is
 
 > `optional` **refresh?**: `boolean`
 
-Defined in: [packages/react/src/components/Table/index.tsx:52](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Table/index.tsx#L52)
+Defined in: [packages/react/src/components/Table/index.tsx:52](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Table/index.tsx#L52)
 
 When true, injects a Refresh button in the table header bar.
 
@@ -288,7 +288,7 @@ When true, injects a Refresh button in the table header bar.
 
 > `optional` **style?**: `CSSProperties`
 
-Defined in: [packages/react/src/components/Component/index.ts:18](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Component/index.ts#L18)
+Defined in: [packages/react/src/components/Component/index.ts:18](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Component/index.ts#L18)
 
 Custom inline CSS styles.
 

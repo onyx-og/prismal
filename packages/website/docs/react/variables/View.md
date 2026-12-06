@@ -2,7 +2,7 @@
 
 > `const` **View**: `FC`\<`ViewProps`\>
 
-Defined in: [packages/react/src/components/View/index.tsx:83](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/View/index.tsx#L83)
+Defined in: [packages/react/src/components/View/index.tsx:84](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/View/index.tsx#L84)
 
 ## Component
 
@@ -15,6 +15,10 @@ described either uniformly (columns/rows plus cellWidth/cellHeight) or per-cell 
 matrix; items hook to a spreadsheet address and extend toward the bottom-right.
 Items may claim overlapping areas — ordering is DOM order by default, or explicit
 via each item's `layer` prop — so a View works as a layered canvas, not only a tiling.
+
+## Aliases
+
+Grid, Grid layout, CSS grid
 
 ## Param
 

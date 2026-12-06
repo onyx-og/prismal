@@ -1,6 +1,6 @@
 # Interface: NodeEditorProps\<TNode, TCtx\>
 
-Defined in: [packages/react/src/components/Canvas/core/NodeEditor.tsx:38](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Canvas/core/NodeEditor.tsx#L38)
+Defined in: [packages/react/src/components/Canvas/core/NodeEditor.tsx:38](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Canvas/core/NodeEditor.tsx#L38)
 
 ## Type Parameters
 
@@ -18,7 +18,7 @@ Defined in: [packages/react/src/components/Canvas/core/NodeEditor.tsx:38](https:
 
 > `optional` **connectors?**: [`Connector`](Connector.md)[]
 
-Defined in: [packages/react/src/components/Canvas/core/NodeEditor.tsx:55](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Canvas/core/NodeEditor.tsx#L55)
+Defined in: [packages/react/src/components/Canvas/core/NodeEditor.tsx:55](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Canvas/core/NodeEditor.tsx#L55)
 
 All connectors, used to list the ones touching this node on the "Connections" tab.
 
@@ -28,7 +28,7 @@ All connectors, used to list the ones touching this node on the "Connections" ta
 
 > **ctx**: `TCtx`
 
-Defined in: [packages/react/src/components/Canvas/core/NodeEditor.tsx:42](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Canvas/core/NodeEditor.tsx#L42)
+Defined in: [packages/react/src/components/Canvas/core/NodeEditor.tsx:42](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Canvas/core/NodeEditor.tsx#L42)
 
 ***
 
@@ -36,7 +36,7 @@ Defined in: [packages/react/src/components/Canvas/core/NodeEditor.tsx:42](https:
 
 > `optional` **dataFields?**: [`NodeDataField`](NodeDataField.md)[]
 
-Defined in: [packages/react/src/components/Canvas/core/NodeEditor.tsx:44](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Canvas/core/NodeEditor.tsx#L44)
+Defined in: [packages/react/src/components/Canvas/core/NodeEditor.tsx:44](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Canvas/core/NodeEditor.tsx#L44)
 
 Fields rendered as TextInputs on the "Data" tab. Inferred from `node.data`'s primitive fields when omitted.
 
@@ -46,7 +46,7 @@ Fields rendered as TextInputs on the "Data" tab. Inferred from `node.data`'s pri
 
 > **node**: `TNode` \| `null`
 
-Defined in: [packages/react/src/components/Canvas/core/NodeEditor.tsx:39](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Canvas/core/NodeEditor.tsx#L39)
+Defined in: [packages/react/src/components/Canvas/core/NodeEditor.tsx:39](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Canvas/core/NodeEditor.tsx#L39)
 
 ***
 
@@ -54,7 +54,7 @@ Defined in: [packages/react/src/components/Canvas/core/NodeEditor.tsx:39](https:
 
 > `optional` **nodes?**: readonly `TNode`[]
 
-Defined in: [packages/react/src/components/Canvas/core/NodeEditor.tsx:53](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Canvas/core/NodeEditor.tsx#L53)
+Defined in: [packages/react/src/components/Canvas/core/NodeEditor.tsx:53](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Canvas/core/NodeEditor.tsx#L53)
 
 All nodes in the graph, used to populate the "Connections" tab's target-node picker.
 That tab only renders when `nodes`, `connectors`, `onAddConnector`, and `onRemoveConnector`
@@ -66,7 +66,7 @@ are all provided — omit any of them to keep NodeEditor to just Basic/Data.
 
 > `optional` **onAddConnector?**: (`connector`) => `void`
 
-Defined in: [packages/react/src/components/Canvas/core/NodeEditor.tsx:57](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Canvas/core/NodeEditor.tsx#L57)
+Defined in: [packages/react/src/components/Canvas/core/NodeEditor.tsx:57](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Canvas/core/NodeEditor.tsx#L57)
 
 Called with a fully-formed connector when "Add connector" is submitted.
 
@@ -86,7 +86,7 @@ Called with a fully-formed connector when "Add connector" is submitted.
 
 > `optional` **onClose?**: () => `void`
 
-Defined in: [packages/react/src/components/Canvas/core/NodeEditor.tsx:45](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Canvas/core/NodeEditor.tsx#L45)
+Defined in: [packages/react/src/components/Canvas/core/NodeEditor.tsx:45](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Canvas/core/NodeEditor.tsx#L45)
 
 #### Returns
 
@@ -98,7 +98,7 @@ Defined in: [packages/react/src/components/Canvas/core/NodeEditor.tsx:45](https:
 
 > `optional` **onRemoveConnector?**: (`connectorId`) => `void`
 
-Defined in: [packages/react/src/components/Canvas/core/NodeEditor.tsx:58](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Canvas/core/NodeEditor.tsx#L58)
+Defined in: [packages/react/src/components/Canvas/core/NodeEditor.tsx:58](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Canvas/core/NodeEditor.tsx#L58)
 
 #### Parameters
 
@@ -116,7 +116,7 @@ Defined in: [packages/react/src/components/Canvas/core/NodeEditor.tsx:58](https:
 
 > **onSubmit**: (`node`) => `void`
 
-Defined in: [packages/react/src/components/Canvas/core/NodeEditor.tsx:47](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Canvas/core/NodeEditor.tsx#L47)
+Defined in: [packages/react/src/components/Canvas/core/NodeEditor.tsx:47](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Canvas/core/NodeEditor.tsx#L47)
 
 Called with the updated node whenever the Basic or Data tab is submitted.
 
@@ -136,7 +136,7 @@ Called with the updated node whenever the Basic or Data tab is submitted.
 
 > **registry**: [`NodeRegistry`](../type-aliases/NodeRegistry.md)\<`TNode`, `TCtx`\>
 
-Defined in: [packages/react/src/components/Canvas/core/NodeEditor.tsx:41](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Canvas/core/NodeEditor.tsx#L41)
+Defined in: [packages/react/src/components/Canvas/core/NodeEditor.tsx:41](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Canvas/core/NodeEditor.tsx#L41)
 
 ***
 
@@ -144,4 +144,4 @@ Defined in: [packages/react/src/components/Canvas/core/NodeEditor.tsx:41](https:
 
 > **visible**: `boolean`
 
-Defined in: [packages/react/src/components/Canvas/core/NodeEditor.tsx:40](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Canvas/core/NodeEditor.tsx#L40)
+Defined in: [packages/react/src/components/Canvas/core/NodeEditor.tsx:40](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Canvas/core/NodeEditor.tsx#L40)

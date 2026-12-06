@@ -1,6 +1,6 @@
 # Interface: EndNode\<TData\>
 
-Defined in: packages/react/src/components/Canvas/flowchart/types.ts:54
+Defined in: [packages/react/src/components/Canvas/flowchart/types.ts:54](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Canvas/flowchart/types.ts#L54)
 
 A terminal node — one input, no outputs.
 
@@ -20,7 +20,7 @@ A terminal node — one input, no outputs.
 
 > `optional` **connectable?**: `boolean`
 
-Defined in: packages/react/src/components/Canvas/core/types.ts:70
+Defined in: [packages/react/src/components/Canvas/core/types.ts:70](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Canvas/core/types.ts#L70)
 
 Whether this node's connection points are shown and usable.
 
@@ -34,7 +34,7 @@ Whether this node's connection points are shown and usable.
 
 > **data**: `TData`
 
-Defined in: packages/react/src/components/Canvas/core/types.ts:57
+Defined in: [packages/react/src/components/Canvas/core/types.ts:57](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Canvas/core/types.ts#L57)
 
 Arbitrary consumer-defined payload carried by the node.
 
@@ -48,7 +48,7 @@ Arbitrary consumer-defined payload carried by the node.
 
 > `optional` **deletable?**: `boolean`
 
-Defined in: packages/react/src/components/Canvas/core/types.ts:71
+Defined in: [packages/react/src/components/Canvas/core/types.ts:71](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Canvas/core/types.ts#L71)
 
 #### Inherited from
 
@@ -60,7 +60,7 @@ Defined in: packages/react/src/components/Canvas/core/types.ts:71
 
 > `optional` **draggable?**: `boolean`
 
-Defined in: packages/react/src/components/Canvas/core/types.ts:66
+Defined in: [packages/react/src/components/Canvas/core/types.ts:66](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Canvas/core/types.ts#L66)
 
 #### Inherited from
 
@@ -72,7 +72,7 @@ Defined in: packages/react/src/components/Canvas/core/types.ts:66
 
 > **height**: `number`
 
-Defined in: packages/react/src/components/Canvas/core/types.ts:59
+Defined in: [packages/react/src/components/Canvas/core/types.ts:59](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Canvas/core/types.ts#L59)
 
 #### Inherited from
 
@@ -84,7 +84,7 @@ Defined in: packages/react/src/components/Canvas/core/types.ts:59
 
 > **id**: `string`
 
-Defined in: packages/react/src/components/Canvas/core/types.ts:51
+Defined in: [packages/react/src/components/Canvas/core/types.ts:51](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Canvas/core/types.ts#L51)
 
 #### Inherited from
 
@@ -96,7 +96,7 @@ Defined in: packages/react/src/components/Canvas/core/types.ts:51
 
 > `optional` **isDragging?**: `boolean`
 
-Defined in: packages/react/src/components/Canvas/core/types.ts:65
+Defined in: [packages/react/src/components/Canvas/core/types.ts:65](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Canvas/core/types.ts#L65)
 
 #### Inherited from
 
@@ -108,7 +108,7 @@ Defined in: packages/react/src/components/Canvas/core/types.ts:65
 
 > `optional` **isSelected?**: `boolean`
 
-Defined in: packages/react/src/components/Canvas/core/types.ts:68
+Defined in: [packages/react/src/components/Canvas/core/types.ts:68](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Canvas/core/types.ts#L68)
 
 #### Inherited from
 
@@ -120,7 +120,7 @@ Defined in: packages/react/src/components/Canvas/core/types.ts:68
 
 > **kind**: `"end"`
 
-Defined in: packages/react/src/components/Canvas/flowchart/types.ts:55
+Defined in: [packages/react/src/components/Canvas/flowchart/types.ts:55](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Canvas/flowchart/types.ts#L55)
 
 #### Overrides
 
@@ -132,7 +132,7 @@ Defined in: packages/react/src/components/Canvas/flowchart/types.ts:55
 
 > **name**: `string`
 
-Defined in: packages/react/src/components/Canvas/core/types.ts:54
+Defined in: [packages/react/src/components/Canvas/core/types.ts:54](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Canvas/core/types.ts#L54)
 
 #### Inherited from
 
@@ -144,7 +144,7 @@ Defined in: packages/react/src/components/Canvas/core/types.ts:54
 
 > `optional` **ports?**: [`ConnectionPoint`](ConnectionPoint.md)[]
 
-Defined in: packages/react/src/components/Canvas/core/types.ts:64
+Defined in: [packages/react/src/components/Canvas/core/types.ts:64](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Canvas/core/types.ts#L64)
 
 Per-instance connection points. When set, the kind's `ports()` is not called — the escape hatch
 for a one-off pin arrangement that doesn't warrant its own kind.
@@ -159,7 +159,7 @@ for a one-off pin arrangement that doesn't warrant its own kind.
 
 > **position**: [`Point`](Point.md)
 
-Defined in: packages/react/src/components/Canvas/core/types.ts:55
+Defined in: [packages/react/src/components/Canvas/core/types.ts:55](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Canvas/core/types.ts#L55)
 
 #### Inherited from
 
@@ -171,7 +171,7 @@ Defined in: packages/react/src/components/Canvas/core/types.ts:55
 
 > `optional` **rotation?**: [`ShapeRotation`](../type-aliases/ShapeRotation.md)
 
-Defined in: packages/react/src/components/Canvas/flowchart/types.ts:16
+Defined in: [packages/react/src/components/Canvas/flowchart/types.ts:16](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Canvas/flowchart/types.ts#L16)
 
 Rotates this node's ports (and, for the kinds that draw one, its glyph) from the kind's own
 authored default. Left unset, the diagram picks it from its `orientation` — set it only to
@@ -187,7 +187,7 @@ override that per-node.
 
 > `optional` **selectable?**: `boolean`
 
-Defined in: packages/react/src/components/Canvas/core/types.ts:67
+Defined in: [packages/react/src/components/Canvas/core/types.ts:67](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Canvas/core/types.ts#L67)
 
 #### Inherited from
 
@@ -199,7 +199,7 @@ Defined in: packages/react/src/components/Canvas/core/types.ts:67
 
 > **width**: `number`
 
-Defined in: packages/react/src/components/Canvas/core/types.ts:58
+Defined in: [packages/react/src/components/Canvas/core/types.ts:58](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Canvas/core/types.ts#L58)
 
 #### Inherited from
 
@@ -211,7 +211,7 @@ Defined in: packages/react/src/components/Canvas/core/types.ts:58
 
 > `optional` **zIndex?**: `number`
 
-Defined in: packages/react/src/components/Canvas/core/types.ts:72
+Defined in: [packages/react/src/components/Canvas/core/types.ts:72](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Canvas/core/types.ts#L72)
 
 #### Inherited from
 

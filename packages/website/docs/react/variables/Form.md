@@ -2,7 +2,7 @@
 
 > `const` **Form**: `FC`\<`FormProps`\>
 
-Defined in: [packages/react/src/components/Form/index.tsx:52](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Form/index.tsx#L52)
+Defined in: [packages/react/src/components/Form/index.tsx:53](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Form/index.tsx#L53)
 
 ## Component
 
@@ -11,6 +11,10 @@ Form
 ## Description
 
 A form component that manages form state, validation, and submission.
+
+## Aliases
+
+Form provider, ~Form group
 
 ## Param
 

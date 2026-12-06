@@ -1,6 +1,6 @@
 # Class: CanvasImportError
 
-Defined in: [packages/react/src/components/Canvas/core/serialize.ts:11](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Canvas/core/serialize.ts#L11)
+Defined in: [packages/react/src/components/Canvas/core/serialize.ts:11](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Canvas/core/serialize.ts#L11)
 
 ## Extends
 

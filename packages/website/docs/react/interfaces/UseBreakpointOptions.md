@@ -1,6 +1,6 @@
 # Interface: UseBreakpointOptions
 
-Defined in: [packages/react/src/hooks/useBreakpoint/index.ts:23](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/hooks/useBreakpoint/index.ts#L23)
+Defined in: [packages/react/src/hooks/useBreakpoint/index.ts:23](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/hooks/useBreakpoint/index.ts#L23)
 
 ## Properties
 
@@ -8,7 +8,7 @@ Defined in: [packages/react/src/hooks/useBreakpoint/index.ts:23](https://github.
 
 > `optional` **deps?**: `unknown`[]
 
-Defined in: [packages/react/src/hooks/useBreakpoint/index.ts:27](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/hooks/useBreakpoint/index.ts#L27)
+Defined in: [packages/react/src/hooks/useBreakpoint/index.ts:27](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/hooks/useBreakpoint/index.ts#L27)
 
 Extra dependencies that re-trigger `effect` even when the breakpoint itself hasn't changed.
 
@@ -18,7 +18,7 @@ Extra dependencies that re-trigger `effect` even when the breakpoint itself hasn
 
 > `optional` **effect?**: (`breakpoint`) => `void` \| (() => `void`)
 
-Defined in: [packages/react/src/hooks/useBreakpoint/index.ts:25](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/hooks/useBreakpoint/index.ts#L25)
+Defined in: [packages/react/src/hooks/useBreakpoint/index.ts:25](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/hooks/useBreakpoint/index.ts#L25)
 
 Called whenever the active breakpoint changes; may return a cleanup function, like useEffect.
 
@@ -38,6 +38,6 @@ Called whenever the active breakpoint changes; may return a cleanup function, li
 
 > `optional` **node?**: `ReactNode` \| ((`breakpoint`) => `ReactNode`)
 
-Defined in: [packages/react/src/hooks/useBreakpoint/index.ts:29](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/hooks/useBreakpoint/index.ts#L29)
+Defined in: [packages/react/src/hooks/useBreakpoint/index.ts:29](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/hooks/useBreakpoint/index.ts#L29)
 
 A node to render for the current breakpoint, either static or resolved per-breakpoint.

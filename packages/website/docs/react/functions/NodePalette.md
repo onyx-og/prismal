@@ -2,7 +2,7 @@
 
 > **NodePalette**\<`TNode`\>(`__namedParameters`): `Element`
 
-Defined in: [packages/react/src/components/Canvas/core/NodePalette.tsx:14](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Canvas/core/NodePalette.tsx#L14)
+Defined in: [packages/react/src/components/Canvas/core/NodePalette.tsx:15](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Canvas/core/NodePalette.tsx#L15)
 
 ## Type Parameters
 
@@ -29,3 +29,7 @@ NodePalette
 A floating panel of buttons — one per `PaletteEntry` — for adding new nodes to the
 canvas. Canvas renders this docked to the top-left corner while `editable` and `showPalette` are
 both true, mirroring `NodeInspector` (top-right) and `ViewportControls` (bottom-right).
+
+## Aliases
+
+Toolbox, Shape palette, ~Toolbar

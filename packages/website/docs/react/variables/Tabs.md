@@ -2,7 +2,7 @@
 
 > `const` **Tabs**: `ForwardRefExoticComponent`\<`TabsProps` & `RefAttributes`\<`TabRef` \| `undefined`\>\>
 
-Defined in: [packages/react/src/components/Tabs/index.tsx:225](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Tabs/index.tsx#L225)
+Defined in: [packages/react/src/components/Tabs/index.tsx:226](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Tabs/index.tsx#L226)
 
 ## Component
 
@@ -11,6 +11,10 @@ Tabs
 ## Description
 
 A component for displaying content in a tabbed interface.
+
+## Aliases
+
+Tab bar, Tabset, Tab panel, ~Segmented control
 
 ## Param
 

@@ -65,10 +65,10 @@ Explore our components interactively with Storybook. This is the best way to see
 ## 🎨 Styling
 The library provides both stylesheet classes for direct application and SCSS utility mixins for deeper customization within your Sass stylesheets.
 
-For detailed information on available classes and mixins, please refer to the Storybook documentation for each component or the dedicated styling guide (coming soon).
+For detailed information on available classes and mixins, please refer to the Storybook documentation for each component or the [theming guide](https://onyx-og.github.io/prismal/docs/design/theming).
 
 ### Theming
-Components paint from a small set of CSS custom properties (`--prismal-surface`, `--prismal-surface-raised`, `--prismal-text`, `--prismal-text-muted`, `--prismal-border`) with light defaults, and adhere to the host's theme preference: stamp `data-theme="dark"` (or `"light"`) on `<html>`, or stamp nothing and let `prefers-color-scheme` decide. Prismal ships no theme switcher — the host owns the stamp.
+Components paint from a small set of CSS custom properties (`--prismal-surface`, `--prismal-surface-raised`, `--prismal-text`, `--prismal-text-muted`, `--prismal-border`, plus the status colors `--prismal-success`, `--prismal-warning` and `--prismal-error`) with light defaults, and adhere to the host's theme preference: stamp `data-theme="dark"` (or `"light"`) on `<html>`, or stamp nothing and let `prefers-color-scheme` decide. Prismal ships no theme switcher — the host owns the stamp.
 
 Retint either scheme by overriding the tokens in CSS, or scope a palette to a subtree from JS with `setThemeStyle` — pass one `surface` color and the rest of the palette is derived from it. Individual surfaces take `bg` / `bgLight` / `bgDark` props. See the theming guide in the docs for the full contract.
 

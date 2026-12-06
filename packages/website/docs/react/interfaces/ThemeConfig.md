@@ -1,6 +1,6 @@
 # Interface: ThemeConfig
 
-Defined in: [packages/react/src/utils/colors/index.ts:91](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/utils/colors/index.ts#L91)
+Defined in: [packages/react/src/utils/colors/index.ts:91](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/utils/colors/index.ts#L91)
 
 ## Description
 
@@ -13,7 +13,7 @@ out is derived automatically from the ones given.
 
 > `optional` **border?**: `string`
 
-Defined in: [packages/react/src/utils/colors/index.ts:96](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/utils/colors/index.ts#L96)
+Defined in: [packages/react/src/utils/colors/index.ts:96](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/utils/colors/index.ts#L96)
 
 Hairlines and input borders.
 
@@ -23,7 +23,7 @@ Hairlines and input borders.
 
 > `optional` **surface?**: `string`
 
-Defined in: [packages/react/src/utils/colors/index.ts:92](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/utils/colors/index.ts#L92)
+Defined in: [packages/react/src/utils/colors/index.ts:92](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/utils/colors/index.ts#L92)
 
 The base surface (page-level background).
 
@@ -33,7 +33,7 @@ The base surface (page-level background).
 
 > `optional` **surfaceRaised?**: `string`
 
-Defined in: [packages/react/src/utils/colors/index.ts:93](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/utils/colors/index.ts#L93)
+Defined in: [packages/react/src/utils/colors/index.ts:93](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/utils/colors/index.ts#L93)
 
 Raised surfaces: Card, Sheet, menus.
 
@@ -43,7 +43,7 @@ Raised surfaces: Card, Sheet, menus.
 
 > `optional` **text?**: `string`
 
-Defined in: [packages/react/src/utils/colors/index.ts:94](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/utils/colors/index.ts#L94)
+Defined in: [packages/react/src/utils/colors/index.ts:94](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/utils/colors/index.ts#L94)
 
 The primary ink.
 
@@ -53,6 +53,6 @@ The primary ink.
 
 > `optional` **textMuted?**: `string`
 
-Defined in: [packages/react/src/utils/colors/index.ts:95](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/utils/colors/index.ts#L95)
+Defined in: [packages/react/src/utils/colors/index.ts:95](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/utils/colors/index.ts#L95)
 
 Secondary ink.

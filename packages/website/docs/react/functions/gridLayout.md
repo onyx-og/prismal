@@ -2,7 +2,7 @@
 
 > **gridLayout**\<`TNode`\>(`options?`): [`LayoutStrategy`](../type-aliases/LayoutStrategy.md)\<`TNode`\>
 
-Defined in: packages/react/src/components/Canvas/core/layout.ts:149
+Defined in: [packages/react/src/components/Canvas/core/layout.ts:149](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Canvas/core/layout.ts#L149)
 
 gridLayout
 

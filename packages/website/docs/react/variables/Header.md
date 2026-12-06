@@ -2,7 +2,7 @@
 
 > `const` **Header**: `ForwardRefExoticComponent`\<`HeaderProps` & `RefAttributes`\<`unknown`\>\>
 
-Defined in: [packages/react/src/components/Header/index.tsx:38](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Header/index.tsx#L38)
+Defined in: [packages/react/src/components/Header/index.tsx:45](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Header/index.tsx#L45)
 
 ## Component
 
@@ -11,6 +11,10 @@ Header
 ## Description
 
 A header component that can be made sticky on scroll.
+
+## Aliases
+
+App header, Sticky header, Masthead, ~Navbar
 
 ## Param
 

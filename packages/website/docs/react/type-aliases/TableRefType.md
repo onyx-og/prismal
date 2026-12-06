@@ -2,7 +2,7 @@
 
 > **TableRefType** = `object`
 
-Defined in: [packages/react/src/components/Table/index.tsx:65](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Table/index.tsx#L65)
+Defined in: [packages/react/src/components/Table/index.tsx:65](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Table/index.tsx#L65)
 
 ## Description
 
@@ -15,7 +15,7 @@ control of pagination and sorting (mirrors the InputRefType strategy).
 
 > **element**: `HTMLDivElement` \| `null`
 
-Defined in: [packages/react/src/components/Table/index.tsx:69](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Table/index.tsx#L69)
+Defined in: [packages/react/src/components/Table/index.tsx:69](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Table/index.tsx#L69)
 
 The root DOM element of the table container.
 
@@ -25,7 +25,7 @@ The root DOM element of the table container.
 
 > **getOrder**: () => \[`string`, `"asc"` \| `"desc"`\] \| `null`
 
-Defined in: [packages/react/src/components/Table/index.tsx:81](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Table/index.tsx#L81)
+Defined in: [packages/react/src/components/Table/index.tsx:81](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Table/index.tsx#L81)
 
 Returns the active sort as [columnKey, order], or null when unsorted.
 
@@ -39,7 +39,7 @@ Returns the active sort as [columnKey, order], or null when unsorted.
 
 > **getPage**: () => `number`
 
-Defined in: [packages/react/src/components/Table/index.tsx:71](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Table/index.tsx#L71)
+Defined in: [packages/react/src/components/Table/index.tsx:71](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Table/index.tsx#L71)
 
 Returns the current (1-based) page.
 
@@ -53,7 +53,7 @@ Returns the current (1-based) page.
 
 > **getPageCount**: () => `number`
 
-Defined in: [packages/react/src/components/Table/index.tsx:73](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Table/index.tsx#L73)
+Defined in: [packages/react/src/components/Table/index.tsx:73](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Table/index.tsx#L73)
 
 Returns the count of currently loaded pages.
 
@@ -67,7 +67,7 @@ Returns the count of currently loaded pages.
 
 > **isTableRefType**: `boolean`
 
-Defined in: [packages/react/src/components/Table/index.tsx:67](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Table/index.tsx#L67)
+Defined in: [packages/react/src/components/Table/index.tsx:67](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Table/index.tsx#L67)
 
 A flag to identify this as a table ref.
 
@@ -77,7 +77,7 @@ A flag to identify this as a table ref.
 
 > **nextPage**: () => `void`
 
-Defined in: [packages/react/src/components/Table/index.tsx:77](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Table/index.tsx#L77)
+Defined in: [packages/react/src/components/Table/index.tsx:77](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Table/index.tsx#L77)
 
 Moves the table to the next page. Fires `onPageMove`.
 
@@ -91,7 +91,7 @@ Moves the table to the next page. Fires `onPageMove`.
 
 > **previousPage**: () => `void`
 
-Defined in: [packages/react/src/components/Table/index.tsx:79](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Table/index.tsx#L79)
+Defined in: [packages/react/src/components/Table/index.tsx:79](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Table/index.tsx#L79)
 
 Moves the table to the previous page. Fires `onPageMove`.
 
@@ -105,7 +105,7 @@ Moves the table to the previous page. Fires `onPageMove`.
 
 > **setOrder**: (`keyX`, `order?`) => `void`
 
-Defined in: [packages/react/src/components/Table/index.tsx:83](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Table/index.tsx#L83)
+Defined in: [packages/react/src/components/Table/index.tsx:83](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Table/index.tsx#L83)
 
 Sorts the table by the given column key and order.
 
@@ -129,7 +129,7 @@ Sorts the table by the given column key and order.
 
 > **setPage**: (`page`) => `void`
 
-Defined in: [packages/react/src/components/Table/index.tsx:75](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Table/index.tsx#L75)
+Defined in: [packages/react/src/components/Table/index.tsx:75](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Table/index.tsx#L75)
 
 Moves the table to the given page (clamped to bounds). Fires `onPageMove`.
 

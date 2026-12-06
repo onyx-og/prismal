@@ -2,7 +2,7 @@
 
 > `const` **Tooltip**: `FC`\<`TooltipProps`\>
 
-Defined in: [packages/react/src/components/Tooltip/index.tsx:28](https://github.com/onyx-og/prismal/blob/dde787299c73dc17332b4e0628ff41f363591da5/packages/react/src/components/Tooltip/index.tsx#L28)
+Defined in: [packages/react/src/components/Tooltip/index.tsx:29](https://github.com/onyx-og/prismal/blob/030e9e7f6767201f367c8c38e465698830705253/packages/react/src/components/Tooltip/index.tsx#L29)
 
 ## Component
 
@@ -11,6 +11,10 @@ Tooltip
 ## Description
 
 A component that displays a tooltip on hover, built on top of the Dropdown component.
+
+## Aliases
+
+Hint, Tip, ~Popover
 
 ## Param
 
