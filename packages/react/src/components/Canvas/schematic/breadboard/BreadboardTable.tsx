@@ -22,6 +22,7 @@ export interface BreadboardTableProps extends ComponentProps {
  *
  * Deliberately a plain table rather than the `Table` component — that one is a sortable data grid,
  * and none of what it offers applies to a fixed physical grid.
+ * @aliases Breadboard layout, Wiring table
  * @example
  * <BreadboardTable layout={solveBreadboard(components, nets)} />
  */

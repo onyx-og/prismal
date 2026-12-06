@@ -10,6 +10,7 @@ export interface NodePaletteProps<TNode extends CanvasNode = CanvasNode> {
  * @description A floating panel of buttons — one per `PaletteEntry` — for adding new nodes to the
  * canvas. Canvas renders this docked to the top-left corner while `editable` and `showPalette` are
  * both true, mirroring `NodeInspector` (top-right) and `ViewportControls` (bottom-right).
+ * @aliases Toolbox, Shape palette, ~Toolbar
  */
 const NodePalette = <TNode extends CanvasNode>({ entries, onAdd }: NodePaletteProps<TNode>) => (
     <div className="prismal-canvas-palette">

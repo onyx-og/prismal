@@ -184,6 +184,7 @@ export type ListComponentProps = ListProps | GridProps;
 /**
  * @component List
  * @description A component for displaying paginated data in a list or grid view.
+ * @aliases Data list, Paginated list, ~Infinite list, ~Data grid
  * @param {ListComponentProps} props The component props.
  * @returns {React.ReactElement} The rendered List or Grid component.
  * @example

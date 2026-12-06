@@ -47,6 +47,7 @@ export interface ButtonProps extends ComponentProps, AriaAttributes {
 /**
  * @component Button
  * @description A customizable button component with different styles, shapes, and an optional icon.
+ * @aliases Btn, IconButton, Icon button, ~Link button
  * @param {ButtonProps} props The component props.
  * @returns {React.ReactElement} The rendered Button component.
  * @example

@@ -23,6 +23,7 @@ export interface FileInputProps extends TextInputProps<"file"> {
 /**
  * @component FileInput
  * @description A file input component that wraps TextInput and provides file selection functionality.
+ * @aliases File upload, File picker, Uploader, ~Dropzone
  * @param {FileInputProps} props The component props.
  * @param {ForwardedRef<InputRefType | null>} ref The forwarded ref to the input element.
  * @returns {React.ReactElement} The rendered FileInput component.

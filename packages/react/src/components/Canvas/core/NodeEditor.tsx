@@ -67,6 +67,7 @@ export interface NodeEditorProps<TNode extends CanvasNode = CanvasNode, TCtx = u
  * independently and the modal stays open after a submit, so any tab can still be edited. Exported on
  * its own so it's reusable outside Canvas (e.g. driven by an external selection list rather than
  * Canvas's built-in NodeInspector).
+ * @aliases Node properties dialog, ~Property editor
  */
 const NodeEditor = <TNode extends CanvasNode, TCtx>(props: NodeEditorProps<TNode, TCtx>) => {
     const {

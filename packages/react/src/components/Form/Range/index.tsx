@@ -40,6 +40,7 @@ export interface RangeProps extends InputProps {
 /**
  * @component Range
  * @description A range slider input component for forms.
+ * @aliases Slider, Range slider, Range input, Track bar
  * @param {RangeProps} props The component props.
  * @param {ForwardedRef<InputRefType>} ref The forwarded ref to the input element.
  * @returns {React.ReactElement} The rendered Range component.

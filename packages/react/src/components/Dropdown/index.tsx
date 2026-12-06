@@ -41,6 +41,7 @@ export interface DropdownProps extends ComponentProps {
 /**
  * @component Dropdown
  * @description A component that displays content in a dropdown, toggleable by a specified element.
+ * @aliases Popover, Popup, Flyout, Menu button, ~Select
  * @param {DropdownProps} props The component props.
  * @returns {React.ReactElement} The rendered Dropdown component.
  * @example

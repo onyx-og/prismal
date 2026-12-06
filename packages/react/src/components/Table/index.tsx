@@ -128,6 +128,7 @@ const HeaderCell: FC<HeaderCellProp> = (props) => {
 /**
  * @component Table
  * @description A component to display data in a sortable, optionally paginated table.
+ * @aliases Data table, Datatable, Data grid, ~Grid
  * @param {TableProps} props The component props.
  * @param {ForwardedRef<TableRefType>} ref Exposes pagination and sorting control (see TableRefType).
  * @returns {React.ReactElement} The rendered Table component.

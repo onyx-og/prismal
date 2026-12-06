@@ -85,6 +85,7 @@ const spansFromNatural = (
  * When a breakpoint's grid is narrower than the one the address was authored against,
  * the item reflows itself according to the View's policy — unless the address was
  * authored for that breakpoint specifically, in which case it is left alone.
+ * @aliases Grid item, Cell
  * @param {ViewItemProps} props The component props.
  * @returns {React.ReactElement} The rendered ViewItem component.
  * @example

@@ -68,6 +68,7 @@ export type AlertProps = AlertSimpleProps | AlertCustomProps;
 /**
  * @component Alert
  * @description A component to display alert messages.
+ * @aliases Toast, Snackbar, Notification, Callout, ~Banner, ~Message
  * @param {AlertProps} props The component props.
  * @returns {React.ReactElement | null} The rendered Alert component or null if not visible.
  * @example

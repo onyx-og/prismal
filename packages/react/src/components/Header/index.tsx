@@ -33,6 +33,7 @@ export interface HeaderProps extends ComponentProps {
 /**
  * @component Header
  * @description A header component that can be made sticky on scroll.
+ * @aliases App header, Sticky header, Masthead, ~Navbar
  * @param {HeaderProps} props The component props.
  * @param {React.Ref<any>} ref The forwarded ref.
  * @returns {React.ReactElement} The rendered Header component.

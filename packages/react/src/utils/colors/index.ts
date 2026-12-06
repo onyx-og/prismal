@@ -172,9 +172,11 @@ export type ThemeScheme = 'both' | 'light' | 'dark';
  * (e.g. a class). Omitted, the retint is page-wide (scoped to `:root`).
  * @returns {string} CSS text, ready for a `<style>` tag (see Theme).
  * @example
+ * ```ts
  * getThemeCss({ surface: '#12141c' }, 'dark')
  * // @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) { ... } }
  * // :root[data-theme='dark'] { ... }
+ * ```
  */
 export const getThemeCss = (conf: ThemeConfig, scheme: ThemeScheme = 'both', scope?: string): string => {
     const tokens = setThemeStyle({}, conf);

@@ -20,6 +20,7 @@ export interface IconProps {
 /**
  * @component Icon
  * @description A component to display an icon from the icon font.
+ * @aliases Glyph, Icon font, ~Symbol
  * @param {IconProps} props The component props.
  * @returns {React.ReactElement} The rendered Icon component.
  * @example

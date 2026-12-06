@@ -27,6 +27,7 @@ export interface LazyItemProps extends ComponentProps {
 /**
  * @component LazyItem
  * @description A component that lazy-loads its children when it scrolls into the viewport, with an optional animation.
+ * @aliases Lazy load, Lazy render, Reveal on scroll, ~Intersection observer
  * @param {LazyItemProps} props The component props.
  * @returns {React.ReactElement} The rendered LazyItem component.
  * @example

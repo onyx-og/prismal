@@ -26,6 +26,11 @@ export interface GraphProps {
     layout?: 'vertical' | 'horizontal';
 }
 
+/**
+ * @component Graph
+ * @description A chart of tabular data: line, area, bar and candlestick types.
+ * @aliases Chart, Line chart, Bar chart, Area chart, Candlestick chart, Plot
+ */
 export const Graph: FC<GraphProps> = (props) => {
     const { className, title } = props;
     const containerRef = useRef<HTMLDivElement>(null);

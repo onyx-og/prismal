@@ -43,6 +43,7 @@ export interface SheetAreaProps {
  *
  * The area becomes a positioned, inline-size query container, so its width
  * must come from its parent rather than from its content.
+ * @aliases Overlay root, Portal target, Modal container
  * @param {SheetAreaProps} props The component props.
  * @returns {React.ReactElement} The rendered SheetArea component.
  * @example

@@ -128,6 +128,7 @@ const StackItemContainer: FC<StackItemContainerProps> = (props) => {
 /**
  * @component Stack
  * @description A component that displays a stack of items that can be expanded on click.
+ * @aliases Card stack, Stacked cards, ~Expandable list
  * @param {StackProps} props The component props.
  * @returns {React.ReactElement} The rendered Stack component.
  * @example

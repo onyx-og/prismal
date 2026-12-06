@@ -41,6 +41,7 @@ export interface FormProps extends ComponentProps {
 /**
  * @component Form
  * @description A form component that manages form state, validation, and submission.
+ * @aliases Form provider, ~Form group
  * @param {FormProps} props The component props.
  * @returns {React.ReactElement} The rendered Form component.
  * @example

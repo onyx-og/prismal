@@ -18,6 +18,7 @@ export interface NodeInspectorProps<TNode extends CanvasNode = CanvasNode, TCtx 
  * `type="fieldset"` + `legend`), whose legend hosts the Edit button that opens `NodeEditor`.
  * Canvas renders this only while exactly one node is selected. The rows between Kind and Position
  * come from the node's own kind definition, so no kind is named here.
+ * @aliases Inspector, Properties panel
  */
 const NodeInspector = <TNode extends CanvasNode, TCtx>({
     node, registry, ctx, onEdit, className,

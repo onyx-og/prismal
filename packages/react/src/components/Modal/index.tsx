@@ -40,6 +40,7 @@ export interface ModalProps extends ComponentProps, BgConfig {
  * Modal is the centred form of {@link Sheet} -- it is kept as its own component
  * because `closeModal` and its dialog-only prop set are the established API, but
  * the behaviour (portal, backdrop, enter/exit animation, header) all lives in Sheet.
+ * @aliases Dialog, Popup, Overlay, ~Lightbox
  * @param {ModalProps} props The component props.
  * @returns {React.ReactElement} The rendered Modal component.
  * @example

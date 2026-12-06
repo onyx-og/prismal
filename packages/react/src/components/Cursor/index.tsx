@@ -20,6 +20,7 @@ export interface CursorProps extends ComponentProps {
 /**
  * @component Cursor
  * @description A custom cursor component that follows the mouse position within a parent container.
+ * @aliases Custom cursor, Pointer follower
  * @param {CursorProps} props The component props.
  * @returns {React.ReactElement} The rendered Cursor component.
  * @example

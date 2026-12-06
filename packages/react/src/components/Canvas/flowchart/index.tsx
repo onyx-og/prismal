@@ -21,6 +21,7 @@ export interface DiagramProps<TData = unknown>
  * `flowchartPreset` — the same preset `Canvas` falls back to when it isn't given one, so
  * `<Diagram>` and a bare `<Canvas>` render identically. Reach for `Canvas` directly only to swap the
  * registry, router or layout.
+ * @aliases Flowchart, Flow diagram, ~Process map
  * @example
  * <Diagram
  *   nodes={nodes}

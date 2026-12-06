@@ -27,6 +27,7 @@ export interface BreadcrumbItemProps extends ComponentProps {
 /**
  * @component BreadcrumbItem
  * @description Individual item within a Breadcrumb navigation path.
+ * @aliases Crumb, Breadcrumb link
  */
 export const BreadcrumbItem: FC<BreadcrumbItemProps> = (props) => {
     const {

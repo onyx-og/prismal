@@ -23,6 +23,7 @@ export interface ThemeRetintProps {
  * setThemeStyle: where that scopes a palette to a subtree in both schemes,
  * this scopes it to a *scheme* under the theme contract's own rules -- and
  * still never decides the scheme; the host's stamp does.
+ * @aliases Theme override, Palette override
  * @param {ThemeRetintProps} props The component props.
  * @returns {React.ReactElement} A style element carrying the retint.
  * @example

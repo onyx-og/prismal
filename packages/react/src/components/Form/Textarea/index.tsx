@@ -62,6 +62,7 @@ export interface TextareaProps extends Omit<InputProps, 'onBlur'>, AriaAttribute
  * @component Textarea
  * @description A multi-line text input component for forms, with optional header, footer, and legend sections.
  * Grows automatically to fit its content unless `autogrow` is set to false.
+ * @aliases Text area, Multiline input, Multiline text field, Composer
  * @param {TextareaProps} props The component props.
  * @param {ForwardedRef<InputRefType>} ref The forwarded ref to the textarea element.
  * @returns {React.ReactElement} The rendered Textarea component.

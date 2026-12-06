@@ -42,6 +42,7 @@ const SEPARATOR_MAP = {
 /**
  * @component Breadcrumb
  * @description A customizable and accessible breadcrumb navigation bar with robust formatting and dynamic options.
+ * @aliases Breadcrumbs, Crumbs, ~Path
  */
 export const Breadcrumb: FC<BreadcrumbProps> = (props) => {
     const {

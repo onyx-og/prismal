@@ -204,6 +204,12 @@ interface SliderRawProps extends ComponentProps {
 
 export type SliderProps = SliderProcProps | SliderRawProps;
 
+/**
+ * @component Slider
+ * @description Shows one slide at a time, with pagination, swipe, arrow keys and
+ * optional autoplay. For a range input, see Range.
+ * @aliases Carousel, Slideshow, Swiper, ~Gallery
+ */
 const Slider: FC<SliderProps> = ( props ) => {
     const {
         "data-id": dataId,
