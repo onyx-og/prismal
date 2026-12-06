@@ -1,19 +1,21 @@
 import {
     forwardRef, ForwardedRef, useImperativeHandle,
     useState, useMemo, useCallback, useRef,
-    useEffect, ReactNode, KeyboardEvent, CSSProperties
+    useEffect, useId, ReactNode, KeyboardEvent, CSSProperties,
+    AriaAttributes, InputHTMLAttributes
 } from 'react';
 import './index.scss';
 import { setAccentStyle } from 'utils/colors';
 import { Accepted, InputProps, InputRefType, InputType } from '../types';
-import { setBorderRadius } from 'utils/';
+import { setBorderRadius, pickAria } from 'utils/';
+import Icon from '../../Icon';
 import useReportedValue from '../useReportedValue';
 
 /**
  * @typedef {object} TextInputProps
  * @description Props for the TextInput component.
  */
-export interface TextInputProps<T extends InputType> extends InputProps {
+export interface TextInputProps<T extends InputType> extends InputProps, AriaAttributes {
     /** The type of the input element. */
     htmlType?: T;
     /** The accept attribute for file inputs. */
@@ -24,10 +26,31 @@ export interface TextInputProps<T extends InputType> extends InputProps {
     onChange?: (arg?: string | string[] | File | File[] | undefined) => void;
     /** The size of the input. */
     size?: 's' | 'm' | 'l';
-    /** Element to display after the input. */
+    /**
+     * Content shown inside the field after the text, such as a unit or a
+     * suffix. Vertically centred, and flush with the text.
+     */
     after?: ReactNode;
-    /** Element to display before the input. */
+    /**
+     * Content shown inside the field before the text, such as a prefix
+     * (`example.com/`) or an icon. Vertically centred, and flush with the text.
+     */
     before?: ReactNode;
+    /**
+     * The native `autocomplete` hint, so browsers and password managers know
+     * what the field holds: `username`, `current-password`,
+     * `new-password`, `one-time-code`, `email`...
+     */
+    autoComplete?: InputHTMLAttributes<HTMLInputElement>['autoComplete'];
+    /** The virtual keyboard to show on touch devices (`numeric` for codes). */
+    inputMode?: InputHTMLAttributes<HTMLInputElement>['inputMode'];
+    /** Focuses the field on mount. */
+    autoFocus?: boolean;
+    /**
+     * For `htmlType="password"`: shows a button that reveals and hides the
+     * password. Defaults to true.
+     */
+    revealable?: boolean;
     /** The visual style of the input. */
     type?: 'default' | 'primary';
     /** Placeholder text for the input. */
@@ -38,6 +61,7 @@ export interface TextInputProps<T extends InputType> extends InputProps {
 /**
  * @component TextInput
  * @description A versatile text input component with validation, custom styling, and support for various input types.
+ * @aliases Input, Text field, TextField, Password input, Email input
  * @param {TextInputProps<InputType>} props The component props.
  * @param {ForwardedRef<InputRefType>} ref The forwarded ref to the input element.
  * @returns {React.ReactElement} The rendered TextInput component.
@@ -65,8 +89,18 @@ const TextInput = forwardRef((props: TextInputProps<InputType>, ref: ForwardedRe
         accent, accentDark, accentLight,
         borderRadius,
         type = 'default', gridPlacement,
-        multiple = false
+        multiple = false,
+        readOnly = false, title,
+        autoComplete, inputMode, autoFocus,
+        revealable = true
     } = props;
+
+    // The label needs an id to point at; one is made when none is given.
+    const autoId = useId();
+    const inputId = id ?? autoId;
+
+    const isPassword = htmlType === 'password';
+    const [revealed, setRevealed] = useState(false);
 
     const inputRef = useRef<HTMLInputElement>(null);
 
@@ -228,15 +262,22 @@ const TextInput = forwardRef((props: TextInputProps<InputType>, ref: ForwardedRe
         style={style_}
     >
         {label ?
-            <label className='input-text-label' htmlFor={name}>{`${label}${labelSeparator}`}</label>
+            <label className='input-text-label' htmlFor={inputId}>{`${label}${labelSeparator}`}</label>
             : <></>
         }
         <div className={inputClass}>
-            {before}
+            {before != null && before !== false ? <span className='prismal-input-before'>{before}</span> : null}
             <input ref={inputRef}
+                {...pickAria(props)}
+                id={inputId}
                 name={name}
-                type={htmlType}
+                type={isPassword && revealed ? 'text' : htmlType}
                 disabled={disabled}
+                readOnly={readOnly}
+                title={title}
+                autoComplete={autoComplete}
+                inputMode={inputMode}
+                autoFocus={autoFocus}
                 onChange={onValueChange}
                 onKeyUp={onKeyUp}
                 onBlur={onBlur}
@@ -245,10 +286,21 @@ const TextInput = forwardRef((props: TextInputProps<InputType>, ref: ForwardedRe
                 defaultValue={value as string}
                 multiple={multiple}
                 required={required}
-                role='textbox'
                 aria-required={required}
+                aria-invalid={isInvalid_.length ? true : undefined}
             />
-            {after}
+            {isPassword && revealable ? <button type='button'
+                className='prismal-input-reveal'
+                aria-label={revealed ? 'Hide password' : 'Show password'}
+                aria-pressed={revealed}
+                aria-controls={inputId}
+                title={revealed ? 'Hide password' : 'Show password'}
+                disabled={disabled}
+                onClick={() => setRevealed(r => !r)}
+            >
+                <Icon name={revealed ? 'eye-slash' : 'eye'} />
+            </button> : null}
+            {after != null && after !== false ? <span className='prismal-input-after'>{after}</span> : null}
         </div>
         {renderedErrors.length ? <ul className='input-errors'>
             {renderedErrors}

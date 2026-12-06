@@ -11,6 +11,10 @@ $radius: vars.slot(--border-radius, --prismal-field-radius, vars.$radius-default
     gap: var(--prismal-space-4);
     display: flex;
     align-items: flex-start;
+    // When the container is taller than its content (a stretched grid or
+    // flex item, such as a composer row beside a Send button), the field sits
+    // in the middle of it rather than at the top.
+    justify-content: center;
     flex-direction: column;
     flex-wrap: wrap;
 

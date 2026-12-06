@@ -11,6 +11,9 @@ $radius: vars.slot(--border-radius, --prismal-field-radius, vars.$radius-default
     gap: var(--prismal-space-4);
     display: flex;
     align-items: flex-start;
+    // When the container is taller than its content (a stretched grid or
+    // flex item), the field sits in the middle of it rather than at the top.
+    justify-content: center;
     flex-direction: column;
     flex-wrap: wrap;
     &.inline {
@@ -44,6 +47,66 @@ $radius: vars.slot(--border-radius, --prismal-field-radius, vars.$radius-default
         display: flex;
         position: relative;
         border-radius: $radius;
+
+        // before/after content: full height of the field, its own content
+        // centred, spaced from the border like the text is, and flush with
+        // the text (the input drops its padding on that side).
+        > .prismal-input-before,
+        > .prismal-input-after {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--prismal-space-2);
+            flex: none;
+            color: var(--prismal-text-muted);
+            font-family: vars.$font-body;
+            white-space: nowrap;
+        }
+
+        > .prismal-input-before {
+            padding-left: var(--prismal-space-4);
+        }
+
+        > .prismal-input-after {
+            padding-right: var(--prismal-space-4);
+        }
+
+        > .prismal-input-before + input {
+            padding-left: 0;
+        }
+
+        > input:has(+ .prismal-input-after),
+        > input:has(+ .prismal-input-reveal) {
+            padding-right: 0;
+        }
+
+        // Password show/hide.
+        > .prismal-input-reveal {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex: none;
+            margin: 0;
+            padding: 0 var(--prismal-space-3, var(--prismal-space-2));
+            border: none;
+            border-radius: $radius;
+            background: transparent;
+            color: var(--prismal-text-muted);
+            font: inherit;
+            cursor: pointer;
+
+            &:hover:not(:disabled) {
+                color: var(--prismal-text);
+            }
+
+            &:focus-visible {
+                outline: 2px solid var(--color-primary);
+                outline-offset: -2px;
+            }
+
+            &:disabled {
+                cursor: not-allowed;
+            }
+        }
 
         &.prismal-input-default:has(> input) {
             background-color: var(--prismal-field-bg, transparent);
