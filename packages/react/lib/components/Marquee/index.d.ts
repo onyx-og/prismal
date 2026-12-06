@@ -29,6 +29,7 @@ export interface MarqueeProps extends ComponentProps {
 /**
  * @component Marquee
  * @description A component that creates a scrolling marquee effect for its children.
+ * @aliases Ticker, Crawl, Scrolling text, News ticker
  * @param {MarqueeProps} props The component props.
  * @param {ForwardedRef<MarqueeRef>} ref The forwarded ref to control the marquee.
  * @returns {React.ReactElement} The rendered Marquee component.

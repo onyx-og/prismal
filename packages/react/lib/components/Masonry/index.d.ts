@@ -51,6 +51,7 @@ type MasonryProps = (MasonryProcProps | MasonryRawProps) & BaseMasonryProps;
 /**
  * @component Masonry
  * @description A component for creating a masonry grid layout.
+ * @aliases Masonry grid, Waterfall layout, Pinterest layout
  * @param {MasonryProps} props The component props.
  * @returns {React.ReactElement} The rendered Masonry component.
  * @example

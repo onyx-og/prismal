@@ -22,6 +22,7 @@ export interface SchematicProps<TData = unknown> extends Omit<CanvasProps<Schema
  * `schematicPreset`, with a netlist in place of a connector list.
  *
  * Feed its output to `solveBreadboard` to turn a netlist into physical breadboard holes.
+ * @aliases Circuit diagram, Wiring diagram, Circuit editor
  * @example
  * <Schematic
  *   nodes={components}

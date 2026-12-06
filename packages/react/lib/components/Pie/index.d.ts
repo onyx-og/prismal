@@ -24,6 +24,7 @@ export interface PieChartProps extends ComponentProps {
 /**
  * @component Pie
  * @description A component to render a pie chart from a data array.
+ * @aliases Pie chart, Donut chart, ~Chart
  * @param {PieChartProps} props The component props.
  * @returns {React.ReactElement} The rendered Pie chart SVG.
  * @example

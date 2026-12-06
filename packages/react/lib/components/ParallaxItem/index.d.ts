@@ -13,6 +13,7 @@ export interface ParallaxItemProps extends ComponentProps {
 /**
  * @component ParallaxItem
  * @description A component that creates a parallax scrolling effect on its children.
+ * @aliases Parallax, Parallax scroll
  * @param {ParallaxItemProps} props The component props.
  * @returns {React.ReactElement} The rendered ParallaxItem component.
  * @example

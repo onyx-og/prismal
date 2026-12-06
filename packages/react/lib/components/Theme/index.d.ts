@@ -36,6 +36,7 @@ export interface ThemeProps extends AccentConfig {
  * system preference) keeps that role, exactly per the theme contract.
  *
  * Mount once at the app root for a brand:
+ * @aliases ThemeProvider, Theme provider, ~Color mode
  * @example
  * <Theme accent="#6200EE" themeDark={{ surface: '#12141c' }} />
  *

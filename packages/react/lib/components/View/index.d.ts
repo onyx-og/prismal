@@ -43,6 +43,7 @@ export interface ViewProps extends ComponentProps {
  * matrix; items hook to a spreadsheet address and extend toward the bottom-right.
  * Items may claim overlapping areas — ordering is DOM order by default, or explicit
  * via each item's `layer` prop — so a View works as a layered canvas, not only a tiling.
+ * @aliases Grid, Grid layout, CSS grid
  * @param {ViewProps} props The component props.
  * @returns {React.ReactElement} The rendered View component.
  * @example

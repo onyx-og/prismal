@@ -22,6 +22,7 @@ export interface SearchBarProps extends ComponentProps {
 /**
  * @component SearchBar
  * @description A search input component with a search button.
+ * @aliases Search input, Search field, Search box
  * @param {SearchBarProps} props The component props.
  * @returns {React.ReactElement} The rendered SearchBar component.
  * @example

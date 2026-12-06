@@ -71,5 +71,11 @@ interface SliderRawProps extends ComponentProps {
     canAdvance?: (fromIndex: number, toIndex: number) => boolean;
 }
 export type SliderProps = SliderProcProps | SliderRawProps;
+/**
+ * @component Slider
+ * @description Shows one slide at a time, with pagination, swipe, arrow keys and
+ * optional autoplay. For a range input, see Range.
+ * @aliases Carousel, Slideshow, Swiper, ~Gallery
+ */
 declare const Slider: FC<SliderProps>;
 export default Slider;

@@ -17,6 +17,7 @@ export interface ButtonGroupProps extends ComponentProps {
 /**
  * @component ButtonGroup
  * @description A component to group multiple Button components together, with a shared style and orientation.
+ * @aliases Button bar, Button set, ~Segmented control, ~Toggle group
  * @param {ButtonGroupProps} props The component props.
  * @returns {React.ReactElement} The rendered ButtonGroup component.
  * @example

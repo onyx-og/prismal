@@ -21,5 +21,10 @@ export interface GraphProps {
     colors?: string[];
     layout?: 'vertical' | 'horizontal';
 }
+/**
+ * @component Graph
+ * @description A chart of tabular data: line, area, bar and candlestick types.
+ * @aliases Chart, Line chart, Bar chart, Area chart, Candlestick chart, Plot
+ */
 export declare const Graph: FC<GraphProps>;
 export { GraphType } from './types';

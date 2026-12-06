@@ -80,6 +80,7 @@ export interface CanvasProps<TNode extends CanvasNode = FlowchartNode<any>, TCtx
  * ports and edges — so the same engine drives a flowchart (`Diagram`) and a circuit schematic
  * (`Schematic`). Left unconfigured it uses `flowchartPreset`. Fully controlled: Canvas proposes
  * changes through `onNodesChange`/`onConnectorsChange` rather than owning state itself.
+ * @aliases Node editor, Node graph, Graph editor, Flow editor, ~Whiteboard
  * @example
  * <Canvas
  *   nodes={nodes}

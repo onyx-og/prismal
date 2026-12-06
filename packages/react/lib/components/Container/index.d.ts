@@ -41,6 +41,7 @@ export interface ContainerProps extends ComponentProps {
 /**
  * @component Container
  * @description A flexible container component with responsive properties for layout and visibility.
+ * @aliases Box, Responsive container, ~Flex, ~Grid item
  * @param {ContainerProps} props The component props.
  * @returns {React.ReactElement} The rendered Container component.
  * @example

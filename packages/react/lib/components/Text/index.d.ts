@@ -39,6 +39,7 @@ export type TextProps = (HeadingTextProps | BodyTextProps) & {
 /**
  * @component Text
  * @description A component for rendering text elements like headings and body text with responsive sizing.
+ * @aliases Typography, Heading, Title, Paragraph
  * @param {TextProps} props The component props.
  * @returns {React.ReactElement | null} The rendered text element.
  * @example

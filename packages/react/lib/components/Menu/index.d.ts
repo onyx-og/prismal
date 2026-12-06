@@ -40,6 +40,13 @@ export interface MenuProps extends ComponentProps {
      */
     mode?: 'horizontal' | 'vertical';
 }
+/**
+ * @component Menu
+ * @description A list of navigation items: a horizontal bar that folds into a sidebar
+ * when it runs out of room, or a vertical list (the default inside a Sidebar)
+ * with inline collapsible submenus.
+ * @aliases Navigation, Nav, Navigation menu, Navbar menu, Side nav, ~Menubar
+ */
 declare const Menu: React.FC<MenuProps>;
 export { MenuItem, MenuContext, useMenuContext };
 export type { MenuItemProps };

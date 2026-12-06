@@ -24,6 +24,7 @@ export interface DateInputProps extends InputProps {
 /**
  * @component DateInput
  * @description A date input component for forms, with min/max bounds and validation.
+ * @aliases Date picker, Datepicker, Calendar input, Date field
  * @param {DateInputProps} props The component props.
  * @param {ForwardedRef<InputRefType>} ref The forwarded ref to the input element.
  * @returns {React.ReactElement} The rendered DateInput component.

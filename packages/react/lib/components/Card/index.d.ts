@@ -31,6 +31,7 @@ export interface CardProps extends ComponentProps, BgConfig {
 /**
  * @component Card
  * @description A flexible content container with optional header, footer, and body sections.
+ * @aliases Paper, Panel, Tile, Surface, ~Box
  * @param {CardProps} props The component props.
  * @returns {React.ReactElement} The rendered Card component.
  * @example

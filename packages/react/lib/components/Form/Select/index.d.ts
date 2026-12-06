@@ -41,6 +41,7 @@ export interface SelectProps extends Omit<InputProps, 'value'> {
 /**
  * @component Select
  * @description A select input component for forms with single or multiple selection.
+ * @aliases Picker, Dropdown select, Listbox, Multiselect, ~Combobox, ~Autocomplete
  * @param {SelectProps} props The component props.
  * @param {ForwardedRef<InputRefType>} ref The forwarded ref to the select element.
  * @returns {React.ReactElement} The rendered Select component.

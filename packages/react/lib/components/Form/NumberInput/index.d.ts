@@ -24,6 +24,7 @@ export interface NumberInputProps extends InputProps {
 /**
  * @component NumberInput
  * @description A number input component for forms with validation and custom styling.
+ * @aliases Numeric input, Number field, ~Spin button, ~Stepper input
  * @param {NumberInputProps} props The component props.
  * @param {ForwardedRef<InputRefType>} ref The forwarded ref to the input element.
  * @returns {React.ReactElement} The rendered NumberInput component.

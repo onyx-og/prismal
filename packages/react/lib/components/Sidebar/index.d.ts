@@ -37,7 +37,10 @@ export interface SidebarProps extends ComponentProps, BgConfig {
      * this through the sheet context, so Menu items switch to icon-only.
      */
     collapsed?: boolean;
-    /** Shows the built-in collapse/expand toggle. */
+    /**
+     * Shows the built-in collapse/expand toggle. Not shown when `handle` is
+     * set: the handle does the same job.
+     */
     collapsible?: boolean;
     /** Callback invoked by the toggle, the handle and the edge drag. */
     toggleCollapsed?: () => void;
@@ -51,7 +54,8 @@ export interface SidebarProps extends ComponentProps, BgConfig {
     dragThreshold?: number;
     /**
      * The handle on the panel's inner edge. `false`/omitted for none, `true`
-     * for the default chevron button, or an element to use as-is.
+     * for the default chevron button, or an element to use as-is. Replaces
+     * the `collapsible` toggle.
      */
     handle?: boolean | JSX.Element;
 }
@@ -63,6 +67,7 @@ export interface SidebarProps extends ComponentProps, BgConfig {
  * Sidebar is the edge-attached form of {@link Sheet} -- kept as its own component
  * because `closeSidebar`/`width`/`collapsedWidth` are the established API, but the
  * behaviour all lives in Sheet.
+ * @aliases Drawer, Navigation drawer, Side nav, Side panel, Rail, Offcanvas
  * @param {SidebarProps} props The component props.
  * @returns {React.ReactElement} The rendered Sidebar component.
  * @example

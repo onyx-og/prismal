@@ -41,6 +41,7 @@ export interface ChipProps extends ComponentProps, AriaAttributes {
  * @description A compact label. Static by default; with `onClick` it becomes
  * a button, and with `selected`/`defaultSelected`/`onSelectedChange` a
  * toggle (a filter chip).
+ * @aliases Tag, Pill, Token, Filter chip, Toggle chip, ~Badge, ~Label
  * @param {ChipProps} props The component props.
  * @returns {React.ReactElement} The rendered Chip component.
  * @example

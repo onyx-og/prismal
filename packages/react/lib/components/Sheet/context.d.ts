@@ -14,6 +14,12 @@ export interface SheetContextValue {
     collapsed: boolean;
     /** Which edge the Sheet is attached to. */
     side: SheetSide;
+    /**
+     * Expands a collapsed Sheet, when it can be (it has `toggleCollapsed`).
+     * Undefined while expanded, or when nothing would handle it. A collapsed
+     * rail's Menu item with a submenu uses it to open the submenu inline.
+     */
+    expand?: () => void;
 }
 export declare const SheetContext: import("react").Context<SheetContextValue>;
 /**

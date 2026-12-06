@@ -27,6 +27,7 @@ export interface ToggleProps extends InputProps {
 /**
  * @component Toggle
  * @description A checkbox or switch input component for forms.
+ * @aliases Switch, Checkbox, Check box
  * @credits Inspired by Aaron Iker switch/checkbox.
  * @param {ToggleProps} props The component props.
  * @param {ForwardedRef<InputRefType>} ref The forwarded ref to the input element.

@@ -38,6 +38,7 @@ export interface DateInputComboProps extends Omit<InputProps, "value" | "onChang
 /**
  * @component DateInputCombo
  * @description A pair of date inputs for forms, used to select a date interval (a "from" and "to" date).
+ * @aliases Date range picker, Date range input, Range picker
  * @param {DateInputComboProps} props The component props.
  * @param {ForwardedRef<InputRefType>} ref The forwarded ref to the combo.
  * @returns {React.ReactElement} The rendered DateInputCombo component.

@@ -115,6 +115,7 @@ export type TabRef = {
 /**
  * @component Tabs
  * @description A component for displaying content in a tabbed interface.
+ * @aliases Tab bar, Tabset, Tab panel, ~Segmented control
  * @param {TabsProps} props The component props.
  * @param {React.Ref<TabRef | undefined>} ref The forwarded ref.
  * @returns {React.ReactElement} The rendered Tabs component.

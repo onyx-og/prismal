@@ -28,6 +28,7 @@ export interface GalleryProps<T extends GalleryItem = GalleryItem> extends Compo
  * @component Gallery
  * @description A masonry gallery with infinite-scroll loading, randomized tile ratios for items that
  * don't specify their own, and an optional per-item legend.
+ * @aliases Image gallery, Photo grid, ~Lightbox, ~Masonry
  * @param {GalleryProps} props The component props.
  * @returns {React.ReactElement} The rendered Gallery component.
  * @example

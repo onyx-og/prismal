@@ -58,7 +58,10 @@ export interface SheetProps extends ComponentProps, BgConfig {
      * context, so Menu items switch to icon-only rendering. Ignored for `center`.
      */
     collapsed?: boolean;
-    /** Shows the built-in collapse/expand toggle. */
+    /**
+     * Shows the built-in collapse/expand toggle. Not shown when `handle` is
+     * set: the handle does the same job.
+     */
     collapsible?: boolean;
     /** Callback invoked by the toggle, the handle and the edge drag. */
     toggleCollapsed?: () => void;
@@ -90,6 +93,7 @@ export interface SheetProps extends ComponentProps, BgConfig {
  * Every edge form supports an expanded and a collapsed state, and can be either an
  * overlay or a static part of the layout. The current state is published on an
  * internal context so nested content adapts without the consumer wiring anything up.
+ * @aliases Drawer, Bottom sheet, Side sheet, Offcanvas, ~Dialog, ~Panel
  * @param {SheetProps} props The component props.
  * @returns {React.ReactElement} The rendered Sheet component.
  * @example

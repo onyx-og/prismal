@@ -27,6 +27,7 @@ export interface BreadcrumbProps extends ComponentProps {
 /**
  * @component Breadcrumb
  * @description A customizable and accessible breadcrumb navigation bar with robust formatting and dynamic options.
+ * @aliases Breadcrumbs, Crumbs, ~Path
  */
 export declare const Breadcrumb: FC<BreadcrumbProps>;
 export { BreadcrumbItem };

@@ -49,6 +49,7 @@ export interface MenuItemProps {
  *
  * In vertical/sidebar menus (when not collapsed), an item with children renders
  * as an inline collapsible accordion section with an expandable chevron.
+ * @aliases Nav item, Menu entry, ~List item
  * @param {MenuItemProps} props The component props.
  * @returns {React.ReactElement} The rendered MenuItem component.
  * @example

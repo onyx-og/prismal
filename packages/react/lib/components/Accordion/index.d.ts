@@ -20,6 +20,7 @@ export interface AccordionProps extends ComponentProps {
 /**
  * @component Accordion
  * @description A collapsible content panel component.
+ * @aliases Collapse, Collapsible, Expander, Disclosure, Details
  * @param {AccordionProps} props The component props.
  * @returns {React.ReactElement} The rendered Accordion component.
  * @example

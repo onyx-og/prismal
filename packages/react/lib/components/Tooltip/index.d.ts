@@ -14,6 +14,7 @@ export interface TooltipProps extends ComponentProps {
 /**
  * @component Tooltip
  * @description A component that displays a tooltip on hover, built on top of the Dropdown component.
+ * @aliases Hint, Tip, ~Popover
  * @param {TooltipProps} props The component props.
  * @returns {React.ReactElement} The rendered Tooltip component.
  * @example
