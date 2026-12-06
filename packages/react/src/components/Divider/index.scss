@@ -1,0 +1,60 @@
+@use '../../styles/vars';
+
+// Theme slots: --prismal-divider-color, -thickness.
+.prismal-divider {
+    --_divider-line: var(--prismal-divider-thickness, var(--prismal-border-width, 1px)) solid var(--prismal-divider-color, var(--prismal-border));
+    display: flex;
+    align-items: center;
+    gap: var(--prismal-space-3);
+    color: var(--prismal-text-muted);
+    font-family: vars.$font-body;
+    font-size: var(--prismal-font-size-sm);
+    flex: none;
+
+    // The line is drawn by the pseudo-elements, either side of the label (or
+    // one of them alone when there is none), so it stops short of the text.
+    &::before,
+    &::after {
+        content: '';
+        flex: 1;
+    }
+
+    &.is-horizontal {
+        width: 100%;
+
+        &::before,
+        &::after {
+            border-top: var(--_divider-line);
+        }
+
+        &:not(.has-label)::after { display: none; }
+        &.label-start::before { flex: 0 0 var(--prismal-space-4); }
+        &.label-end::after { flex: 0 0 var(--prismal-space-4); }
+    }
+
+    &.is-vertical {
+        flex-direction: column;
+        align-self: stretch;
+        min-height: 1em;
+
+        &::before,
+        &::after {
+            border-left: var(--_divider-line);
+        }
+
+        &:not(.has-label)::after { display: none; }
+        &.label-start::before { flex: 0 0 var(--prismal-space-2); }
+        &.label-end::after { flex: 0 0 var(--prismal-space-2); }
+    }
+
+    .prismal-divider-label {
+        flex: none;
+        white-space: nowrap;
+    }
+
+    $spacings: (none: 0, xs: var(--prismal-space-1), sm: var(--prismal-space-2), md: var(--prismal-space-4), lg: var(--prismal-space-6), xl: var(--prismal-space-7));
+    @each $name, $space in $spacings {
+        &.is-horizontal.spacing-#{$name} { margin-block: $space; }
+        &.is-vertical.spacing-#{$name} { margin-inline: $space; }
+    }
+}

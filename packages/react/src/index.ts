@@ -19,6 +19,9 @@ import Range from "./components/Form/Range";
 import DateInput from "./components/Form/DateInput";
 import DateInputCombo, { DateRange } from "./components/Form/DateInputCombo";
 import Textarea, { TextareaProps } from "./components/Form/Textarea";
+import Divider, { DividerProps } from "./components/Divider";
+import Steps, { StepsProps, StepItem } from "./components/Steps";
+import FloatingActionMenu, { FloatingActionMenuProps, FloatingAction } from "./components/FloatingActionMenu";
 import Marquee from "./components/Marquee";
 import Dropdown from "./components/Dropdown";
 import Tooltip from "./components/Tooltip";
@@ -173,6 +176,8 @@ export type { MenuProps, MenuItemProps };
 export { LazyItem, ParallaxItem };
 export { Chip };
 export type { ChipProps };
+export { Divider, Steps, FloatingActionMenu };
+export type { DividerProps, StepsProps, StepItem, FloatingActionMenuProps, FloatingAction };
 export { Breadcrumb, BreadcrumbItem };
 export type { BreadcrumbProps, BreadcrumbItemProps, BreadcrumbItemConfig };
 

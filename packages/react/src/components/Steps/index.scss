@@ -1,0 +1,194 @@
+@use '../../styles/vars';
+
+// Theme slots: --prismal-steps-gap, -bar-thickness, -marker-size.
+.prismal-steps {
+    display: grid;
+    gap: var(--prismal-steps-gap, var(--prismal-space-2));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: vars.$font-body;
+    font-size: var(--prismal-font-size-sm);
+    color: var(--prismal-text);
+
+    &.is-horizontal {
+        grid-template-columns: repeat(var(--prismal-steps-count), minmax(0, 1fr));
+    }
+
+    &.is-vertical {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .prismal-steps-item,
+    .prismal-steps-button {
+        display: grid;
+        gap: var(--prismal-space-2);
+        align-content: start;
+        min-width: 0;
+    }
+
+    .prismal-steps-button {
+        appearance: none;
+        margin: 0;
+        padding: 0;
+        border: none;
+        background: none;
+        color: inherit;
+        font: inherit;
+        text-align: inherit;
+        cursor: pointer;
+        border-radius: var(--prismal-radius-sm, 4px);
+
+        &:hover .prismal-steps-label {
+            text-decoration: underline;
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--color-primary);
+            outline-offset: 2px;
+        }
+    }
+
+    .prismal-steps-text {
+        display: grid;
+        gap: 0.125rem;
+        min-width: 0;
+    }
+
+    .prismal-steps-label {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .prismal-steps-description {
+        color: var(--prismal-text-muted);
+        font-size: var(--prismal-font-size-xs);
+    }
+
+    .prismal-steps-sr {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    &.hide-labels .prismal-steps-text {
+        @extend .prismal-steps-sr;
+    }
+
+    .is-todo {
+        color: var(--prismal-text-muted);
+    }
+
+    .is-current .prismal-steps-label {
+        font-weight: var(--prismal-font-weight-semibold);
+    }
+
+    // --- bar: one segment per step ----------------------------------------
+    &.type-bar {
+        .prismal-steps-marker {
+            display: block;
+            height: var(--prismal-steps-bar-thickness, 0.25rem);
+            border-radius: 999px;
+            background: rgba(var(--color-primary-light_), 0.35);
+        }
+
+        .is-done .prismal-steps-marker,
+        .is-current .prismal-steps-marker {
+            background: var(--color-primary);
+        }
+
+        &.is-vertical {
+            .prismal-steps-item,
+            .prismal-steps-button {
+                grid-template-columns: var(--prismal-steps-bar-thickness, 0.25rem) minmax(0, 1fr);
+                gap: var(--prismal-space-3);
+            }
+
+            .prismal-steps-marker {
+                height: auto;
+                min-height: 1.5rem;
+            }
+        }
+    }
+
+    // --- numbered: markers joined by a line -------------------------------
+    &.type-numbered {
+        --_marker: var(--prismal-steps-marker-size, 1.75rem);
+
+        .prismal-steps-marker {
+            position: relative;
+            display: inline-grid;
+            place-items: center;
+            width: var(--_marker);
+            height: var(--_marker);
+            border-radius: 50%;
+            border: 2px solid rgba(var(--color-primary-light_), 0.5);
+            background: var(--prismal-surface);
+            color: var(--prismal-text-muted);
+            font-size: var(--prismal-font-size-xs);
+            font-weight: var(--prismal-font-weight-semibold);
+            line-height: 1;
+            z-index: 1;
+        }
+
+        .is-current .prismal-steps-marker {
+            border-color: var(--color-primary);
+            color: var(--color-primary);
+        }
+
+        .is-done .prismal-steps-marker {
+            border-color: var(--color-primary);
+            background: var(--color-primary);
+            color: #fff;
+        }
+
+        // The connecting line, drawn from each step toward the next.
+        .prismal-steps-item {
+            position: relative;
+        }
+
+        &.is-horizontal .prismal-steps-item:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            top: calc(var(--_marker) / 2 - 1px);
+            left: calc(var(--_marker) + var(--prismal-space-1));
+            right: calc(var(--prismal-space-1) - var(--prismal-steps-gap, var(--prismal-space-2)));
+            border-top: 2px solid rgba(var(--color-primary-light_), 0.5);
+        }
+
+        &.is-horizontal .prismal-steps-item.is-done:not(:last-child)::after {
+            border-top-color: var(--color-primary);
+        }
+
+        &.is-vertical {
+            .prismal-steps-item,
+            .prismal-steps-button {
+                grid-template-columns: var(--_marker) minmax(0, 1fr);
+                gap: var(--prismal-space-3);
+                align-items: center;
+            }
+
+            .prismal-steps-item:not(:last-child) {
+                padding-bottom: var(--prismal-space-4);
+            }
+
+            .prismal-steps-item:not(:last-child)::after {
+                content: '';
+                position: absolute;
+                left: calc(var(--_marker) / 2 - 1px);
+                top: var(--_marker);
+                bottom: 0;
+                border-left: 2px solid rgba(var(--color-primary-light_), 0.5);
+            }
+
+            .prismal-steps-item.is-done:not(:last-child)::after {
+                border-left-color: var(--color-primary);
+            }
+        }
+    }
+}
