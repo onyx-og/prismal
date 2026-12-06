@@ -1,6 +1,7 @@
 import {themes as prismThemes} from 'prism-react-renderer';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
+import { OptionDefaults } from 'typedoc';
 const path = require('path');
 
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
@@ -39,6 +40,9 @@ const config: Config = {
         entryPoints: ['../react/src/index.ts'],
         tsconfig: '../react/tsconfig.json',
         out: 'docs/react',
+        // Prismal's own JSDoc tags. @aliases lists the names other systems
+        // use for a component (see scripts/generate-components-catalog.js).
+        blockTags: [...OptionDefaults.blockTags, '@component', '@description', '@aliases', '@credits', '@property'],
       },
     ],
     // [
@@ -97,9 +101,21 @@ const config: Config = {
     ],
   ],
 
-  // themes: [
-  //   '@prismal/docs-theme'
-  // ],
+  themes: [
+    // '@prismal/docs-theme',
+    // Offline search. It indexes page text, which includes each component's
+    // "Also known as" line, so a search for "Snackbar" finds Alert.
+    [
+      '@easyops-cn/docusaurus-search-local',
+      {
+        hashed: true,
+        indexBlog: false,
+        docsRouteBasePath: '/docs',
+        highlightSearchTermsOnTargetPage: true,
+        explicitSearchResultPath: true,
+      },
+    ],
+  ],
 
   themeConfig: {
     colorMode: {

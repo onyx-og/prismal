@@ -1,0 +1,8 @@
+.aka {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    margin-top: -0.5rem;
+    color: var(--ifm-color-emphasis-700);
+    font-size: 0.9rem;
+}

@@ -1,0 +1,1431 @@
+{
+  "package": "@prismal/react",
+  "description": "Prismal components with the names other design systems use for them. An alias marked comparable is similar, not equal.",
+  "components": [
+    {
+      "name": "Accordion",
+      "description": "A collapsible content panel component.",
+      "aliases": [
+        {
+          "name": "Collapse",
+          "comparable": false
+        },
+        {
+          "name": "Collapsible",
+          "comparable": false
+        },
+        {
+          "name": "Expander",
+          "comparable": false
+        },
+        {
+          "name": "Disclosure",
+          "comparable": false
+        },
+        {
+          "name": "Details",
+          "comparable": false
+        }
+      ],
+      "source": "packages/react/src/components/Accordion/index.tsx",
+      "api": "https://onyx-og.github.io/prismal/docs/react/variables/Accordion",
+      "import": "import { Accordion } from '@prismal/react';"
+    },
+    {
+      "name": "ActionBar",
+      "description": "A flexible bar for actions and navigation, divided into left, center, and right sections.",
+      "aliases": [
+        {
+          "name": "Toolbar",
+          "comparable": false
+        },
+        {
+          "name": "AppBar",
+          "comparable": false
+        },
+        {
+          "name": "Top bar",
+          "comparable": false
+        },
+        {
+          "name": "Navbar",
+          "comparable": false
+        },
+        {
+          "name": "Header",
+          "comparable": true
+        }
+      ],
+      "source": "packages/react/src/components/ActionBar/index.tsx",
+      "docs": "https://onyx-og.github.io/prismal/docs/components/actionbar",
+      "api": "https://onyx-og.github.io/prismal/docs/react/variables/ActionBar",
+      "import": "import { ActionBar } from '@prismal/react';"
+    },
+    {
+      "name": "Alert",
+      "description": "A component to display alert messages.",
+      "aliases": [
+        {
+          "name": "Toast",
+          "comparable": false
+        },
+        {
+          "name": "Snackbar",
+          "comparable": false
+        },
+        {
+          "name": "Notification",
+          "comparable": false
+        },
+        {
+          "name": "Callout",
+          "comparable": false
+        },
+        {
+          "name": "Banner",
+          "comparable": true
+        },
+        {
+          "name": "Message",
+          "comparable": true
+        }
+      ],
+      "source": "packages/react/src/components/Alert/index.tsx",
+      "api": "https://onyx-og.github.io/prismal/docs/react/variables/Alert",
+      "import": "import { Alert } from '@prismal/react';"
+    },
+    {
+      "name": "BreadboardTable",
+      "description": "Renders a solved `BreadboardLayout` as the table people actually build from: one row per breadboard row, the two five-hole banks either side of the centre trough, and the bus strips at the outer edges. Each hole carries its component-pin token, tinted by the part's colour. Deliberately a plain table rather than the `Table` component — that one is a sortable data grid, and none of what it offers applies to a fixed physical grid.",
+      "aliases": [
+        {
+          "name": "Breadboard layout",
+          "comparable": false
+        },
+        {
+          "name": "Wiring table",
+          "comparable": false
+        }
+      ],
+      "source": "packages/react/src/components/Canvas/schematic/breadboard/BreadboardTable.tsx",
+      "api": "https://onyx-og.github.io/prismal/docs/react/variables/BreadboardTable",
+      "import": "import { BreadboardTable } from '@prismal/react';"
+    },
+    {
+      "name": "Breadcrumb",
+      "description": "A customizable and accessible breadcrumb navigation bar with robust formatting and dynamic options.",
+      "aliases": [
+        {
+          "name": "Breadcrumbs",
+          "comparable": false
+        },
+        {
+          "name": "Crumbs",
+          "comparable": false
+        },
+        {
+          "name": "Path",
+          "comparable": true
+        }
+      ],
+      "source": "packages/react/src/components/Breadcrumb/index.tsx",
+      "api": "https://onyx-og.github.io/prismal/docs/react/variables/Breadcrumb",
+      "import": "import { Breadcrumb } from '@prismal/react';"
+    },
+    {
+      "name": "BreadcrumbItem",
+      "description": "Individual item within a Breadcrumb navigation path.",
+      "aliases": [
+        {
+          "name": "Crumb",
+          "comparable": false
+        },
+        {
+          "name": "Breadcrumb link",
+          "comparable": false
+        }
+      ],
+      "source": "packages/react/src/components/Breadcrumb/BreadcrumbItem.tsx",
+      "api": "https://onyx-og.github.io/prismal/docs/react/variables/BreadcrumbItem",
+      "import": "import { BreadcrumbItem } from '@prismal/react';"
+    },
+    {
+      "name": "Button",
+      "description": "A customizable button component with different styles, shapes, and an optional icon.",
+      "aliases": [
+        {
+          "name": "Btn",
+          "comparable": false
+        },
+        {
+          "name": "IconButton",
+          "comparable": false
+        },
+        {
+          "name": "Icon button",
+          "comparable": false
+        },
+        {
+          "name": "Link button",
+          "comparable": true
+        }
+      ],
+      "source": "packages/react/src/components/Button/index.tsx",
+      "docs": "https://onyx-og.github.io/prismal/docs/components/button",
+      "api": "https://onyx-og.github.io/prismal/docs/react/variables/Button",
+      "import": "import { Button } from '@prismal/react';"
+    },
+    {
+      "name": "ButtonGroup",
+      "description": "A component to group multiple Button components together, with a shared style and orientation.",
+      "aliases": [
+        {
+          "name": "Button bar",
+          "comparable": false
+        },
+        {
+          "name": "Button set",
+          "comparable": false
+        },
+        {
+          "name": "Segmented control",
+          "comparable": true
+        },
+        {
+          "name": "Toggle group",
+          "comparable": true
+        }
+      ],
+      "source": "packages/react/src/components/ButtonGroup/index.tsx",
+      "docs": "https://onyx-og.github.io/prismal/docs/components/buttonGroup",
+      "api": "https://onyx-og.github.io/prismal/docs/react/variables/ButtonGroup",
+      "import": "import { ButtonGroup } from '@prismal/react';"
+    },
+    {
+      "name": "Canvas",
+      "description": "A node-graph canvas: draggable, selectable nodes connected by Connectors, rendered as a single SVG. What a node *is* comes from a `CanvasPreset` — Canvas itself knows only positions, ports and edges — so the same engine drives a flowchart (`Diagram`) and a circuit schematic (`Schematic`). Left unconfigured it uses `flowchartPreset`. Fully controlled: Canvas proposes changes through `onNodesChange`/`onConnectorsChange` rather than owning state itself.",
+      "aliases": [
+        {
+          "name": "Node editor",
+          "comparable": false
+        },
+        {
+          "name": "Node graph",
+          "comparable": false
+        },
+        {
+          "name": "Graph editor",
+          "comparable": false
+        },
+        {
+          "name": "Flow editor",
+          "comparable": false
+        },
+        {
+          "name": "Whiteboard",
+          "comparable": true
+        }
+      ],
+      "source": "packages/react/src/components/Canvas/index.tsx",
+      "api": "https://onyx-og.github.io/prismal/docs/react/functions/Canvas",
+      "import": "import { Canvas } from '@prismal/react';"
+    },
+    {
+      "name": "Card",
+      "description": "A flexible content container with optional header, footer, and body sections.",
+      "aliases": [
+        {
+          "name": "Paper",
+          "comparable": false
+        },
+        {
+          "name": "Panel",
+          "comparable": false
+        },
+        {
+          "name": "Tile",
+          "comparable": false
+        },
+        {
+          "name": "Surface",
+          "comparable": false
+        },
+        {
+          "name": "Box",
+          "comparable": true
+        }
+      ],
+      "source": "packages/react/src/components/Card/index.tsx",
+      "docs": "https://onyx-og.github.io/prismal/docs/components/card",
+      "api": "https://onyx-og.github.io/prismal/docs/react/variables/Card",
+      "import": "import { Card } from '@prismal/react';"
+    },
+    {
+      "name": "Chip",
+      "description": "A compact label. Static by default; with `onClick` it becomes a button, and with `selected`/`defaultSelected`/`onSelectedChange` a toggle (a filter chip).",
+      "aliases": [
+        {
+          "name": "Tag",
+          "comparable": false
+        },
+        {
+          "name": "Pill",
+          "comparable": false
+        },
+        {
+          "name": "Token",
+          "comparable": false
+        },
+        {
+          "name": "Filter chip",
+          "comparable": false
+        },
+        {
+          "name": "Toggle chip",
+          "comparable": false
+        },
+        {
+          "name": "Badge",
+          "comparable": true
+        },
+        {
+          "name": "Label",
+          "comparable": true
+        }
+      ],
+      "source": "packages/react/src/components/Chip/index.tsx",
+      "docs": "https://onyx-og.github.io/prismal/docs/components/chip",
+      "api": "https://onyx-og.github.io/prismal/docs/react/variables/Chip",
+      "import": "import { Chip } from '@prismal/react';"
+    },
+    {
+      "name": "Container",
+      "description": "A flexible container component with responsive properties for layout and visibility.",
+      "aliases": [
+        {
+          "name": "Box",
+          "comparable": false
+        },
+        {
+          "name": "Responsive container",
+          "comparable": false
+        },
+        {
+          "name": "Flex",
+          "comparable": true
+        },
+        {
+          "name": "Grid item",
+          "comparable": true
+        }
+      ],
+      "source": "packages/react/src/components/Container/index.tsx",
+      "api": "https://onyx-og.github.io/prismal/docs/react/variables/Container",
+      "import": "import { Container } from '@prismal/react';"
+    },
+    {
+      "name": "DateInput",
+      "description": "A date input component for forms, with min/max bounds and validation.",
+      "aliases": [
+        {
+          "name": "Date picker",
+          "comparable": false
+        },
+        {
+          "name": "Datepicker",
+          "comparable": false
+        },
+        {
+          "name": "Calendar input",
+          "comparable": false
+        },
+        {
+          "name": "Date field",
+          "comparable": false
+        }
+      ],
+      "source": "packages/react/src/components/Form/DateInput/index.tsx",
+      "api": "https://onyx-og.github.io/prismal/docs/react/variables/DateInput",
+      "import": "import { DateInput } from '@prismal/react';"
+    },
+    {
+      "name": "DateInputCombo",
+      "description": "A pair of date inputs for forms, used to select a date interval (a \"from\" and \"to\" date).",
+      "aliases": [
+        {
+          "name": "Date range picker",
+          "comparable": false
+        },
+        {
+          "name": "Date range input",
+          "comparable": false
+        },
+        {
+          "name": "Range picker",
+          "comparable": false
+        }
+      ],
+      "source": "packages/react/src/components/Form/DateInputCombo/index.tsx",
+      "api": "https://onyx-og.github.io/prismal/docs/react/variables/DateInputCombo",
+      "import": "import { DateInputCombo } from '@prismal/react';"
+    },
+    {
+      "name": "Diagram",
+      "description": "A flowchart: Circle, Rectangle, Decision, Merge, Loop and End nodes joined by curved connectors, laid out along the diagram's `orientation`. This is `Canvas` bound to `flowchartPreset` — the same preset `Canvas` falls back to when it isn't given one, so `<Diagram>` and a bare `<Canvas>` render identically. Reach for `Canvas` directly only to swap the registry, router or layout.",
+      "aliases": [
+        {
+          "name": "Flowchart",
+          "comparable": false
+        },
+        {
+          "name": "Flow diagram",
+          "comparable": false
+        },
+        {
+          "name": "Process map",
+          "comparable": true
+        }
+      ],
+      "source": "packages/react/src/components/Canvas/flowchart/index.tsx",
+      "api": "https://onyx-og.github.io/prismal/docs/react/functions/Diagram",
+      "import": "import { Diagram } from '@prismal/react';"
+    },
+    {
+      "name": "Divider",
+      "description": "A thin rule separating content, optionally with a label set into it (\"or\").",
+      "aliases": [
+        {
+          "name": "Separator",
+          "comparable": false
+        },
+        {
+          "name": "Hr",
+          "comparable": false
+        },
+        {
+          "name": "Rule",
+          "comparable": false
+        },
+        {
+          "name": "Spacer",
+          "comparable": true
+        }
+      ],
+      "source": "packages/react/src/components/Divider/index.tsx",
+      "api": "https://onyx-og.github.io/prismal/docs/react/variables/Divider",
+      "import": "import { Divider } from '@prismal/react';"
+    },
+    {
+      "name": "Dropdown",
+      "description": "A component that displays content in a dropdown, toggleable by a specified element.",
+      "aliases": [
+        {
+          "name": "Popover",
+          "comparable": false
+        },
+        {
+          "name": "Popup",
+          "comparable": false
+        },
+        {
+          "name": "Flyout",
+          "comparable": false
+        },
+        {
+          "name": "Menu button",
+          "comparable": false
+        },
+        {
+          "name": "Select",
+          "comparable": true
+        }
+      ],
+      "source": "packages/react/src/components/Dropdown/index.tsx",
+      "docs": "https://onyx-og.github.io/prismal/docs/components/dropdown",
+      "api": "https://onyx-og.github.io/prismal/docs/react/variables/Dropdown",
+      "import": "import { Dropdown } from '@prismal/react';"
+    },
+    {
+      "name": "FileInput",
+      "description": "A file input component that wraps TextInput and provides file selection functionality.",
+      "aliases": [
+        {
+          "name": "File upload",
+          "comparable": false
+        },
+        {
+          "name": "File picker",
+          "comparable": false
+        },
+        {
+          "name": "Uploader",
+          "comparable": false
+        },
+        {
+          "name": "Dropzone",
+          "comparable": true
+        }
+      ],
+      "source": "packages/react/src/components/Form/FileInput/index.tsx",
+      "api": "https://onyx-og.github.io/prismal/docs/react/variables/FileInput",
+      "import": "import { FileInput } from '@prismal/react';"
+    },
+    {
+      "name": "FloatingActionMenu",
+      "description": "A floating trigger that opens a short list of actions, keeping them out of the permanent layout. - Tap (or Enter/Space): the menu opens; tap an action. - Long press, then drag up or down: the highlight follows the pointer and stays level with the trigger, the list sliding around it; releasing picks. - Keyboard: arrows (and Home/End) move, Enter picks, Escape or Tab closes.",
+      "aliases": [
+        {
+          "name": "FAB",
+          "comparable": false
+        },
+        {
+          "name": "Floating action button",
+          "comparable": false
+        },
+        {
+          "name": "Speed dial",
+          "comparable": false
+        },
+        {
+          "name": "Action sheet",
+          "comparable": true
+        },
+        {
+          "name": "Context menu",
+          "comparable": true
+        }
+      ],
+      "source": "packages/react/src/components/FloatingActionMenu/index.tsx",
+      "api": "https://onyx-og.github.io/prismal/docs/react/variables/FloatingActionMenu",
+      "import": "import { FloatingActionMenu } from '@prismal/react';"
+    },
+    {
+      "name": "Form",
+      "description": "A form component that manages form state, validation, and submission.",
+      "aliases": [
+        {
+          "name": "Form provider",
+          "comparable": false
+        },
+        {
+          "name": "Form group",
+          "comparable": true
+        }
+      ],
+      "source": "packages/react/src/components/Form/index.tsx",
+      "api": "https://onyx-og.github.io/prismal/docs/react/variables/Form",
+      "import": "import { Form } from '@prismal/react';"
+    },
+    {
+      "name": "Gallery",
+      "description": "A masonry gallery with infinite-scroll loading, randomized tile ratios for items that don't specify their own, and an optional per-item legend.",
+      "aliases": [
+        {
+          "name": "Image gallery",
+          "comparable": false
+        },
+        {
+          "name": "Photo grid",
+          "comparable": false
+        },
+        {
+          "name": "Lightbox",
+          "comparable": true
+        },
+        {
+          "name": "Masonry",
+          "comparable": true
+        }
+      ],
+      "source": "packages/react/src/components/Gallery/index.tsx",
+      "api": "https://onyx-og.github.io/prismal/docs/react/variables/Gallery",
+      "import": "import { Gallery } from '@prismal/react';"
+    },
+    {
+      "name": "Graph",
+      "description": "A chart of tabular data: line, area, bar and candlestick types.",
+      "aliases": [
+        {
+          "name": "Chart",
+          "comparable": false
+        },
+        {
+          "name": "Line chart",
+          "comparable": false
+        },
+        {
+          "name": "Bar chart",
+          "comparable": false
+        },
+        {
+          "name": "Area chart",
+          "comparable": false
+        },
+        {
+          "name": "Candlestick chart",
+          "comparable": false
+        },
+        {
+          "name": "Plot",
+          "comparable": false
+        }
+      ],
+      "source": "packages/react/src/components/Graph/index.tsx",
+      "api": "https://onyx-og.github.io/prismal/docs/react/variables/Graph",
+      "import": "import { Graph } from '@prismal/react';"
+    },
+    {
+      "name": "Header",
+      "description": "A header component that can be made sticky on scroll.",
+      "aliases": [
+        {
+          "name": "App header",
+          "comparable": false
+        },
+        {
+          "name": "Sticky header",
+          "comparable": false
+        },
+        {
+          "name": "Masthead",
+          "comparable": false
+        },
+        {
+          "name": "Navbar",
+          "comparable": true
+        }
+      ],
+      "source": "packages/react/src/components/Header/index.tsx",
+      "api": "https://onyx-og.github.io/prismal/docs/react/variables/Header",
+      "import": "import { Header } from '@prismal/react';"
+    },
+    {
+      "name": "Icon",
+      "description": "A component to display an icon from the icon font.",
+      "aliases": [
+        {
+          "name": "Glyph",
+          "comparable": false
+        },
+        {
+          "name": "Icon font",
+          "comparable": false
+        },
+        {
+          "name": "Symbol",
+          "comparable": true
+        }
+      ],
+      "source": "packages/react/src/components/Icon/index.tsx",
+      "api": "https://onyx-og.github.io/prismal/docs/react/variables/Icon",
+      "import": "import { Icon } from '@prismal/react';"
+    },
+    {
+      "name": "LazyItem",
+      "description": "A component that lazy-loads its children when it scrolls into the viewport, with an optional animation.",
+      "aliases": [
+        {
+          "name": "Lazy load",
+          "comparable": false
+        },
+        {
+          "name": "Lazy render",
+          "comparable": false
+        },
+        {
+          "name": "Reveal on scroll",
+          "comparable": false
+        },
+        {
+          "name": "Intersection observer",
+          "comparable": true
+        }
+      ],
+      "source": "packages/react/src/components/LazyItem/index.tsx",
+      "api": "https://onyx-og.github.io/prismal/docs/react/variables/LazyItem",
+      "import": "import { LazyItem } from '@prismal/react';"
+    },
+    {
+      "name": "List",
+      "description": "A component for displaying paginated data in a list or grid view.",
+      "aliases": [
+        {
+          "name": "Data list",
+          "comparable": false
+        },
+        {
+          "name": "Paginated list",
+          "comparable": false
+        },
+        {
+          "name": "Infinite list",
+          "comparable": true
+        },
+        {
+          "name": "Data grid",
+          "comparable": true
+        }
+      ],
+      "source": "packages/react/src/components/List/index.tsx",
+      "docs": "https://onyx-og.github.io/prismal/docs/components/list",
+      "api": "https://onyx-og.github.io/prismal/docs/react/variables/List",
+      "import": "import { List } from '@prismal/react';"
+    },
+    {
+      "name": "Marquee",
+      "description": "A component that creates a scrolling marquee effect for its children.",
+      "aliases": [
+        {
+          "name": "Ticker",
+          "comparable": false
+        },
+        {
+          "name": "Crawl",
+          "comparable": false
+        },
+        {
+          "name": "Scrolling text",
+          "comparable": false
+        },
+        {
+          "name": "News ticker",
+          "comparable": false
+        }
+      ],
+      "source": "packages/react/src/components/Marquee/index.tsx",
+      "api": "https://onyx-og.github.io/prismal/docs/react/variables/Marquee",
+      "import": "import { Marquee } from '@prismal/react';"
+    },
+    {
+      "name": "Masonry",
+      "description": "A component for creating a masonry grid layout.",
+      "aliases": [
+        {
+          "name": "Masonry grid",
+          "comparable": false
+        },
+        {
+          "name": "Waterfall layout",
+          "comparable": false
+        },
+        {
+          "name": "Pinterest layout",
+          "comparable": false
+        }
+      ],
+      "source": "packages/react/src/components/Masonry/index.tsx",
+      "api": "https://onyx-og.github.io/prismal/docs/react/variables/Masonry",
+      "import": "import { Masonry } from '@prismal/react';"
+    },
+    {
+      "name": "Menu",
+      "description": "A list of navigation items: a horizontal bar that folds into a sidebar when it runs out of room, or a vertical list (the default inside a Sidebar) with inline collapsible submenus.",
+      "aliases": [
+        {
+          "name": "Navigation",
+          "comparable": false
+        },
+        {
+          "name": "Nav",
+          "comparable": false
+        },
+        {
+          "name": "Navigation menu",
+          "comparable": false
+        },
+        {
+          "name": "Navbar menu",
+          "comparable": false
+        },
+        {
+          "name": "Side nav",
+          "comparable": false
+        },
+        {
+          "name": "Menubar",
+          "comparable": true
+        }
+      ],
+      "source": "packages/react/src/components/Menu/index.tsx",
+      "api": "https://onyx-og.github.io/prismal/docs/react/variables/Menu",
+      "import": "import { Menu } from '@prismal/react';"
+    },
+    {
+      "name": "MenuItem",
+      "description": "A single menu entry. It adapts to the width it is given: the label truncates with an ellipsis, and inside a collapsed Sidebar (or with `iconOnly`) it renders as an icon alone -- `icon`, else `iconName`, else the label's initials -- keeping the full label as a hover hint. In vertical/sidebar menus (when not collapsed), an item with children renders as an inline collapsible accordion section with an expandable chevron.",
+      "aliases": [
+        {
+          "name": "Nav item",
+          "comparable": false
+        },
+        {
+          "name": "Menu entry",
+          "comparable": false
+        },
+        {
+          "name": "List item",
+          "comparable": true
+        }
+      ],
+      "source": "packages/react/src/components/Menu/menu-item.tsx",
+      "api": "https://onyx-og.github.io/prismal/docs/react/variables/MenuItem",
+      "import": "import { MenuItem } from '@prismal/react';"
+    },
+    {
+      "name": "Modal",
+      "description": "A modal dialog component that can be rendered in a portal. Modal is the centred form of {@link Sheet} -- it is kept as its own component because `closeModal` and its dialog-only prop set are the established API, but the behaviour (portal, backdrop, enter/exit animation, header) all lives in Sheet.",
+      "aliases": [
+        {
+          "name": "Dialog",
+          "comparable": false
+        },
+        {
+          "name": "Popup",
+          "comparable": false
+        },
+        {
+          "name": "Overlay",
+          "comparable": false
+        },
+        {
+          "name": "Lightbox",
+          "comparable": true
+        }
+      ],
+      "source": "packages/react/src/components/Modal/index.tsx",
+      "docs": "https://onyx-og.github.io/prismal/docs/components/modal",
+      "api": "https://onyx-og.github.io/prismal/docs/react/variables/Modal",
+      "import": "import { Modal } from '@prismal/react';"
+    },
+    {
+      "name": "NodeEditor",
+      "description": "A standalone Modal editor for a single Canvas node — a \"Basic\" tab for its name plus whatever extra fields its kind declares, a \"Data\" tab exposing its `data` payload as text fields, and (when wired up with `nodes`/`connectors`/`onAddConnector`/`onRemoveConnector`) a \"Connections\" tab listing the connectors touching this node with controls to add or remove one. Each tab acts independently and the modal stays open after a submit, so any tab can still be edited. Exported on its own so it's reusable outside Canvas (e.g. driven by an external selection list rather than Canvas's built-in NodeInspector).",
+      "aliases": [
+        {
+          "name": "Node properties dialog",
+          "comparable": false
+        },
+        {
+          "name": "Property editor",
+          "comparable": true
+        }
+      ],
+      "source": "packages/react/src/components/Canvas/core/NodeEditor.tsx",
+      "api": "https://onyx-og.github.io/prismal/docs/react/functions/NodeEditor",
+      "import": "import { NodeEditor } from '@prismal/react';"
+    },
+    {
+      "name": "NodeInspector",
+      "description": "A fieldset-styled summary card for the selected node (inspired by `Card`'s `type=\"fieldset\"` + `legend`), whose legend hosts the Edit button that opens `NodeEditor`. Canvas renders this only while exactly one node is selected. The rows between Kind and Position come from the node's own kind definition, so no kind is named here.",
+      "aliases": [
+        {
+          "name": "Inspector",
+          "comparable": false
+        },
+        {
+          "name": "Properties panel",
+          "comparable": false
+        }
+      ],
+      "source": "packages/react/src/components/Canvas/core/NodeInspector.tsx",
+      "api": "https://onyx-og.github.io/prismal/docs/react/functions/NodeInspector",
+      "import": "import { NodeInspector } from '@prismal/react';"
+    },
+    {
+      "name": "NodePalette",
+      "description": "A floating panel of buttons — one per `PaletteEntry` — for adding new nodes to the canvas. Canvas renders this docked to the top-left corner while `editable` and `showPalette` are both true, mirroring `NodeInspector` (top-right) and `ViewportControls` (bottom-right).",
+      "aliases": [
+        {
+          "name": "Toolbox",
+          "comparable": false
+        },
+        {
+          "name": "Shape palette",
+          "comparable": false
+        },
+        {
+          "name": "Toolbar",
+          "comparable": true
+        }
+      ],
+      "source": "packages/react/src/components/Canvas/core/NodePalette.tsx",
+      "api": "https://onyx-og.github.io/prismal/docs/react/functions/NodePalette",
+      "import": "import { NodePalette } from '@prismal/react';"
+    },
+    {
+      "name": "NumberInput",
+      "description": "A number input component for forms with validation and custom styling.",
+      "aliases": [
+        {
+          "name": "Numeric input",
+          "comparable": false
+        },
+        {
+          "name": "Number field",
+          "comparable": false
+        },
+        {
+          "name": "Spin button",
+          "comparable": true
+        },
+        {
+          "name": "Stepper input",
+          "comparable": true
+        }
+      ],
+      "source": "packages/react/src/components/Form/NumberInput/index.tsx",
+      "api": "https://onyx-og.github.io/prismal/docs/react/variables/NumberInput",
+      "import": "import { NumberInput } from '@prismal/react';"
+    },
+    {
+      "name": "ParallaxItem",
+      "description": "A component that creates a parallax scrolling effect on its children.",
+      "aliases": [
+        {
+          "name": "Parallax",
+          "comparable": false
+        },
+        {
+          "name": "Parallax scroll",
+          "comparable": false
+        }
+      ],
+      "source": "packages/react/src/components/ParallaxItem/index.tsx",
+      "api": "https://onyx-og.github.io/prismal/docs/react/variables/ParallaxItem",
+      "import": "import { ParallaxItem } from '@prismal/react';"
+    },
+    {
+      "name": "Pie",
+      "description": "A component to render a pie chart from a data array.",
+      "aliases": [
+        {
+          "name": "Pie chart",
+          "comparable": false
+        },
+        {
+          "name": "Donut chart",
+          "comparable": false
+        },
+        {
+          "name": "Chart",
+          "comparable": true
+        }
+      ],
+      "source": "packages/react/src/components/Pie/index.tsx",
+      "api": "https://onyx-og.github.io/prismal/docs/react/variables/Pie",
+      "import": "import { Pie } from '@prismal/react';"
+    },
+    {
+      "name": "Range",
+      "description": "A range slider input component for forms.",
+      "aliases": [
+        {
+          "name": "Slider",
+          "comparable": false
+        },
+        {
+          "name": "Range slider",
+          "comparable": false
+        },
+        {
+          "name": "Range input",
+          "comparable": false
+        },
+        {
+          "name": "Track bar",
+          "comparable": false
+        }
+      ],
+      "source": "packages/react/src/components/Form/Range/index.tsx",
+      "api": "https://onyx-og.github.io/prismal/docs/react/variables/Range",
+      "import": "import { Range } from '@prismal/react';"
+    },
+    {
+      "name": "Schematic",
+      "description": "A circuit schematic: parts with real pins (an IC declares as many as it has), wired into undirected nets and drawn with right-angled wires. This is `Canvas` bound to `schematicPreset`, with a netlist in place of a connector list. Feed its output to `solveBreadboard` to turn a netlist into physical breadboard holes.",
+      "aliases": [
+        {
+          "name": "Circuit diagram",
+          "comparable": false
+        },
+        {
+          "name": "Wiring diagram",
+          "comparable": false
+        },
+        {
+          "name": "Circuit editor",
+          "comparable": false
+        }
+      ],
+      "source": "packages/react/src/components/Canvas/schematic/index.tsx",
+      "api": "https://onyx-og.github.io/prismal/docs/react/functions/Schematic",
+      "import": "import { Schematic } from '@prismal/react';"
+    },
+    {
+      "name": "SearchBar",
+      "description": "A search input component with a search button.",
+      "aliases": [
+        {
+          "name": "Search input",
+          "comparable": false
+        },
+        {
+          "name": "Search field",
+          "comparable": false
+        },
+        {
+          "name": "Search box",
+          "comparable": false
+        }
+      ],
+      "source": "packages/react/src/components/SearchBar/index.tsx",
+      "api": "https://onyx-og.github.io/prismal/docs/react/variables/SearchBar",
+      "import": "import { SearchBar } from '@prismal/react';"
+    },
+    {
+      "name": "Select",
+      "description": "A select input component for forms with single or multiple selection.",
+      "aliases": [
+        {
+          "name": "Picker",
+          "comparable": false
+        },
+        {
+          "name": "Dropdown select",
+          "comparable": false
+        },
+        {
+          "name": "Listbox",
+          "comparable": false
+        },
+        {
+          "name": "Multiselect",
+          "comparable": false
+        },
+        {
+          "name": "Combobox",
+          "comparable": true
+        },
+        {
+          "name": "Autocomplete",
+          "comparable": true
+        }
+      ],
+      "source": "packages/react/src/components/Form/Select/index.tsx",
+      "docs": "https://onyx-og.github.io/prismal/docs/components/Form/select",
+      "api": "https://onyx-og.github.io/prismal/docs/react/variables/Select",
+      "import": "import { Select } from '@prismal/react';"
+    },
+    {
+      "name": "Sheet",
+      "description": "A panel anchored to an edge of the screen, or centred as a dialog. It is the shared implementation behind Modal (`side=\"center\"`) and Sidebar (`side=\"left\"`). Every edge form supports an expanded and a collapsed state, and can be either an overlay or a static part of the layout. The current state is published on an internal context so nested content adapts without the consumer wiring anything up.",
+      "aliases": [
+        {
+          "name": "Drawer",
+          "comparable": false
+        },
+        {
+          "name": "Bottom sheet",
+          "comparable": false
+        },
+        {
+          "name": "Side sheet",
+          "comparable": false
+        },
+        {
+          "name": "Offcanvas",
+          "comparable": false
+        },
+        {
+          "name": "Dialog",
+          "comparable": true
+        },
+        {
+          "name": "Panel",
+          "comparable": true
+        }
+      ],
+      "source": "packages/react/src/components/Sheet/index.tsx",
+      "api": "https://onyx-og.github.io/prismal/docs/react/variables/Sheet",
+      "import": "import { Sheet } from '@prismal/react';"
+    },
+    {
+      "name": "SheetArea",
+      "description": "The frame that overlay sheets (Sheet, Modal, Sidebar) cover, in place of the browser window. Overlay sheets rendered anywhere inside it portal into it, cover only it, size themselves against it and switch to their narrow form when it is narrow, not when the window is. Use it wherever the \"screen\" is smaller than the window: an embedded preview, a device frame, a builder canvas, a dashboard panel. It should be the frame that stays put, with the scrolling content inside it -- a sheet covers the whole area, so an area that scrolls would carry its sheets along with the content. The area becomes a positioned, inline-size query container, so its width must come from its parent rather than from its content.",
+      "aliases": [
+        {
+          "name": "Overlay root",
+          "comparable": false
+        },
+        {
+          "name": "Portal target",
+          "comparable": false
+        },
+        {
+          "name": "Modal container",
+          "comparable": false
+        }
+      ],
+      "source": "packages/react/src/components/Sheet/area.tsx",
+      "api": "https://onyx-og.github.io/prismal/docs/react/variables/SheetArea",
+      "import": "import { SheetArea } from '@prismal/react';"
+    },
+    {
+      "name": "Sidebar",
+      "description": "A panel attached to an edge of the screen, as an overlay or as a static part of the layout, with an expanded and a collapsed (icon rail) form. Sidebar is the edge-attached form of {@link Sheet} -- kept as its own component because `closeSidebar`/`width`/`collapsedWidth` are the established API, but the behaviour all lives in Sheet.",
+      "aliases": [
+        {
+          "name": "Drawer",
+          "comparable": false
+        },
+        {
+          "name": "Navigation drawer",
+          "comparable": false
+        },
+        {
+          "name": "Side nav",
+          "comparable": false
+        },
+        {
+          "name": "Side panel",
+          "comparable": false
+        },
+        {
+          "name": "Rail",
+          "comparable": false
+        },
+        {
+          "name": "Offcanvas",
+          "comparable": false
+        }
+      ],
+      "source": "packages/react/src/components/Sidebar/index.tsx",
+      "api": "https://onyx-og.github.io/prismal/docs/react/variables/Sidebar",
+      "import": "import { Sidebar } from '@prismal/react';"
+    },
+    {
+      "name": "Slider",
+      "description": "Shows one slide at a time, with pagination, swipe, arrow keys and optional autoplay. For a range input, see Range.",
+      "aliases": [
+        {
+          "name": "Carousel",
+          "comparable": false
+        },
+        {
+          "name": "Slideshow",
+          "comparable": false
+        },
+        {
+          "name": "Swiper",
+          "comparable": false
+        },
+        {
+          "name": "Gallery",
+          "comparable": true
+        }
+      ],
+      "source": "packages/react/src/components/Slider/index.tsx",
+      "docs": "https://onyx-og.github.io/prismal/docs/components/slider",
+      "api": "https://onyx-og.github.io/prismal/docs/react/variables/Slider",
+      "import": "import { Slider } from '@prismal/react';"
+    },
+    {
+      "name": "Steps",
+      "description": "Where the user is in a multi-step flow: each step with its label, the current one marked, the done ones filled.",
+      "aliases": [
+        {
+          "name": "Stepper",
+          "comparable": false
+        },
+        {
+          "name": "Wizard steps",
+          "comparable": false
+        },
+        {
+          "name": "Progress steps",
+          "comparable": false
+        },
+        {
+          "name": "Progress",
+          "comparable": true
+        },
+        {
+          "name": "Timeline",
+          "comparable": true
+        }
+      ],
+      "source": "packages/react/src/components/Steps/index.tsx",
+      "api": "https://onyx-og.github.io/prismal/docs/react/variables/Steps",
+      "import": "import { Steps } from '@prismal/react';"
+    },
+    {
+      "name": "Table",
+      "description": "A component to display data in a sortable, optionally paginated table.",
+      "aliases": [
+        {
+          "name": "Data table",
+          "comparable": false
+        },
+        {
+          "name": "Datatable",
+          "comparable": false
+        },
+        {
+          "name": "Data grid",
+          "comparable": false
+        },
+        {
+          "name": "Grid",
+          "comparable": true
+        }
+      ],
+      "source": "packages/react/src/components/Table/index.tsx",
+      "docs": "https://onyx-og.github.io/prismal/docs/components/table",
+      "api": "https://onyx-og.github.io/prismal/docs/react/variables/Table",
+      "import": "import { Table } from '@prismal/react';"
+    },
+    {
+      "name": "Tabs",
+      "description": "A component for displaying content in a tabbed interface.",
+      "aliases": [
+        {
+          "name": "Tab bar",
+          "comparable": false
+        },
+        {
+          "name": "Tabset",
+          "comparable": false
+        },
+        {
+          "name": "Tab panel",
+          "comparable": false
+        },
+        {
+          "name": "Segmented control",
+          "comparable": true
+        }
+      ],
+      "source": "packages/react/src/components/Tabs/index.tsx",
+      "docs": "https://onyx-og.github.io/prismal/docs/components/tabs",
+      "api": "https://onyx-og.github.io/prismal/docs/react/variables/Tabs",
+      "import": "import { Tabs } from '@prismal/react';"
+    },
+    {
+      "name": "Text",
+      "description": "A component for rendering text elements like headings and body text with responsive sizing.",
+      "aliases": [
+        {
+          "name": "Typography",
+          "comparable": false
+        },
+        {
+          "name": "Heading",
+          "comparable": false
+        },
+        {
+          "name": "Title",
+          "comparable": false
+        },
+        {
+          "name": "Paragraph",
+          "comparable": false
+        }
+      ],
+      "source": "packages/react/src/components/Text/index.tsx",
+      "api": "https://onyx-og.github.io/prismal/docs/react/variables/Text",
+      "import": "import { Text } from '@prismal/react';"
+    },
+    {
+      "name": "Textarea",
+      "description": "A multi-line text input component for forms, with optional header, footer, and legend sections. Grows automatically to fit its content unless `autogrow` is set to false.",
+      "aliases": [
+        {
+          "name": "Text area",
+          "comparable": false
+        },
+        {
+          "name": "Multiline input",
+          "comparable": false
+        },
+        {
+          "name": "Multiline text field",
+          "comparable": false
+        },
+        {
+          "name": "Composer",
+          "comparable": false
+        }
+      ],
+      "source": "packages/react/src/components/Form/Textarea/index.tsx",
+      "api": "https://onyx-og.github.io/prismal/docs/react/variables/Textarea",
+      "import": "import { Textarea } from '@prismal/react';"
+    },
+    {
+      "name": "TextInput",
+      "description": "A versatile text input component with validation, custom styling, and support for various input types.",
+      "aliases": [
+        {
+          "name": "Input",
+          "comparable": false
+        },
+        {
+          "name": "Text field",
+          "comparable": false
+        },
+        {
+          "name": "TextField",
+          "comparable": false
+        },
+        {
+          "name": "Password input",
+          "comparable": false
+        },
+        {
+          "name": "Email input",
+          "comparable": false
+        }
+      ],
+      "source": "packages/react/src/components/Form/TextInput/index.tsx",
+      "docs": "https://onyx-og.github.io/prismal/docs/components/Form/textInput",
+      "api": "https://onyx-og.github.io/prismal/docs/react/variables/TextInput",
+      "import": "import { TextInput } from '@prismal/react';"
+    },
+    {
+      "name": "Theme",
+      "description": "The front door for theming: accent and palette, page-wide or scoped to a subtree, uniform or per scheme. Everything it does lands as token custom properties, so it composes with CSS overrides and never decides light vs dark itself -- the host's `data-theme` stamp (or the system preference) keeps that role, exactly per the theme contract. Mount once at the app root for a brand:",
+      "aliases": [
+        {
+          "name": "ThemeProvider",
+          "comparable": false
+        },
+        {
+          "name": "Theme provider",
+          "comparable": false
+        },
+        {
+          "name": "Color mode",
+          "comparable": true
+        }
+      ],
+      "source": "packages/react/src/components/Theme/index.tsx",
+      "api": "https://onyx-og.github.io/prismal/docs/react/variables/Theme",
+      "import": "import { Theme } from '@prismal/react';"
+    },
+    {
+      "name": "ThemeRetint",
+      "description": "Retints Prismal's theme tokens for one scheme, page-wide. Mount once at the app root. This is the stylesheet-level counterpart of setThemeStyle: where that scopes a palette to a subtree in both schemes, this scopes it to a *scheme* under the theme contract's own rules -- and still never decides the scheme; the host's stamp does.",
+      "aliases": [
+        {
+          "name": "Theme override",
+          "comparable": false
+        },
+        {
+          "name": "Palette override",
+          "comparable": false
+        }
+      ],
+      "source": "packages/react/src/components/ThemeRetint/index.tsx",
+      "api": "https://onyx-og.github.io/prismal/docs/react/variables/ThemeRetint",
+      "import": "import { ThemeRetint } from '@prismal/react';"
+    },
+    {
+      "name": "Toggle",
+      "description": "A checkbox or switch input component for forms.",
+      "aliases": [
+        {
+          "name": "Switch",
+          "comparable": false
+        },
+        {
+          "name": "Checkbox",
+          "comparable": false
+        },
+        {
+          "name": "Check box",
+          "comparable": false
+        }
+      ],
+      "source": "packages/react/src/components/Form/Toggle/index.tsx",
+      "docs": "https://onyx-og.github.io/prismal/docs/components/Form/toggle",
+      "api": "https://onyx-og.github.io/prismal/docs/react/variables/Toggle",
+      "import": "import { Toggle } from '@prismal/react';"
+    },
+    {
+      "name": "Tooltip",
+      "description": "A component that displays a tooltip on hover, built on top of the Dropdown component.",
+      "aliases": [
+        {
+          "name": "Hint",
+          "comparable": false
+        },
+        {
+          "name": "Tip",
+          "comparable": false
+        },
+        {
+          "name": "Popover",
+          "comparable": true
+        }
+      ],
+      "source": "packages/react/src/components/Tooltip/index.tsx",
+      "docs": "https://onyx-og.github.io/prismal/docs/components/tooltip",
+      "api": "https://onyx-og.github.io/prismal/docs/react/variables/Tooltip",
+      "import": "import { Tooltip } from '@prismal/react';"
+    },
+    {
+      "name": "View",
+      "description": "A grid container whose children are restricted to ViewItem. Cells are described either uniformly (columns/rows plus cellWidth/cellHeight) or per-cell via a matrix; items hook to a spreadsheet address and extend toward the bottom-right. Items may claim overlapping areas — ordering is DOM order by default, or explicit via each item's `layer` prop — so a View works as a layered canvas, not only a tiling.",
+      "aliases": [
+        {
+          "name": "Grid",
+          "comparable": false
+        },
+        {
+          "name": "Grid layout",
+          "comparable": false
+        },
+        {
+          "name": "CSS grid",
+          "comparable": false
+        }
+      ],
+      "source": "packages/react/src/components/View/index.tsx",
+      "api": "https://onyx-og.github.io/prismal/docs/react/variables/View",
+      "import": "import { View } from '@prismal/react';"
+    },
+    {
+      "name": "ViewItem",
+      "description": "A single placed cell inside a View. Anchors at its hook address and extends toward the bottom-right, either to its content or to an explicit span. When a breakpoint's grid is narrower than the one the address was authored against, the item reflows itself according to the View's policy — unless the address was authored for that breakpoint specifically, in which case it is left alone.",
+      "aliases": [
+        {
+          "name": "Grid item",
+          "comparable": false
+        },
+        {
+          "name": "Cell",
+          "comparable": false
+        }
+      ],
+      "source": "packages/react/src/components/View/ViewItem.tsx",
+      "api": "https://onyx-og.github.io/prismal/docs/react/variables/ViewItem",
+      "import": "import { ViewItem } from '@prismal/react';"
+    },
+    {
+      "name": "ViewportControls",
+      "description": "A small floating zoom-in/zoom-out/reset control docked to the canvas, showing the current zoom percentage (click it to reset to 100%). Purely a convenience over `useViewport`'s `zoomIn`/`zoomOut`/`resetView` — wheel/pinch-zoom and drag-to-pan work without it.",
+      "aliases": [
+        {
+          "name": "Zoom controls",
+          "comparable": false
+        },
+        {
+          "name": "Map controls",
+          "comparable": false
+        }
+      ],
+      "source": "packages/react/src/components/Canvas/core/ViewportControls.tsx",
+      "api": "https://onyx-og.github.io/prismal/docs/react/variables/ViewportControls",
+      "import": "import { ViewportControls } from '@prismal/react';"
+    }
+  ]
+}

@@ -5,8 +5,10 @@
   "scripts": {
     "docusaurus": "docusaurus",
     "gen-props-map": "node scripts/generate-props-map.js",
-    "start": "npm run gen-props-map && docusaurus start --poll",
-    "build": "npm run gen-props-map && docusaurus build --out-dir ../../docs",
+    "gen-catalog": "node scripts/generate-components-catalog.js",
+    "gen": "npm run gen-props-map && npm run gen-catalog",
+    "start": "npm run gen && docusaurus start --poll",
+    "build": "npm run gen && docusaurus build --out-dir ../../docs",
     "swizzle": "docusaurus swizzle",
     "deploy": "docusaurus deploy",
     "clear": "docusaurus clear",
@@ -18,6 +20,7 @@
   "dependencies": {
     "@docusaurus/core": "3.8.1",
     "@docusaurus/preset-classic": "3.8.1",
+    "@easyops-cn/docusaurus-search-local": "^0.55.3",
     "@mdx-js/react": "^3.0.0",
     "clsx": "^2.0.0",
     "docusaurus-plugin-sass": "^0.2.6",
