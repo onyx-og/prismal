@@ -1,0 +1,28 @@
+@use '../../styles/vars';
+
+// One line that scrolls sideways, so a long set of filters never pushes the
+// layout around; `wrap` lets it flow onto more lines instead. Slot:
+// --prismal-group-gap.
+.prismal-group {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: var(--prismal-group-gap, var(--prismal-space-2));
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    // Thin rather than hidden: a mouse user has no swipe, so the bar is how
+    // they find (and reach) what is past the edge.
+    scrollbar-width: thin;
+    // Room for the items' focus rings, which overflow would otherwise clip.
+    padding: 3px;
+    margin: -3px;
+
+    > * {
+        flex: none;
+    }
+
+    &.is-wrapping {
+        flex-wrap: wrap;
+        overflow-x: visible;
+    }
+}

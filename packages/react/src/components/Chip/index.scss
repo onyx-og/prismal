@@ -25,11 +25,12 @@
     &:has(:focus-visible) {
         outline: none;
         border-color: vars.$primary-color;
-        box-shadow: 0 0 0 3px rgba(185, 136, 255, 0.4); // Subtle primary color glow ring
+        // Glow ring in the chip's accent (or the theme's).
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary-light) 40%, transparent);
 
-        [data-theme='dark'] & {
+        @include vars.dark {
             border-color: vars.$primary-color-light;
-            box-shadow: 0 0 0 3px rgba(98, 0, 238, 0.4);
+            box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 40%, transparent);
         }
     }
 
@@ -108,8 +109,8 @@
         cursor: pointer;
 
         // Outlined chips (default, text) hint at the primary colour on hover;
-        // filled ones (primary, selected) brighten instead.
-        &:not(.is-disabled):not(.chip-primary):not(.is-selected):hover {
+        // filled ones (primary) brighten instead.
+        &:not(.is-disabled):not(.chip-primary):hover {
             border-color: vars.$primary-color;
             color: var(--prismal-text);
         }
@@ -123,16 +124,12 @@
         }
     }
 
-    // Selected: filled with the primary colour (the chip's accent, when set),
-    // whatever its type.
-    &.is-selected {
-        background-color: vars.$primary-color;
-        border-color: transparent;
-        color: #ffffff;
-
-        &:not(.is-disabled):hover {
-            filter: brightness(1.08);
-        }
+    // Selected chips are painted by their `selectedType` class above; the
+    // .is-selected class is only a hook. An outlined selected chip (a
+    // combinable filter) keeps the accent border so it still reads as on.
+    &.is-selected:not(.chip-primary) {
+        border-color: vars.$primary-color;
+        color: var(--prismal-text);
     }
 
     &.is-disabled {

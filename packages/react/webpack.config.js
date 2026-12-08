@@ -80,6 +80,7 @@ const components = {
         sandbox: ['./src/components/Sandbox/index.scss', './src/styles/theme.scss'],
         chip: ['./src/components/Chip/index.scss', './src/styles/theme.scss'],
         divider: ['./src/components/Divider/index.scss', './src/styles/theme.scss'],
+        group: ['./src/components/Group/index.scss', './src/styles/theme.scss'],
         steps: ['./src/components/Steps/index.scss', './src/styles/theme.scss'],
         floatingActionMenu: ['./src/components/FloatingActionMenu/index.scss', './src/styles/theme.scss'],
         textarea: ['./src/components/Form/Textarea/index.scss', './src/styles/theme.scss'],

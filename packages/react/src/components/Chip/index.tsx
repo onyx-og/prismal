@@ -1,4 +1,5 @@
-import { ReactNode, FC, MouseEvent, AriaAttributes, useState, useCallback } from 'react';
+import { ReactNode, FC, MouseEvent, AriaAttributes, useState, useCallback, useContext } from 'react';
+import { GroupContext } from '../Group/context';
 import Icon from '../Icon';
 import ComponentProps from '../Component';
 import './index.scss';
@@ -9,9 +10,29 @@ import { setBorderRadius, setBoxElevation } from '../../utils';
  * @typedef {object} ChipProps
  * @description Props for the Chip component.
  */
+export type ChipType = 'default' | 'primary' | 'text';
+
 export interface ChipProps extends ComponentProps, AriaAttributes {
-    /** The visual style/type of the chip. Defaults to 'default'. */
-    type?: 'default' | 'primary' | 'text';
+    /**
+     * The look of the chip. For a selectable chip, the look while *not*
+     * selected; `selectedType` sets the selected look. Defaults to 'default'.
+     */
+    type?: ChipType;
+    /**
+     * The look of a selectable chip while selected. Selection only sets the
+     * state (`aria-pressed`, or `aria-checked` in a single-choice Group);
+     * the look per state is the app's choice -- e.g. `primary` (filled) for a
+     * single choice, or `text` with `selectedIconName="check"` for a
+     * combinable filter. Defaults to 'primary'.
+     */
+    selectedType?: ChipType;
+    /** Icon shown in place of `iconName` while selected, such as `check`. */
+    selectedIconName?: string;
+    /**
+     * Identifies the chip inside a selecting {@link Group}, which then owns
+     * its selected state: `selected`/`defaultSelected` are ignored there.
+     */
+    value?: string;
     /** The size of the chip. Defaults to 'sm'. */
     size?: 'sm' | 'md' | 'lg';
     /** Optional icon name to display inside the chip. */
@@ -29,8 +50,8 @@ export interface ChipProps extends ComponentProps, AriaAttributes {
     onClick?: (e: MouseEvent<HTMLButtonElement>) => void;
     /**
      * Selected state, for a toggleable (filter) chip; controlled. Makes the
-     * chip a button with `aria-pressed`. A selected chip is filled with the
-     * primary colour (its `accent`, when given).
+     * chip a button with `aria-pressed`. Its look while selected is
+     * `selectedType`.
      */
     selected?: boolean;
     /** Initial selected state, when the chip keeps its own (uncontrolled). */
@@ -52,6 +73,10 @@ export interface ChipProps extends ComponentProps, AriaAttributes {
  * @example
  * <Chip label="New" type="primary" />
  * <Chip label="Vegan" selected={vegan} onSelectedChange={setVegan} />
+ * @example
+ * // A combinable filter: outlined, with a check while selected
+ * <Chip label="Unread" type="text" selectedType="text" selectedIconName="check"
+ *   selected={unread} onSelectedChange={setUnread} />
  */
 const Chip: FC<ChipProps> = (props) => {
     const {
@@ -60,6 +85,9 @@ const Chip: FC<ChipProps> = (props) => {
         children,
         label,
         type = 'default',
+        selectedType = 'primary',
+        selectedIconName,
+        value,
         size = 'sm',
         className,
         style,
@@ -76,24 +104,35 @@ const Chip: FC<ChipProps> = (props) => {
         ...rest
     } = props;
 
-    const selectable = selected !== undefined || defaultSelected !== undefined || onSelectedChange !== undefined;
+    // Inside a selecting Group, the group owns the state.
+    const group = useContext(GroupContext);
+    const grouped = !!group && group.selection !== 'none' && value !== undefined;
+
+    const selectable = grouped || selected !== undefined || defaultSelected !== undefined || onSelectedChange !== undefined;
     const interactive = selectable || onClick !== undefined;
 
     // Uncontrolled selection, used only while `selected` isn't passed.
     const [ownSelected, setOwnSelected] = useState(!!defaultSelected);
-    const isSelected = selected ?? ownSelected;
+    const isSelected = grouped ? group.isSelected(value) : (selected ?? ownSelected);
 
     const doClick = useCallback((e: MouseEvent<HTMLButtonElement>) => {
         if (disabled) return;
         onClick?.(e);
+        if (grouped) {
+            group.toggle(value);
+            return;
+        }
         if (selectable) {
             const next = !isSelected;
             if (selected === undefined) setOwnSelected(next);
             onSelectedChange?.(next);
         }
-    }, [disabled, onClick, selectable, isSelected, selected, onSelectedChange]);
+    }, [disabled, onClick, grouped, group, value, selectable, isSelected, selected, onSelectedChange]);
 
-    let chipClass = `prismal-chip chip-${type} chip-${size}`;
+    const shownType = selectable && isSelected ? selectedType : type;
+    const shownIcon = selectable && isSelected && selectedIconName ? selectedIconName : iconName;
+
+    let chipClass = `prismal-chip chip-${shownType} chip-${size}`;
     if (className) chipClass = `${chipClass} ${className}`;
     if (elevation) chipClass = `${chipClass} chip-elevated`;
     if (interactive) chipClass = `${chipClass} chip-interactive`;
@@ -107,7 +146,7 @@ const Chip: FC<ChipProps> = (props) => {
     style_ = { ...style_, ...style };
 
     const content = <>
-        {iconName && <Icon name={iconName} />}
+        {shownIcon && <Icon name={shownIcon} />}
         {children || label}
     </>;
 
@@ -120,7 +159,16 @@ const Chip: FC<ChipProps> = (props) => {
                 style={style_}
                 className={chipClass}
                 disabled={disabled}
-                aria-pressed={selectable ? isSelected : undefined}
+                {...(grouped && group.selection === 'single'
+                    // Radio semantics: one tab stop for the whole group (the
+                    // selected chip, else the first), arrows move within it.
+                    ? {
+                        role: 'radio',
+                        'aria-checked': isSelected,
+                        tabIndex: group.tabStop === value ? 0 : -1
+                    }
+                    : { 'aria-pressed': selectable ? isSelected : undefined })}
+                data-group-value={grouped ? value : undefined}
                 onClick={doClick}
             >
                 {content}
