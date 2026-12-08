@@ -62,14 +62,14 @@ $radius: vars.slot(--border-radius, --prismal-field-radius, vars.$radius-default
         }
 
         &.prismal-input-primary:has(> input) {
-            background-color: rgba(var(--color-primary-light_), 0.25);
-            border-color: rgba(var(--color-primary-light_), 0.25);
+            background-color: color-mix(in srgb, var(--color-primary-light) 25%, transparent);
+            border-color: color-mix(in srgb, var(--color-primary-light) 25%, transparent);
         }
 
         &.prismal-input-default:has(>input:disabled),
         &.prismal-input-primary:has(>input:disabled) {
-            background-color: rgba(var(--color-primary-light_), 0.1);
-            border-color: rgba(var(--color-primary-light_), 0.1);
+            background-color: color-mix(in srgb, var(--color-primary-light) 10%, transparent);
+            border-color: color-mix(in srgb, var(--color-primary-light) 10%, transparent);
         }
 
         &:has(> input:hover) {
@@ -77,7 +77,7 @@ $radius: vars.slot(--border-radius, --prismal-field-radius, vars.$radius-default
         }
 
         &:has(> input:focus-visible) {
-            background-color: rgba(var(--color-primary-light_), 0.25);
+            background-color: color-mix(in srgb, var(--color-primary-light) 25%, transparent);
             border-color: var(--color-primary);
 
             &::after {

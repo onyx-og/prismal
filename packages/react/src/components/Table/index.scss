@@ -37,7 +37,7 @@
 
     thead,
     tfoot {
-        background-color: rgba(var(--color-primary-light_), 0.3);
+        background-color: color-mix(in srgb, var(--color-primary-light) 30%, transparent);
     }
 
     thead {
@@ -79,7 +79,7 @@
     }
 
     tbody>tr:nth-of-type(even) {
-        background-color: rgba(var(--color-primary-light_), 0.3);
+        background-color: color-mix(in srgb, var(--color-primary-light) 30%, transparent);
     }
 
     tfoot th {

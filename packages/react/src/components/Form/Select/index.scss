@@ -31,7 +31,7 @@ $radius: vars.slot(--border-radius, --prismal-field-radius, vars.$radius-default
         }
 
         &:focus {
-            background: rgba(var(--color-primary-light_), 0.25);
+            background: color-mix(in srgb, var(--color-primary-light) 25%, transparent);
         }
 
         &::picker-icon {
@@ -48,7 +48,7 @@ $radius: vars.slot(--border-radius, --prismal-field-radius, vars.$radius-default
             gap: 20px;
 
             border: var(--prismal-field-border-width, var(--prismal-border-width)) solid var(--prismal-field-border-color, var(--prismal-border));
-            background: rgba(var(--color-primary-light_), 0.25);
+            background: color-mix(in srgb, var(--color-primary-light) 25%, transparent);
             padding: var(--prismal-field-padding, var(--prismal-space-2) var(--prismal-space-4));
             transition: var(--motion-duration-slow);
 

@@ -79,14 +79,14 @@ $radius: vars.slot(--border-radius, --prismal-field-radius, vars.$radius-default
         }
 
         &.prismal-input-primary:has(> textarea) {
-            background-color: rgba(var(--color-primary-light_), 0.25);
-            border-color: rgba(var(--color-primary-light_), 0.25);
+            background-color: color-mix(in srgb, var(--color-primary-light) 25%, transparent);
+            border-color: color-mix(in srgb, var(--color-primary-light) 25%, transparent);
         }
 
         &.prismal-input-default:has(> textarea:disabled),
         &.prismal-input-primary:has(> textarea:disabled) {
-            background-color: rgba(var(--color-primary-light_), 0.1);
-            border-color: rgba(var(--color-primary-light_), 0.1);
+            background-color: color-mix(in srgb, var(--color-primary-light) 10%, transparent);
+            border-color: color-mix(in srgb, var(--color-primary-light) 10%, transparent);
         }
 
         &:has(> textarea:hover) {
@@ -95,7 +95,7 @@ $radius: vars.slot(--border-radius, --prismal-field-radius, vars.$radius-default
         }
 
         &:has(> textarea:focus-visible) {
-            background-color: rgba(var(--color-primary-light_), 0.25);
+            background-color: color-mix(in srgb, var(--color-primary-light) 25%, transparent);
             border-color: var(--color-primary);
 
             &::after {

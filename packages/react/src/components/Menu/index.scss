@@ -212,7 +212,7 @@
 
         // Padded rows have room for a highlight, not just the colour.
         &.is-current {
-            background-color: rgba(var(--color-primary-light_), 0.18);
+            background-color: color-mix(in srgb, var(--color-primary-light) 18%, transparent);
         }
     }
 
