@@ -5,6 +5,10 @@
     --font-default: Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji";
     --font-primary: Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji";
     --font-secondary: "Arial Narrow", "Roboto Condensed", "Helvetica Neue Condensed", sans-serif;
+    // The accent: set the three hex values and every tint follows -- Prismal
+    // derives translucent tints with color-mix() from these. The `_` r,g,b
+    // triplets are deprecated: nothing in Prismal reads them any more, and
+    // they stay only for host CSS that still does.
     --color-primary: #6200EE;
     --color-primary_: 98, 0, 238;
     --color-primary-light: #B988FF;

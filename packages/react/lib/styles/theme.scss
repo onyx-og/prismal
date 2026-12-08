@@ -1,37 +1,47 @@
 @use './vars.scss';
 @use './animations.scss';
 
-// animations.scss emits its own :root block automatically (see there).
-:root {
-    @include vars.theme;
-}
-// Honor the host's theme stamp, in exactly two rules (the contract from
-// prismal-theme-adherence.md): the media query rules the `system` preference,
-// and the data-theme attribute outranks it in both directions. Prismal never
-// decides the theme itself -- the host owns the stamp on <html>.
-@media (prefers-color-scheme: dark) {
-    :root:not([data-theme='light']) {
+// Every token default sits in the prismal-tokens cascade layer. Each
+// component stylesheet re-emits these blocks, so unlayered they would compete
+// with the host's overrides on source order: a component CSS loaded after the
+// host's (lazy-loaded, code-split) would put the defaults back. Unlayered
+// rules beat layered ones whatever their order or specificity, so a host's
+// plain `:root { --color-primary: ... }` always wins. Inside the layer the
+// dark rules keep their higher specificity, so a light block re-emitted later
+// never undoes dark mode.
+@layer prismal-tokens {
+    // animations.scss emits its own :root block automatically (see there).
+    :root {
+        @include vars.theme;
+    }
+    // Honor the host's theme stamp, in exactly two rules (the contract from
+    // prismal-theme-adherence.md): the media query rules the `system` preference,
+    // and the data-theme attribute outranks it in both directions. Prismal never
+    // decides the theme itself -- the host owns the stamp on <html>.
+    @media (prefers-color-scheme: dark) {
+        :root:not([data-theme='light']) {
+            @include vars.theme-dark;
+        }
+    }
+
+    :root[data-theme='dark'] {
         @include vars.theme-dark;
     }
-}
 
-:root[data-theme='dark'] {
-    @include vars.theme-dark;
-}
-
-// Density: the spacing steps are calc()s over --prismal-density, and a
-// custom property resolves where it is declared -- so a subtree that changes
-// density re-declares the steps against its own value. Presets by name, or
-// any number via inline style (`data-prismal-density style="--prismal-density: .9"`).
-[data-prismal-density] {
-    @include vars.space-scale;
-}
-[data-prismal-density='compact'] {
-    --prismal-density: .75;
-}
-[data-prismal-density='comfortable'] {
-    --prismal-density: 1;
-}
-[data-prismal-density='spacious'] {
-    --prismal-density: 1.25;
+    // Density: the spacing steps are calc()s over --prismal-density, and a
+    // custom property resolves where it is declared -- so a subtree that changes
+    // density re-declares the steps against its own value. Presets by name, or
+    // any number via inline style (`data-prismal-density style="--prismal-density: .9"`).
+    [data-prismal-density] {
+        @include vars.space-scale;
+    }
+    [data-prismal-density='compact'] {
+        --prismal-density: .75;
+    }
+    [data-prismal-density='comfortable'] {
+        --prismal-density: 1;
+    }
+    [data-prismal-density='spacious'] {
+        --prismal-density: 1.25;
+    }
 }

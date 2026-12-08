@@ -14,9 +14,12 @@
 
 // Emitted automatically into every stylesheet that `@use`s this file, so any
 // component using the tokens/presets below gets working custom properties
-// without having to redeclare :root itself.
-:root {
-    @include theme;
+// without having to redeclare :root itself. Layered for the same reason as
+// theme.scss: a host's own :root values always win.
+@layer prismal-tokens {
+    :root {
+        @include theme;
+    }
 }
 
 // @keyframes gradient {

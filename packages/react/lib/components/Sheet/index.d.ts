@@ -83,6 +83,22 @@ export interface SheetProps extends ComponentProps, BgConfig {
      * - an element: used as the handle as-is.
      */
     handle?: boolean | JSX.Element;
+    /**
+     * Swipes on the sheet (panel or backdrop) step through its states, one
+     * step per swipe. Toward the attached edge: expanded -> rail when
+     * `toggleCollapsed` is given, otherwise closes (needs `close`; a static
+     * sheet stops at the rail). Away from it: rail -> expanded. Edge sheets only.
+     */
+    swipeToClose?: boolean;
+    /**
+     * Opens the sheet when a touch starting at its edge -- of the window, or
+     * of the enclosing SheetArea -- swipes inward. Edge overlays only; needs
+     * `open`. Off by default: an edge swipe can compete with the browser's
+     * own (iOS Safari's back gesture starts at the left edge).
+     */
+    swipeToOpen?: boolean;
+    /** Callback to open the sheet, invoked by `swipeToOpen`. */
+    open?: () => void;
 }
 /**
  * @component Sheet
