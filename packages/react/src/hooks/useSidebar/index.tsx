@@ -105,8 +105,8 @@ const useSidebar = (
     // identity can stay fixed. Written during render: the consumer re-renders
     // whenever `state` or `collapsed` changes, so the wrapper re-renders with
     // it and reads the fresh values from here.
-    const latest = useRef({ state, collapsed, close, toggleCollapsed, isStatic, config });
-    latest.current = { state, collapsed, close, toggleCollapsed, isStatic, config };
+    const latest = useRef({ state, collapsed, open, close, toggleCollapsed, isStatic, config });
+    latest.current = { state, collapsed, open, close, toggleCollapsed, isStatic, config };
 
     /**
      * Created once.
@@ -120,13 +120,15 @@ const useSidebar = (
      * close the tree unmounted instantly instead of playing the exit.
      */
     const _Sidebar = useMemo<FC<SidebarProps>>(() => (props): ReactElement => {
-        const { state, collapsed, close, toggleCollapsed, isStatic, config } = latest.current;
+        const { state, collapsed, open, close, toggleCollapsed, isStatic, config } = latest.current;
         return <Sidebar
             areaId={config?.areaId}
             mode={config?.mode}
             collapsed={collapsed}
             collapsible={config?.collapsible}
             toggleCollapsed={toggleCollapsed}
+            // Used only when the caller opts into swipeToOpen.
+            openSidebar={isStatic ? undefined : open}
             {...props}
             // A static sidebar is always on screen and has nothing to close, so
             // the open/close state is not applied to it.

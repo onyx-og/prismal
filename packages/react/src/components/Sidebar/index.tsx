@@ -61,6 +61,21 @@ export interface SidebarProps extends ComponentProps, BgConfig {
      * the `collapsible` toggle.
      */
     handle?: boolean | JSX.Element;
+    /**
+     * Swipes on the sidebar step through its states, one step per swipe. On
+     * by default. Toward its edge: expanded -> rail when `toggleCollapsed` is
+     * given, otherwise closes; a static sidebar stops at the rail. Away from
+     * it: rail -> expanded.
+     */
+    swipeToClose?: boolean;
+    /**
+     * Opens the sidebar when a touch starting at the screen's edge (or the
+     * enclosing SheetArea's) swipes inward. Off by default -- an edge swipe can
+     * compete with the browser's own back gesture. Needs `openSidebar`.
+     */
+    swipeToOpen?: boolean;
+    /** Callback to open the sidebar, invoked by `swipeToOpen`. */
+    openSidebar?: () => void;
 }
 
 /**
@@ -97,6 +112,7 @@ const Sidebar: FC<SidebarProps> = (props) => {
         collapsed, collapsible, toggleCollapsed,
         collapsedWidth, width,
         dragEdge, dragThreshold, handle,
+        swipeToClose = true, swipeToOpen = false, openSidebar,
         accent, accentDark, accentLight,
         borderRadius, elevation,
         bg, bgLight, bgDark
@@ -121,6 +137,9 @@ const Sidebar: FC<SidebarProps> = (props) => {
         dragEdge={dragEdge}
         dragThreshold={dragThreshold}
         handle={handle}
+        swipeToClose={swipeToClose}
+        swipeToOpen={swipeToOpen}
+        open={openSidebar}
         className={className ? `sidebar ${className}` : 'sidebar'}
         style={style}
         accent={accent} accentDark={accentDark} accentLight={accentLight}

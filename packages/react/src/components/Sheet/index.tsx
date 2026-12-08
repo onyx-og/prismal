@@ -12,6 +12,7 @@ import { setBgStyle, BgConfig } from 'utils/colors';
 import { useTransitionState } from 'hooks/';
 import { SheetContext, SheetContextValue, SheetSide } from './context';
 import SheetArea, { SHEET_AREA_CLASS, SheetAreaProps, useSheetArea } from './area';
+import { useSheetSwipe } from './swipe';
 
 // useLayoutEffect warns when rendered on the server, where there is no DOM to look up anyway.
 const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
@@ -127,6 +128,22 @@ export interface SheetProps extends ComponentProps, BgConfig {
      * - an element: used as the handle as-is.
      */
     handle?: boolean | JSX.Element;
+    /**
+     * Swipes on the sheet (panel or backdrop) step through its states, one
+     * step per swipe. Toward the attached edge: expanded -> rail when
+     * `toggleCollapsed` is given, otherwise closes (needs `close`; a static
+     * sheet stops at the rail). Away from it: rail -> expanded. Edge sheets only.
+     */
+    swipeToClose?: boolean;
+    /**
+     * Opens the sheet when a touch starting at its edge -- of the window, or
+     * of the enclosing SheetArea -- swipes inward. Edge overlays only; needs
+     * `open`. Off by default: an edge swipe can compete with the browser's
+     * own (iOS Safari's back gesture starts at the left edge).
+     */
+    swipeToOpen?: boolean;
+    /** Callback to open the sheet, invoked by `swipeToOpen`. */
+    open?: () => void;
 }
 
 /**
@@ -174,7 +191,10 @@ const Sheet: FC<SheetProps> = (props) => {
         size,
         dragEdge = false,
         dragThreshold = DRAG_THRESHOLD,
-        handle = false
+        handle = false,
+        swipeToClose = false,
+        swipeToOpen = false,
+        open
     } = props;
 
     // A centred sheet is a dialog: it has no edge to collapse toward and no
@@ -204,6 +224,17 @@ const Sheet: FC<SheetProps> = (props) => {
         close?.();
         onClose?.();
     }, [close, onClose]);
+
+    const onSwipeStart = useSheetSwipe({
+        side, enabled: !isCentered, isStatic, visible, collapsed,
+        swipeToClose, swipeToOpen,
+        close: close || onClose ? doClose : undefined,
+        open,
+        // Only a sheet that offers a collapsed form steps through the rail:
+        // useSidebar hands every sidebar a toggleCollapsed, collapsible or not.
+        toggleCollapsed: (collapsible || !!handle || dragEdge || collapsed) ? toggleCollapsed : undefined,
+        area: contained ? target : null
+    });
 
     // --- Edge drag ---------------------------------------------------------
     const dragRef = useRef<{ start: number, wasCollapsed: boolean } | null>(null);
@@ -428,14 +459,14 @@ const Sheet: FC<SheetProps> = (props) => {
     // transition and no close affordance -- the panel is just a Card in the
     // layout, which only animates when it collapses.
     if (isStatic) {
-        return <div data-id={dataId} className={sheetClass} style={style_}>
+        return <div data-id={dataId} className={sheetClass} style={style_} onTouchStart={onSwipeStart}>
             {panel}
         </div>
     }
 
     if (!shouldRender) return <></>;
 
-    const component = <div data-id={dataId} className={sheetClass} style={style_}>
+    const component = <div data-id={dataId} className={sheetClass} style={style_} onTouchStart={onSwipeStart}>
         <div className={bgClass} onClick={doClose}></div>
         {panel}
     </div>;
