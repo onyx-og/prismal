@@ -69,7 +69,8 @@ const compact: ThemePreset = {
     name: 'compact',
     tokens: {
         density: .75,
-        fontSize: { sm: '.8125rem', md: '.9375rem' },
+        // Multiples of the fluid base, so compact text still grows with the viewport.
+        fontSize: { sm: .8125, md: .9375 },
         // Density alone would take buttons to ~28px on top of the smaller
         // font; these keep them at 28 / 34 / 40px, in em so they still follow
         // a button whose font is changed.

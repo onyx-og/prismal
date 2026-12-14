@@ -37,8 +37,16 @@ import type { FieldStyles } from 'components/Form/styles';
 export interface PresetTokens extends ThemeConfig {
     /** Steps of the radius scale, e.g. `{ md: '.75rem' }`. */
     radius?: Partial<Record<RadiusToken, string>>;
-    /** Steps of the type scale. */
-    fontSize?: Partial<Record<SizeToken, string>>;
+    /**
+     * The type scale's base (md). Prismal's is fluid, 1rem to 1.17rem with
+     * the viewport; `'1rem'` fixes it. Every step is a multiple of it.
+     */
+    fontBase?: string;
+    /**
+     * Steps of the type scale: a number is a multiple of the base (so it
+     * stays fluid), a string a fixed size.
+     */
+    fontSize?: Partial<Record<SizeToken, string | number>>;
     fontWeight?: Partial<Record<WeightToken, string | number>>;
     /** Steps of the elevation scale, and the floating-panel shadow. */
     elevation?: Partial<Record<0 | 1 | 2 | 3 | 4 | 5 | 'overlay', string>>;
@@ -108,14 +116,26 @@ const SPACE_STEPS = ['.25rem', '.5rem', '.75rem', '1rem', '1.5rem', '2rem', '3re
 
 const clean = (v: string | number) => String(v).replace(/[;{}<>]/g, '');
 
+// The type scale's steps as multiples of --prismal-font-base (vars.scss).
+const FONT_STEPS: Record<SizeToken, number> = { xs: .75, sm: .875, md: 1, lg: 1.125, xl: 1.5 };
+const fontStep = (n: number) => `calc(var(--prismal-font-base) * ${clean(n)})`;
+
 /** Turns PresetTokens into custom-property declarations. */
 const tokenVars = (t: PresetTokens | undefined): Record<string, string> => {
     if (!t) return {};
     const out: Record<string, string> = {};
-    const { radius, fontSize, fontWeight, elevation, density, borderWidth, borderWidthThick, vars, ...palette } = t;
+    const { radius, fontBase, fontSize, fontWeight, elevation, density, borderWidth, borderWidthThick, vars, ...palette } = t;
     if (Object.keys(palette).length) Object.assign(out, setThemeStyle({}, palette));
     for (const [k, v] of Object.entries(radius ?? {})) out[`--prismal-radius-${k}`] = clean(v);
-    for (const [k, v] of Object.entries(fontSize ?? {})) out[`--prismal-font-size-${k}`] = clean(v);
+    // A step's calc() resolves where it is declared, so a new base re-declares
+    // every step beside it (mirrors the steps in vars.scss).
+    if (fontBase) {
+        out['--prismal-font-base'] = clean(fontBase);
+        for (const [k, n] of Object.entries(FONT_STEPS)) out[`--prismal-font-size-${k}`] = fontStep(n);
+    }
+    for (const [k, v] of Object.entries(fontSize ?? {})) {
+        out[`--prismal-font-size-${k}`] = typeof v === 'number' ? fontStep(v) : clean(v);
+    }
     for (const [k, v] of Object.entries(fontWeight ?? {})) out[`--prismal-font-weight-${k}`] = clean(v);
     for (const [k, v] of Object.entries(elevation ?? {})) {
         out[k === 'overlay' ? '--prismal-shadow-overlay' : `--prismal-elevation-${k}`] = clean(v);

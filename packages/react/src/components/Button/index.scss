@@ -1,6 +1,7 @@
-// Sizing: the font is a step of the surrounding text (em), so buttons follow
-// the fluid body type; height and padding are in em of the button's own font,
-// so a button whose font is changed keeps its proportions. Density scales the block axis
+// Sizing: the font is a step of the fluid type scale (--prismal-font-size-*),
+// so a button is the same size wherever it sits and grows with the viewport
+// like body text; height and padding are in em of the button's own font, so
+// a button whose font is changed keeps its proportions. Density scales the block axis
 // (height, vertical padding) only; side padding keeps the label legible.
 // Size slots (any of them settable from a theme, a preset's `vars`, or plain
 // CSS): --prismal-button-padding-<size> / -height-<size>, then the
@@ -271,7 +272,7 @@ $radius: var(--border-radius, #{slots.chain(('button-root-radius'), var(--prisma
         // Size slot, then all-sizes slot, then the default (em, so it follows
         // the size's font; scaled by density).
         padding: var(--prismal-button-root-padding, var(--prismal-button-padding-xs, var(--prismal-button-padding, calc(.15em * var(--prismal-density, 1)) .5em)));
-        font-size: #{slots.chain(('button-root-size'), 0.75em)};
+        font-size: #{slots.chain(('button-root-size'), var(--prismal-font-size-xs))};
 
         &.btn-circle {
             width: var(--prismal-button-root-height, var(--prismal-button-height-xs, var(--prismal-button-height, calc(2em * var(--prismal-density, 1)))));
@@ -285,7 +286,7 @@ $radius: var(--border-radius, #{slots.chain(('button-root-radius'), var(--prisma
         // Size slot, then all-sizes slot, then the default (em, so it follows
         // the size's font; scaled by density).
         padding: var(--prismal-button-root-padding, var(--prismal-button-padding-sm, var(--prismal-button-padding, calc(.2em * var(--prismal-density, 1)) .75em)));
-        font-size: #{slots.chain(('button-root-size'), 0.875em)};
+        font-size: #{slots.chain(('button-root-size'), var(--prismal-font-size-sm))};
 
         &.btn-circle {
             width: var(--prismal-button-root-height, var(--prismal-button-height-sm, var(--prismal-button-height, calc(2.29em * var(--prismal-density, 1)))));
@@ -294,7 +295,7 @@ $radius: var(--border-radius, #{slots.chain(('button-root-radius'), var(--prisma
     }
 
     &.btn-md {
-        font-size: #{slots.chain(('button-root-size'), 1em)};
+        font-size: #{slots.chain(('button-root-size'), var(--prismal-font-size-md))};
         height: var(--prismal-button-root-height, var(--prismal-button-height-md, var(--prismal-button-height, calc(2.5em * var(--prismal-density, 1)))));
         min-width: var(--prismal-button-root-height, var(--prismal-button-height-md, var(--prismal-button-height, calc(2.5em * var(--prismal-density, 1)))));
         // Size slot, then all-sizes slot, then the default (em, so it follows
@@ -313,7 +314,7 @@ $radius: var(--border-radius, #{slots.chain(('button-root-radius'), var(--prisma
         // Size slot, then all-sizes slot, then the default (em, so it follows
         // the size's font; scaled by density).
         padding: var(--prismal-button-root-padding, var(--prismal-button-padding-lg, var(--prismal-button-padding, calc(.3em * var(--prismal-density, 1)) 1.25em)));
-        font-size: #{slots.chain(('button-root-size'), 1.125em)};
+        font-size: #{slots.chain(('button-root-size'), var(--prismal-font-size-lg))};
 
         &.btn-circle {
             width: var(--prismal-button-root-height, var(--prismal-button-height-lg, var(--prismal-button-height, calc(2.67em * var(--prismal-density, 1)))));

@@ -267,7 +267,21 @@ font: height and padding follow the text, so a control whose font is changed
 (or that sits in larger fluid body text) keeps its proportions. Density
 scales the block axis only -- height and vertical padding -- and leaves side
 padding alone, so labels keep their breathing room in a compact theme.
-Button's font is a step of the surrounding text (`.75em` … `1.125em`).
+Button's font is a step of the type scale.
+
+## The type scale
+
+Every `--prismal-font-size-*` step is a multiple of `--prismal-font-base`
+(xs .75, sm .875, md 1, lg 1.125, xl 1.5), and the base is fluid: `1rem` up
+to a 400px viewport, growing linearly to `1.17rem` at 1000px. Body text and
+controls share it, so they grow together; it is rem underneath, so the
+user's font setting still applies; and a component's text is the same size
+wherever it sits (a button in a heading doesn't grow with the heading -- set
+its `size` or `styles.root.size` for that).
+
+A preset sets the base with `tokens.fontBase` (`'1rem'` for a fixed scale)
+and single steps with `tokens.fontSize`: a number is a multiple of the base,
+so `{ sm: .8125 }` stays fluid; a string is a fixed size.
 
 ## Theme presets
 
