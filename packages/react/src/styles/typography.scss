@@ -1,22 +1,24 @@
 @use './vars.scss';
-@use './utils.scss';
+
+// The heading steps of the fluid type scale (--prismal-font-size-h1..h6, see
+// vars.scss): rem-based, so a heading is the same size wherever it sits.
 
 @mixin f1 {
-  @include utils.font-size(2em, 2.5em);
+  font-size: var(--prismal-font-size-h1);
 }
 @mixin f2 {
-  @include utils.font-size(1.5em, 2em);
+  font-size: var(--prismal-font-size-h2);
 }
 @mixin f3 {
-  @include utils.font-size(1.17em, 1.5em);
+  font-size: var(--prismal-font-size-h3);
 }
 @mixin f4 {
-  @include utils.font-size(1em, 1.17em);
+  font-size: var(--prismal-font-size-h4);
 }
 @mixin f5 {
-  @include utils.font-size(.83em, 1);
+  font-size: var(--prismal-font-size-h5);
 }
 @mixin f6 {
   font-family: vars.$font-body;
-  @include utils.font-size(.67em, .83em);
+  font-size: var(--prismal-font-size-h6);
 }

@@ -279,6 +279,12 @@ user's font setting still applies; and a component's text is the same size
 wherever it sits (a button in a heading doesn't grow with the heading -- set
 its `size` or `styles.root.size` for that).
 
+Headings have their own steps, `--prismal-font-size-h1` … `-h6`: a
+ratio of the base that widens with the viewport too (h1 is 2x the base at
+400px and 2.5x at 1000px: 32px to 46.8px by default), so the hierarchy opens
+up on large screens. They are rem-based like the rest, so a heading is the
+same size wherever it sits.
+
 A preset sets the base with `tokens.fontBase` (`'1rem'` for a fixed scale)
 and single steps with `tokens.fontSize`: a number is a multiple of the base,
 so `{ sm: .8125 }` stays fluid; a string is a fixed size.

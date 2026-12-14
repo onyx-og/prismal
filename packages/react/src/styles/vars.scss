@@ -66,6 +66,16 @@
     --prismal-font-size-md: var(--prismal-font-base);
     --prismal-font-size-lg: calc(var(--prismal-font-base) * 1.125);
     --prismal-font-size-xl: calc(var(--prismal-font-base) * 1.5);
+    // Headings: a ratio of the base that itself widens with the viewport (h1
+    // 2x at 400px to 2.5x at 1000px), on top of the base's own growth. The
+    // slope is set so each reaches its upper ratio at 1000px; with a fixed
+    // base (a preset's fontBase) the clamp still caps it there.
+    --prismal-font-size-h1: clamp(calc(var(--prismal-font-base) * 2), calc(var(--prismal-font-base) * 2 + (100vw - 400px) * 0.0156), calc(var(--prismal-font-base) * 2.5));
+    --prismal-font-size-h2: clamp(calc(var(--prismal-font-base) * 1.5), calc(var(--prismal-font-base) * 1.5 + (100vw - 400px) * 0.0156), calc(var(--prismal-font-base) * 2));
+    --prismal-font-size-h3: clamp(calc(var(--prismal-font-base) * 1.17), calc(var(--prismal-font-base) * 1.17 + (100vw - 400px) * 0.0103), calc(var(--prismal-font-base) * 1.5));
+    --prismal-font-size-h4: clamp(calc(var(--prismal-font-base) * 1), calc(var(--prismal-font-base) * 1 + (100vw - 400px) * 0.0053), calc(var(--prismal-font-base) * 1.17));
+    --prismal-font-size-h5: clamp(calc(var(--prismal-font-base) * 0.83), calc(var(--prismal-font-base) * 0.83 + (100vw - 400px) * 0.0053), calc(var(--prismal-font-base) * 1));
+    --prismal-font-size-h6: clamp(calc(var(--prismal-font-base) * 0.67), calc(var(--prismal-font-base) * 0.67 + (100vw - 400px) * 0.00499), calc(var(--prismal-font-base) * 0.83));
     --prismal-font-weight-regular: 400;
     --prismal-font-weight-medium: 500;
     --prismal-font-weight-semibold: 600;
