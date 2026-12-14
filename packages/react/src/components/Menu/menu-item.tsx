@@ -73,7 +73,8 @@ const MenuItem: React.FC<MenuItemProps> = (props) => {
     const { collapsed, inSheet, side, expand } = useSheetContext();
     const isIconOnly = iconOnly ?? collapsed;
 
-    const { isVertical: menuIsVertical } = useMenuContext();
+    const menuContext = useMenuContext();
+    const { isVertical: menuIsVertical } = menuContext;
     const inSidebar = inSheet && isVerticalSide(side);
     const isVertical = menuIsVertical || inSidebar;
 
@@ -217,7 +218,9 @@ const MenuItem: React.FC<MenuItemProps> = (props) => {
 
         return (
             <Dropdown type="default" hover toggleElement={content}>
-                <MenuContext.Provider value={{ isVertical: true, spacing: 'xs', depth: 1 }}>
+                {/* Keeps the styles tree and depth: the dropdown is portaled,
+                    so the nested Menu writes its own variables. */}
+                <MenuContext.Provider value={{ ...menuContext, isVertical: true, spacing: 'xs' }}>
                     {children}
                 </MenuContext.Provider>
             </Dropdown>

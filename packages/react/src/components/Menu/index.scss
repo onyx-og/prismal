@@ -1,3 +1,14 @@
+@use '../../styles/slots';
+
+// Styles-tree slots (see styles.ts and proposals/styles-tree.md): every
+// value below that a `styles` tree can set is read through slots.read /
+// slots.chain, with today's value as the fallback -- a Menu without a tree
+// renders exactly as before. Modes and depth are resolved by Menu itself
+// before it writes the variables; only states and schemes are chosen here.
+$item-radius: slots.chain(('menu-item-radius'), var(--border-radius, var(--prismal-radius, 6px)));
+$item-padding: slots.chain(('menu-item-padding'), var(--prismal-space-2) var(--prismal-space-3));
+$item-padding-icon-only: slots.chain(('menu-item-padding'), var(--prismal-space-2) 0);
+
 .prismal-menu {
     position: relative;
     display: flex;
@@ -54,12 +65,12 @@
     min-width: 0;
 
     .prismal-menu-item {
-        padding: var(--prismal-space-2) var(--prismal-space-3);
-        border-radius: var(--border-radius, var(--prismal-radius, 6px));
+        padding: $item-padding;
+        border-radius: $item-radius;
         width: 100%;
 
         &.is-icon-only {
-            padding: var(--prismal-space-2) 0;
+            padding: $item-padding-icon-only;
         }
     }
 
@@ -76,9 +87,14 @@
         .prismal-menu-submenu-inner {
             overflow: hidden;
             min-height: 0;
-            padding-left: var(--prismal-space-3);
+            padding-left: slots.chain(('menu-submenu-indent'), var(--prismal-space-3));
             margin-left: 0.85rem;
-            border-left: var(--prismal-border-width) solid var(--prismal-border, rgba(127, 127, 127, 0.2));
+            border-left: var(--prismal-border-width) solid;
+            @include slots.read(border-left-color, ('menu-submenu-rail'), var(--prismal-border, rgba(127, 127, 127, 0.2)), $schemes: true);
+
+            .prismal-menu-items {
+                gap: slots.chain(('menu-submenu-gap'), var(--menu-item-padding, 0.25rem));
+            }
             margin-top: var(--prismal-space-1);
             margin-bottom: var(--prismal-space-1);
         }
@@ -92,7 +108,11 @@
 .prismal-menu-item {
     display: flex;
     align-items: center;
-    gap: 0.5em;
+    justify-content: slots.chain(('menu-item-justify'), normal);
+    gap: slots.chain(('menu-item-gap'), 0.5em);
+    font-size: slots.chain(('menu-item-size'), inherit);
+    font-weight: slots.chain(('menu-item-weight'), inherit);
+    @include slots.read(background-color, ('menu-item-bg'), transparent, $schemes: true);
     min-width: 0;
     max-width: 100%;
     cursor: pointer;
@@ -106,15 +126,29 @@
 
     // Links, whether the row itself or a link in its label, read as menu
     // items: no underline, no visited purple.
-    &,
+    @include slots.read(color, ('menu-item-color'), inherit, $schemes: true);
+    text-decoration: none;
+
     & a {
         color: inherit;
         text-decoration: none;
     }
 
-    & a:visited,
-    &.is-link:visited {
+    & a:visited {
         color: inherit;
+    }
+
+    // Hover and open only paint when the tree asks: unset, they fall back to
+    // the item's own values.
+    // Not the current item: it keeps its own look under the pointer.
+    &:is(a, [role='button']):not(.is-current):hover {
+        @include slots.read(background-color, ('menu-item-hover-bg', 'menu-item-bg'), transparent, $schemes: true);
+        @include slots.read(color, ('menu-item-hover-color', 'menu-item-color'), inherit, $schemes: true);
+    }
+
+    &.is-expanded {
+        @include slots.read(background-color, ('menu-item-open-bg', 'menu-item-bg'), transparent, $schemes: true);
+        @include slots.read(color, ('menu-item-open-color', 'menu-item-color'), inherit, $schemes: true);
     }
 
     &:focus-visible {
@@ -123,33 +157,53 @@
     }
 
     // The item for the page being shown.
+    // The current item keeps its own defaults (accent ink, semibold) rather
+    // than falling back to the plain item's slots, so setting `item.color`
+    // never hides which item is current.
     &.is-current {
-        color: var(--color-primary);
-        font-weight: var(--prismal-font-weight-semibold);
+        @include slots.read(color, ('menu-item-current-color'), var(--color-primary), $schemes: true);
+        font-weight: slots.chain(('menu-item-current-weight'), var(--prismal-font-weight-semibold));
+        font-size: slots.chain(('menu-item-current-size', 'menu-item-size'), inherit);
+        @include slots.read(background-color, ('menu-item-current-bg'), transparent, $schemes: true);
 
         & a {
             color: inherit;
         }
+
+        .prismal-menu-item-icon {
+            @include slots.read(color, ('menu-icon-current-color', 'menu-icon-color'), inherit, $schemes: true);
+        }
+
+        .prismal-menu-item-label {
+            @include slots.read(color, ('menu-label-current-color', 'menu-label-color'), inherit, $schemes: true);
+            font-weight: slots.chain(('menu-label-current-weight', 'menu-label-weight'), inherit);
+        }
     }
 
     .prismal-menu-item-icon {
-        display: inline-flex;
+        display: slots.chain(('menu-icon-hidden'), inline-flex);
+        font-size: slots.chain(('menu-icon-size'), inherit);
+        @include slots.read(color, ('menu-icon-color'), inherit, $schemes: true);
         align-items: center;
         justify-content: center;
         flex: 0 0 auto;
     }
 
     .prismal-menu-item-label {
+        font-size: slots.chain(('menu-label-size'), inherit);
+        font-weight: slots.chain(('menu-label-weight'), inherit);
+        @include slots.read(color, ('menu-label-color'), inherit, $schemes: true);
         min-width: 0;
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
-        display: flex;
+        display: slots.chain(('menu-label-hidden'), flex);
         flex: 1 1 auto;
     }
 
     .prismal-menu-item-chevron {
-        display: inline-flex;
+        display: slots.chain(('menu-chevron-hidden'), inline-flex);
+        @include slots.read(color, ('menu-chevron-color'), inherit, $schemes: true);
         align-items: center;
         justify-content: center;
         flex: 0 0 auto;
@@ -166,7 +220,7 @@
     // Icon-only form, used inside a collapsed Sidebar or via `iconOnly`.
     // The label is not rendered at all, so nothing can force the rail wider.
     &.is-icon-only {
-        justify-content: center;
+        justify-content: slots.chain(('menu-item-justify'), center);
         gap: 0;
 
         .prismal-menu-item-icon {
@@ -202,17 +256,18 @@
     }
 
     .prismal-menu-item {
-        padding: var(--prismal-space-2) var(--prismal-space-3);
-        border-radius: var(--border-radius, var(--prismal-radius, 6px));
+        padding: $item-padding;
+        border-radius: $item-radius;
         width: 100%;
 
         &.is-icon-only {
-            padding: var(--prismal-space-2) 0;
+            padding: $item-padding-icon-only;
         }
 
         // Padded rows have room for a highlight, not just the colour.
         &.is-current {
-            background-color: color-mix(in srgb, var(--color-primary-light) 18%, transparent);
+            @include slots.read(background-color, ('menu-item-current-bg'),
+                color-mix(in srgb, var(--color-primary-light) 18%, transparent), $schemes: true);
         }
     }
 
@@ -229,9 +284,14 @@
         .prismal-menu-submenu-inner {
             overflow: hidden;
             min-height: 0;
-            padding-left: var(--prismal-space-3);
+            padding-left: slots.chain(('menu-submenu-indent'), var(--prismal-space-3));
             margin-left: 0.85rem;
-            border-left: var(--prismal-border-width) solid var(--prismal-border, rgba(127, 127, 127, 0.2));
+            border-left: var(--prismal-border-width) solid;
+            @include slots.read(border-left-color, ('menu-submenu-rail'), var(--prismal-border, rgba(127, 127, 127, 0.2)), $schemes: true);
+
+            .prismal-menu-items {
+                gap: slots.chain(('menu-submenu-gap'), var(--menu-item-padding, 0.25rem));
+            }
             margin-top: var(--prismal-space-1);
             margin-bottom: var(--prismal-space-1);
         }
@@ -255,8 +315,8 @@
         }
 
         .prismal-menu-item {
-            padding: var(--prismal-space-2) var(--prismal-space-3);
-            border-radius: var(--border-radius, var(--prismal-radius, 6px));
+            padding: $item-padding;
+            border-radius: $item-radius;
             width: 100%;
             box-sizing: border-box;
 

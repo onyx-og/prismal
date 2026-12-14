@@ -1,4 +1,6 @@
-import { CSSProperties, ReactNode, useCallback, useEffect, useRef, useState } from "react";
+import { CSSProperties, ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { stylesToVars, slotNames as listSlotNames } from 'utils/styles';
+import { menuSlots, MenuStyles } from './styles';
 import ComponentProps from "../Component";
 import { setAccentStyle } from 'utils/colors';
 import { setBorderRadius } from 'utils/';
@@ -47,6 +49,12 @@ export interface MenuProps extends ComponentProps {
      * - 'vertical': vertical list with inline collapsible submenus (default inside sidebars).
      */
     mode?: 'horizontal' | 'vertical';
+    /**
+     * Styles for the menu's parts, states, modes and depths, compiled to
+     * `--prismal-menu-*` variables (see MenuStyles). Nested menus inherit it.
+     * Plain CSS can set the same variables.
+     */
+    styles?: MenuStyles;
 }
 
 const spacingMap = {
@@ -68,7 +76,7 @@ const Menu: React.FC<MenuProps> = (props) => {
     const { className, style, 
         accent, accentDark, accentLight,
         spacing = 'md', children, data,
-        mode
+        mode, styles
     } = props;
 
     const parentContext = useMenuContext();
@@ -78,11 +86,21 @@ const Menu: React.FC<MenuProps> = (props) => {
     // there items adapt to the panel's width instead (ellipsis truncation, or
     // icon-only when the panel is collapsed). A top/bottom sheet is a bar and
     // stays a row, so it keeps the overflow behaviour.
-    const { inSheet, side } = useSheetContext();
+    const { inSheet, side, collapsed: sheetCollapsed } = useSheetContext();
     const inSidebar = inSheet && isVerticalSide(side);
     const isVertical = mode ? mode === 'vertical' : (inSidebar || parentContext.isVertical);
 
+    // The tree: this Menu's own, else the one an enclosing Menu hands down.
+    const tree = styles ?? parentContext.styles;
+    const depth = parentContext.depth + 1;
+    const ownSlotNames = useMemo(() => listSlotNames(menuSlots, tree as any), [tree]);
+    const slotVars = useMemo(() => stylesToVars(menuSlots, tree as any, {
+        modes: [isVertical ? 'vertical' : 'horizontal', ...(sheetCollapsed ? ['collapsed'] : [])],
+        depth
+    }, parentContext.slotNames), [tree, isVertical, sheetCollapsed, depth, parentContext.slotNames]);
+
     const style_ = {
+        ...slotVars,
         ...style,
         '--menu-item-padding': spacingMap[spacing]
     } as CSSProperties;
@@ -154,16 +172,18 @@ const Menu: React.FC<MenuProps> = (props) => {
 
     setAccentStyle(style_, { accent, accentLight, accentDark });
 
-    const contextValue = {
+    const contextValue = useMemo(() => ({
         isVertical,
         spacing,
-        depth: parentContext.depth + 1
-    };
+        depth,
+        styles: tree,
+        slotNames: ownSlotNames
+    }), [isVertical, spacing, depth, tree, ownSlotNames]);
 
     if (isVertical) {
         return (
             <MenuContext.Provider value={contextValue}>
-                <div className={menuClass} style={style_} ref={wrapperRef}>
+                <div className={menuClass} style={style_} ref={wrapperRef} data-depth={depth}>
                     <div className="prismal-menu-items">{items}</div>
                 </div>
             </MenuContext.Provider>
@@ -172,7 +192,7 @@ const Menu: React.FC<MenuProps> = (props) => {
 
     return (
         <MenuContext.Provider value={contextValue}>
-            <div className={menuClass} style={style_} ref={wrapperRef}>
+            <div className={menuClass} style={style_} ref={wrapperRef} data-depth={depth}>
                 <div className="prismal-menu-measure" aria-hidden="true" ref={measureRef}>
                     {items}
                 </div>
@@ -190,6 +210,6 @@ const Menu: React.FC<MenuProps> = (props) => {
     );
 }
 
-export { MenuItem, MenuContext, useMenuContext };
-export type { MenuItemProps };
+export { MenuItem, MenuContext, useMenuContext, menuSlots };
+export type { MenuItemProps, MenuStyles };
 export default Menu;

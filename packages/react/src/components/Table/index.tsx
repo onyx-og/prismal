@@ -8,6 +8,8 @@ import Button from "../Button";
 
 import "./index.scss";
 import { setAccentStyle } from "utils/";
+import { compileStyles } from "utils/styles";
+import { tableSlots, TableStyles } from "./styles";
 
 /**
  * @typedef {ReactNode} CellData
@@ -55,6 +57,12 @@ export interface TableProps extends ComponentProps {
     /** [DRAFT] Appends the next page when the bottom of the table becomes visible,
      * instead of pager navigation. Fires `onPageMove` on each advance. */
     infiniteScroll?: boolean;
+    /**
+     * Styles for the head, rows (with striping and hover), cells, row
+     * headers and caption, compiled to `--prismal-table-*` variables (see
+     * TableStyles).
+     */
+    styles?: TableStyles;
 }
 
 /**
@@ -149,7 +157,8 @@ const Table = forwardRef((props: TableProps, ref: ForwardedRef<TableRefType>) =>
         header, footer,
         pagerInHeader = false,
         refresh = false, onRefresh,
-        infiniteScroll = false
+        infiniteScroll = false,
+        styles
     } = props;
 
     const pagination = props.pagination ?? (pageSize != null || infiniteScroll);
@@ -440,7 +449,13 @@ const Table = forwardRef((props: TableProps, ref: ForwardedRef<TableRefType>) =>
         setOrder: (keyX: string, order: 'asc' | 'desc' = 'asc') => setOrder([keyX, order])
     }), [currentPage, pageCount, moveToPage, orderBy]);
 
-    let style_: CSSProperties = {};
+    const slotVars: { [key: string]: string } = compileStyles(tableSlots, styles as any);
+    // Cells have no border by default; giving them a colour turns them on
+    // at the hairline width. Plain CSS sets --prismal-table-cell-border-width.
+    if (Object.keys(slotVars).some(k => k.startsWith('--prismal-table-cell-border'))) {
+        slotVars['--prismal-table-cell-border-width'] = 'var(--prismal-border-width)';
+    }
+    let style_: CSSProperties = { ...slotVars } as CSSProperties;
     setAccentStyle(style_, { accent, accentLight, accentDark });
     if (style) style_ = { ...style_, ...style };
 
@@ -469,3 +484,5 @@ const Table = forwardRef((props: TableProps, ref: ForwardedRef<TableRefType>) =>
 Table.displayName = 'Table';
 
 export default Table;
+export { tableSlots };
+export type { TableStyles };

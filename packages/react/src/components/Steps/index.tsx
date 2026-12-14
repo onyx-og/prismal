@@ -1,7 +1,9 @@
-import { FC, ReactNode, CSSProperties } from 'react';
+import { FC, ReactNode, CSSProperties, useMemo } from 'react';
 import ComponentProps from '../Component';
 import Icon from '../Icon';
 import { setAccentStyle } from '../../utils/colors';
+import { compileStyles } from '../../utils/styles';
+import { stepsSlots, StepsStyles } from './styles';
 import './index.scss';
 
 /**
@@ -49,6 +51,11 @@ export interface StepsProps extends ComponentProps {
      * current step and the total.
      */
     'aria-label'?: string;
+    /**
+     * Styles for the markers, line, labels and descriptions, per state and
+     * mode, compiled to `--prismal-steps-*` variables (see StepsStyles).
+     */
+    styles?: StepsStyles;
 }
 
 /**
@@ -72,9 +79,14 @@ const Steps: FC<StepsProps> = (props) => {
         onStepClick,
         className, style,
         accent, accentLight, accentDark,
+        styles,
     } = props;
 
-    let style_: { [key: string]: any } = { '--prismal-steps-count': steps.length };
+    const slotVars = useMemo(
+        () => compileStyles(stepsSlots, styles as any, { modes: [type, orientation] }),
+        [styles, type, orientation]);
+
+    let style_: { [key: string]: any } = { ...slotVars, '--prismal-steps-count': steps.length };
     setAccentStyle(style_, { accent, accentLight, accentDark });
     if (style) style_ = { ...style_, ...style };
 
@@ -119,4 +131,5 @@ const Steps: FC<StepsProps> = (props) => {
 };
 
 export default Steps;
-export { Steps };
+export { Steps, stepsSlots };
+export type { StepsStyles };

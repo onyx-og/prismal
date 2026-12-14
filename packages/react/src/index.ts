@@ -20,13 +20,21 @@ import DateInput from "./components/Form/DateInput";
 import DateInputCombo, { DateRange } from "./components/Form/DateInputCombo";
 import Textarea, { TextareaProps } from "./components/Form/Textarea";
 import Divider, { DividerProps } from "./components/Divider";
-import Steps, { StepsProps, StepItem } from "./components/Steps";
+import Steps, { StepsProps, StepItem, stepsSlots } from "./components/Steps";
+import type { StepsStyles } from "./components/Steps";
 import Group, { GroupProps, GroupSelection } from "./components/Group";
 import FloatingActionMenu, { FloatingActionMenuProps, FloatingAction } from "./components/FloatingActionMenu";
 import Marquee from "./components/Marquee";
 import Dropdown from "./components/Dropdown";
 import Tooltip from "./components/Tooltip";
-import Menu, {MenuItem, MenuItemData, MenuContext, useMenuContext, MenuProps, MenuItemProps} from "./components/Menu";
+import Menu, {MenuItem, MenuItemData, MenuContext, useMenuContext, MenuProps, MenuItemProps, MenuStyles, menuSlots} from "./components/Menu";
+import {
+    compileStyles, stylesToVars, mergeStyles, defineSlots, slotVar, resolveSlotValue, resolveColor
+} from "./utils/styles";
+import type {
+    SlotManifest, SlotPart, SlotKind, StylesContext, Raw,
+    SpaceValue, ColorValue, SizeValue, WeightValue, RadiusValue, ShadowValue, JustifyValue, AlignValue
+} from "./utils/styles";
 import List from "./components/List";
 import Masonry from "./components/Masonry";
 import Modal from "./components/Modal";
@@ -44,7 +52,8 @@ import Theme from "./components/Theme";
 import Card, {CardProps} from "./components/Card";
 import Slider, { SliderAnimation } from "./components/Slider";
 import Header from "./components/Header";
-import Table, { TableProps, TableRefType, CellData } from "./components/Table";
+import Table, { TableProps, TableRefType, CellData, tableSlots } from "./components/Table";
+import type { TableStyles } from "./components/Table";
 import Form from "./components/Form";
 import {InputRefType} from "./components/Form/types";
 import LazyItem from "./components/LazyItem";
@@ -55,8 +64,10 @@ import Tabs from "./components/Tabs";
 import Accordion from "./components/Accordion";
 import View, { ViewItem } from "./components/View";
 import Chip, { ChipProps, ChipType } from "./components/Chip";
-import Breadcrumb, { BreadcrumbItem, BreadcrumbProps, BreadcrumbItemProps, BreadcrumbItemConfig } from "./components/Breadcrumb";
-import Gallery, { GalleryProps } from "./components/Gallery";
+import Breadcrumb, { BreadcrumbItem, BreadcrumbProps, BreadcrumbItemProps, BreadcrumbItemConfig, breadcrumbSlots } from "./components/Breadcrumb";
+import type { BreadcrumbStyles } from "./components/Breadcrumb";
+import Gallery, { GalleryProps, gallerySlots } from "./components/Gallery";
+import type { GalleryStyles } from "./components/Gallery";
 import Sandbox, { SandboxProps } from "./components/Sandbox";
 import Canvas, { CanvasProps } from "./components/Canvas";
 import Diagram, { DiagramProps } from "./components/Canvas/flowchart";
@@ -172,7 +183,14 @@ export {Icon, Card, Modal, Alert, SearchBar, Sidebar, Sheet, SheetArea, useSheet
 export { Form, Select, TextInput, Toggle, NumberInput, FileInput, Range, DateInput, DateInputCombo, Textarea, InputRefType };
 export type { DateRange, TextareaProps };
 export { Dropdown, Tooltip };
-export { Menu, MenuItem, MenuItemData, MenuContext, useMenuContext };
+export { Menu, MenuItem, MenuItemData, MenuContext, useMenuContext, menuSlots };
+export type { MenuStyles, BreadcrumbStyles, StepsStyles, TableStyles, GalleryStyles };
+export { breadcrumbSlots, stepsSlots, tableSlots, gallerySlots };
+export { compileStyles, stylesToVars, mergeStyles, defineSlots, slotVar, resolveSlotValue, resolveColor };
+export type {
+    SlotManifest, SlotPart, SlotKind, StylesContext, Raw,
+    SpaceValue, ColorValue, SizeValue, WeightValue, RadiusValue, ShadowValue, JustifyValue, AlignValue
+};
 export type { MenuProps, MenuItemProps };
 export { LazyItem, ParallaxItem };
 export { Chip };

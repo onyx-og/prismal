@@ -1,6 +1,8 @@
 import { FC, ReactNode, Children, isValidElement, cloneElement, useMemo } from 'react';
 import ComponentProps from '../Component';
 import { setAccentStyle } from 'utils/colors';
+import { compileStyles } from 'utils/styles';
+import { breadcrumbSlots, BreadcrumbStyles } from './styles';
 import { setBorderRadius, setPadding, setBoxElevation } from 'utils/';
 import BreadcrumbItem, { BreadcrumbItemProps } from './BreadcrumbItem';
 import './index.scss';
@@ -27,6 +29,17 @@ export interface BreadcrumbProps extends ComponentProps {
     truncate?: boolean;
     /** Maximum width of each individual label (e.g. '120px' or 150). */
     maxLabelWidth?: string | number;
+    /**
+     * Text size of the trail, a step of the type scale. `lg` or `xl` for a
+     * breadcrumb used as a page title. Defaults to `md`.
+     */
+    size?: 'sm' | 'md' | 'lg' | 'xl';
+    /**
+     * Styles for the trail's parts and states, compiled to
+     * `--prismal-breadcrumb-*` variables (see BreadcrumbStyles). Instance
+     * props (`padding`, `borderRadius`, `size`) win over it.
+     */
+    styles?: BreadcrumbStyles;
 }
 
 const SEPARATOR_MAP = {
@@ -52,21 +65,26 @@ export const Breadcrumb: FC<BreadcrumbProps> = (props) => {
         className,
         style = {},
         accent, accentDark, accentLight,
-        borderRadius = 'sm',
-        padding = 's',
+        borderRadius,
+        padding,
         elevation = 0,
         children,
         truncate = false,
         maxLabelWidth,
+        size,
+        styles,
     } = props;
 
     let containerClass = 'prismal-breadcrumb';
+    if (size) containerClass = `${containerClass} size-${size}`;
     if (className) containerClass = `${containerClass} ${className}`;
 
-    let style_: { [key: string]: any } = { ...style };
+    const slotVars = useMemo(() => compileStyles(breadcrumbSlots, styles as any), [styles]);
+    let style_: { [key: string]: any } = { ...slotVars, ...style };
     setAccentStyle(style_, { accent, accentLight, accentDark });
-    if (borderRadius) setBorderRadius(style_, borderRadius);
-    if (padding) setPadding(style_, padding);
+    // Deferred: an unset prop leaves the tree (then the default) in charge.
+    setBorderRadius(style_, borderRadius, true);
+    setPadding(style_, padding, true);
     if (elevation !== undefined) setBoxElevation(style_, elevation);
 
     const separatorNode = useMemo(() => {
@@ -121,5 +139,7 @@ export const Breadcrumb: FC<BreadcrumbProps> = (props) => {
 
 export { BreadcrumbItem };
 export type { BreadcrumbItemProps } from './BreadcrumbItem';
+export { breadcrumbSlots };
+export type { BreadcrumbStyles };
 export default Breadcrumb;
 

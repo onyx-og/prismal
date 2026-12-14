@@ -1,14 +1,26 @@
 @use '../../styles/vars';
+@use '../../styles/slots';
 
-// Theme slots: --prismal-steps-gap, -bar-thickness, -marker-size.
+// Styles-tree slots (see styles.ts): --prismal-steps-<part>[-<state>]-<prop>.
+// The older --prismal-steps-gap, -bar-thickness and -marker-size are read
+// after the tree, so existing overrides keep working. Modes (bar/numbered,
+// horizontal/vertical) are resolved by Steps before it writes the variables.
+//
+// State colours stand on their own: a to-do step reads its state's slot,
+// then the part's base slot; done and current read only their own slot,
+// then their default -- so a base colour never hides which steps are done.
+
+$gap: slots.chain(('steps-root-gap'), var(--prismal-steps-gap, var(--prismal-space-2)));
+$todo-tint: color-mix(in srgb, var(--color-primary-light) 50%, transparent);
+
 .prismal-steps {
     display: grid;
-    gap: var(--prismal-steps-gap, var(--prismal-space-2));
+    gap: $gap;
     margin: 0;
     padding: 0;
     list-style: none;
     font-family: vars.$font-body;
-    font-size: var(--prismal-font-size-sm);
+    font-size: slots.chain(('steps-root-size'), var(--prismal-font-size-sm));
     color: var(--prismal-text);
 
     &.is-horizontal {
@@ -59,11 +71,14 @@
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
+        font-size: slots.chain(('steps-label-size'), inherit);
+        font-weight: slots.chain(('steps-label-weight'), inherit);
+        @include slots.read(color, ('steps-label-color'), inherit, $schemes: true);
     }
 
     .prismal-steps-description {
-        color: var(--prismal-text-muted);
-        font-size: var(--prismal-font-size-xs);
+        @include slots.read(color, ('steps-description-color'), var(--prismal-text-muted), $schemes: true);
+        font-size: slots.chain(('steps-description-size'), var(--prismal-font-size-xs));
     }
 
     .prismal-steps-sr {
@@ -82,30 +97,47 @@
 
     .is-todo {
         color: var(--prismal-text-muted);
+
+        .prismal-steps-label {
+            @include slots.read(color, ('steps-label-todo-color', 'steps-label-color'), inherit, $schemes: true);
+            font-weight: slots.chain(('steps-label-todo-weight', 'steps-label-weight'), inherit);
+        }
+    }
+
+    .is-done .prismal-steps-label {
+        @include slots.read(color, ('steps-label-done-color'), inherit, $schemes: true);
+        font-weight: slots.chain(('steps-label-done-weight', 'steps-label-weight'), inherit);
     }
 
     .is-current .prismal-steps-label {
-        font-weight: var(--prismal-font-weight-semibold);
+        @include slots.read(color, ('steps-label-current-color'), inherit, $schemes: true);
+        font-weight: slots.chain(('steps-label-current-weight'), var(--prismal-font-weight-semibold));
     }
 
     // --- bar: one segment per step ----------------------------------------
     &.type-bar {
+        $thickness: slots.chain(('steps-marker-size'), var(--prismal-steps-bar-thickness, 0.25rem));
+
         .prismal-steps-marker {
             display: block;
-            height: var(--prismal-steps-bar-thickness, 0.25rem);
-            border-radius: 999px;
-            background: color-mix(in srgb, var(--color-primary-light) 35%, transparent);
+            height: $thickness;
+            border-radius: slots.chain(('steps-marker-radius'), 999px);
+            @include slots.read(background, ('steps-marker-todo-bg', 'steps-marker-bg'),
+                color-mix(in srgb, var(--color-primary-light) 35%, transparent), $schemes: true);
         }
 
-        .is-done .prismal-steps-marker,
+        .is-done .prismal-steps-marker {
+            @include slots.read(background, ('steps-marker-done-bg'), var(--color-primary), $schemes: true);
+        }
+
         .is-current .prismal-steps-marker {
-            background: var(--color-primary);
+            @include slots.read(background, ('steps-marker-current-bg'), var(--color-primary), $schemes: true);
         }
 
         &.is-vertical {
             .prismal-steps-item,
             .prismal-steps-button {
-                grid-template-columns: var(--prismal-steps-bar-thickness, 0.25rem) minmax(0, 1fr);
+                grid-template-columns: $thickness minmax(0, 1fr);
                 gap: var(--prismal-space-3);
             }
 
@@ -118,7 +150,8 @@
 
     // --- numbered: markers joined by a line -------------------------------
     &.type-numbered {
-        --_marker: var(--prismal-steps-marker-size, 1.75rem);
+        --_marker: #{slots.chain(('steps-marker-size'), var(--prismal-steps-marker-size, 1.75rem))};
+        --_line: #{slots.chain(('steps-line-size'), 2px)};
 
         .prismal-steps-marker {
             position: relative;
@@ -126,10 +159,11 @@
             place-items: center;
             width: var(--_marker);
             height: var(--_marker);
-            border-radius: 50%;
-            border: 2px solid color-mix(in srgb, var(--color-primary-light) 50%, transparent);
-            background: var(--prismal-surface);
-            color: var(--prismal-text-muted);
+            border-radius: slots.chain(('steps-marker-radius'), 50%);
+            border: 2px solid;
+            @include slots.read(border-color, ('steps-marker-todo-border', 'steps-marker-border'), $todo-tint, $schemes: true);
+            @include slots.read(background, ('steps-marker-todo-bg', 'steps-marker-bg'), var(--prismal-surface), $schemes: true);
+            @include slots.read(color, ('steps-marker-todo-color', 'steps-marker-color'), var(--prismal-text-muted), $schemes: true);
             font-size: var(--prismal-font-size-xs);
             font-weight: var(--prismal-font-weight-semibold);
             line-height: 1;
@@ -137,14 +171,15 @@
         }
 
         .is-current .prismal-steps-marker {
-            border-color: var(--color-primary);
-            color: var(--color-primary);
+            @include slots.read(border-color, ('steps-marker-current-border'), var(--color-primary), $schemes: true);
+            @include slots.read(background, ('steps-marker-current-bg'), var(--prismal-surface), $schemes: true);
+            @include slots.read(color, ('steps-marker-current-color'), var(--color-primary), $schemes: true);
         }
 
         .is-done .prismal-steps-marker {
-            border-color: var(--color-primary);
-            background: var(--color-primary);
-            color: #fff;
+            @include slots.read(border-color, ('steps-marker-done-border'), var(--color-primary), $schemes: true);
+            @include slots.read(background, ('steps-marker-done-bg'), var(--color-primary), $schemes: true);
+            @include slots.read(color, ('steps-marker-done-color'), #fff, $schemes: true);
         }
 
         // The connecting line, drawn from each step toward the next.
@@ -155,14 +190,15 @@
         &.is-horizontal .prismal-steps-item:not(:last-child)::after {
             content: '';
             position: absolute;
-            top: calc(var(--_marker) / 2 - 1px);
+            top: calc(var(--_marker) / 2 - var(--_line) / 2);
             left: calc(var(--_marker) + var(--prismal-space-1));
-            right: calc(var(--prismal-space-1) - var(--prismal-steps-gap, var(--prismal-space-2)));
-            border-top: 2px solid color-mix(in srgb, var(--color-primary-light) 50%, transparent);
+            right: calc(var(--prismal-space-1) - #{$gap});
+            border-top: var(--_line) solid;
+            @include slots.read(border-top-color, ('steps-line-color'), $todo-tint, $schemes: true);
         }
 
         &.is-horizontal .prismal-steps-item.is-done:not(:last-child)::after {
-            border-top-color: var(--color-primary);
+            @include slots.read(border-top-color, ('steps-line-done-color'), var(--color-primary), $schemes: true);
         }
 
         &.is-vertical {
@@ -180,14 +216,15 @@
             .prismal-steps-item:not(:last-child)::after {
                 content: '';
                 position: absolute;
-                left: calc(var(--_marker) / 2 - 1px);
+                left: calc(var(--_marker) / 2 - var(--_line) / 2);
                 top: var(--_marker);
                 bottom: 0;
-                border-left: 2px solid color-mix(in srgb, var(--color-primary-light) 50%, transparent);
+                border-left: var(--_line) solid;
+                @include slots.read(border-left-color, ('steps-line-color'), $todo-tint, $schemes: true);
             }
 
             .prismal-steps-item.is-done:not(:last-child)::after {
-                border-left-color: var(--color-primary);
+                @include slots.read(border-left-color, ('steps-line-done-color'), var(--color-primary), $schemes: true);
             }
         }
     }

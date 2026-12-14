@@ -1,9 +1,14 @@
 @use '../../styles/vars';
+@use '../../styles/slots';
+
+// Styles-tree slots (see styles.ts): --prismal-table-<part>[-<state>]-<prop>.
+// Rows paint through a private --_row-bg so a hover colour can fall back to
+// whatever the row already is (striped or not).
 
 .prismal-table-container {
     display: flex;
     flex-direction: column;
-    gap: var(--prismal-space-2);
+    gap: slots.chain(('table-root-gap'), var(--prismal-space-2));
 
     .prismal-table-wrapper {
         overflow-x: auto;
@@ -26,18 +31,28 @@
     border-collapse: collapse;
     border: 0 solid var(--prismal-border);
     font-family: sans-serif;
-    font-size: var(--prismal-font-size-xs);
+    font-size: slots.chain(('table-root-size'), var(--prismal-font-size-xs));
     letter-spacing: 1px;
 
     caption {
         caption-side: bottom;
         padding: 10px;
-        font-weight: var(--prismal-font-weight-bold);
+        font-weight: slots.chain(('table-caption-weight'), var(--prismal-font-weight-bold));
+        font-size: slots.chain(('table-caption-size'), inherit);
+        text-align: slots.chain(('table-caption-align'), center);
+        @include slots.read(color, ('table-caption-color'), inherit, $schemes: true);
     }
 
     thead,
     tfoot {
-        background-color: color-mix(in srgb, var(--color-primary-light) 30%, transparent);
+        @include slots.read(background-color, ('table-head-bg'),
+            color-mix(in srgb, var(--color-primary-light) 30%, transparent), $schemes: true);
+    }
+
+    thead th {
+        @include slots.read(color, ('table-head-color'), inherit, $schemes: true);
+        font-weight: slots.chain(('table-head-weight'), var(--prismal-font-weight-bold));
+        font-size: slots.chain(('table-head-size'), inherit);
     }
 
     thead {
@@ -63,23 +78,47 @@
                     position: absolute;
                 }
             }
-            
         }
     }
-    
 
     th,
     td {
-        border: 0 solid var(--prismal-border);
-        padding: 8px 10px;
+        // No borders unless the tree gives them a colour (which also sets
+        // the width), or plain CSS sets --prismal-table-cell-border-width.
+        border: var(--prismal-table-cell-border-width, 0) solid;
+        @include slots.read(border-color, ('table-cell-border'), var(--prismal-border), $schemes: true);
+        padding: slots.chain(('table-cell-padding'), 8px 10px);
+    }
+
+    td {
+        text-align: slots.chain(('table-cell-align'), start);
     }
 
     td:last-of-type {
-        text-align: center;
+        text-align: slots.chain(('table-cell-align'), center);
     }
 
-    tbody>tr:nth-of-type(even) {
-        background-color: color-mix(in srgb, var(--color-primary-light) 30%, transparent);
+    tbody > tr > th[scope='row'] {
+        @include slots.read(color, ('table-rowhead-color'), inherit, $schemes: true);
+        font-weight: slots.chain(('table-rowhead-weight'), var(--prismal-font-weight-bold));
+        text-align: slots.chain(('table-rowhead-align'), center);
+    }
+
+    tbody > tr {
+        @include slots.read(--_row-bg, ('table-row-bg'), transparent, $schemes: true);
+        @include slots.read(color, ('table-row-color'), inherit, $schemes: true);
+        background-color: var(--_row-bg);
+
+        &:nth-of-type(even) {
+            @include slots.read(--_row-bg, ('table-row-even-bg'),
+                color-mix(in srgb, var(--color-primary-light) 30%, transparent), $schemes: true);
+            @include slots.read(color, ('table-row-even-color', 'table-row-color'), inherit, $schemes: true);
+        }
+
+        &:hover {
+            @include slots.read(background-color, ('table-row-hover-bg'), var(--_row-bg), $schemes: true);
+            @include slots.read(color, ('table-row-hover-color'), inherit, $schemes: true);
+        }
     }
 
     tfoot th {
@@ -89,5 +128,4 @@
     tfoot td {
         font-weight: var(--prismal-font-weight-bold);
     }
-
 }

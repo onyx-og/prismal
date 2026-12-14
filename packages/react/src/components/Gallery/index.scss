@@ -1,11 +1,14 @@
 @use '../../styles/utils';
+@use '../../styles/slots';
 
+// Styles-tree slots (see styles.ts): --prismal-gallery-<part>-<prop>.
+// The `gap` prop sets --gap inline, so it wins over the tree's root gap.
 .prismal-gallery {
-    --gap: 16px;
-    --min-col: 220px;
+    @include slots.read(--gap, ('gallery-root-gap'), 16px);
+    @include slots.read(--min-col, ('gallery-root-column'), 220px);
     box-sizing: border-box;
 
-    max-width: 1100px;
+    max-width: slots.chain(('gallery-root-width'), 1100px);
     margin: 18px auto;
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(var(--min-col), 1fr));
@@ -13,9 +16,11 @@
     gap: var(--gap);
     align-items: start;
 
+    // A tree gap or column applies on every screen size; unset, small
+    // screens tighten both.
     @include utils.mq_max(md) {
-        --gap: 12px;
-        --min-col: 160px
+        @include slots.read(--gap, ('gallery-root-gap'), 12px);
+        @include slots.read(--min-col, ('gallery-root-column'), 160px);
     }
 }
 
@@ -24,11 +29,14 @@
     width: 100%;
     height: 100%;
     overflow: hidden;
+    border-radius: slots.chain(('gallery-item-radius'), 0);
+    box-shadow: slots.chain(('gallery-item-shadow'), none);
+    @include slots.read(background-color, ('gallery-item-bg'), transparent, $schemes: true);
 
     img {
         width: 100%;
         height: 100%;
-        object-fit: cover;
+        object-fit: slots.chain(('gallery-image-fit'), cover);
     }
 }
 
@@ -37,9 +45,11 @@
     left: 0;
     right: 0;
     bottom: 0;
-    padding: var(--prismal-space-2) var(--prismal-space-3);
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent);
-    color: #fff;
+    display: slots.chain(('gallery-legend-hidden'), block);
+    padding: slots.chain(('gallery-legend-padding'), var(--prismal-space-2) var(--prismal-space-3));
+    font-size: slots.chain(('gallery-legend-size'), inherit);
+    @include slots.read(background, ('gallery-legend-bg'), linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent), $schemes: true);
+    @include slots.read(color, ('gallery-legend-color'), #fff, $schemes: true);
 }
 
 .prismal-gallery-sentinel {

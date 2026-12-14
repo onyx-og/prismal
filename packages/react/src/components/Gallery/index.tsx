@@ -7,6 +7,8 @@ import MasonryItem, { MasonryItemRef } from "components/Masonry/item";
 import useIntersectionObserver from "hooks/useIntersectionObserver";
 
 import "./index.scss";
+import { compileStyles } from "utils/styles";
+import { gallerySlots, GalleryStyles } from "./styles";
 
 type Ratio = "5-2" | "9-2" | "5-4" | "16-9" | "16-3" | "18-9" | "20-6" | "20-8" | "8-5" | "4-3" | "4-5";
 
@@ -33,6 +35,12 @@ export interface GalleryProps<T extends GalleryItem = GalleryItem> extends Compo
     legend?: (item: T, context: Record<string, unknown>) => ReactNode;
     /** Arbitrary data (e.g. a timestamp, hover state) forwarded as-is to `legend`. */
     legendContext?: Record<string, unknown>;
+    /**
+     * Styles for the grid, tiles, images and legends, compiled to
+     * `--prismal-gallery-*` variables (see GalleryStyles). The `gap` prop
+     * wins over the tree's gap.
+     */
+    styles?: GalleryStyles;
 }
 
 /**
@@ -60,13 +68,16 @@ const Gallery: FC<GalleryProps<any>> = (props) => {
         gap,
         ratios = DEFAULT_RATIOS,
         onLoadMore,
-        legend, legendContext
+        legend, legendContext,
+        styles
     } = props;
 
     let className_ = "prismal-gallery";
     if (className) className_ = `${className_} ${className}`;
 
+    const slotVars = useMemo(() => compileStyles(gallerySlots, styles as any), [styles]);
     let style_: { [key: string]: any } = {
+        ...slotVars,
         ["--row-height"]: `${rowHeight}px`,
         ...(gap !== undefined ? { ["--gap"]: typeof gap === "number" ? `${gap}px` : gap } : {}),
     };
@@ -130,3 +141,5 @@ const Gallery: FC<GalleryProps<any>> = (props) => {
 };
 
 export default Gallery;
+export { gallerySlots };
+export type { GalleryStyles };

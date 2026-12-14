@@ -1,0 +1,44 @@
+@use 'sass:list';
+@use './vars';
+
+// Read chains for styles-tree slots (see utils/styles and
+// proposals/styles-tree.md). A styles tree writes slot variables; a
+// component's stylesheet reads each one here, most specific first, ending at
+// the component's own default:
+//
+//   @include slots.read(background-color, ('menu-item-current-bg', 'menu-item-bg'),
+//       transparent, $schemes: true);
+//
+// Modes and depth are resolved by the component before the variables are
+// written, so the chains only cover states (the list) and, for colour
+// properties, the scheme: `-light` / `-dark` variants chosen inside the
+// theme contract's own dark rules, each tried just before its plain name.
+
+/// The fallback chain over `--prismal-<name>` for each name, ending at $default.
+@function chain($names, $default, $scheme: null) {
+    $out: $default;
+    @for $i from list.length($names) through 1 {
+        $name: list.nth($names, $i);
+        $out: var(--prismal-#{$name}, #{$out});
+        @if $scheme {
+            $out: var(--prismal-#{$name}-#{$scheme}, #{$out});
+        }
+    }
+    @return $out;
+}
+
+/// Declares $property from a slot chain. With $schemes, the light chain is
+/// the base declaration and the dark one is applied under the contract's
+/// dark rules (system dark unless stamped light, or stamped dark).
+@mixin read($property, $names, $default, $schemes: false) {
+    // Interpolated so the same mixin can write a custom property, whose
+    // value Sass would otherwise leave unevaluated.
+    @if $schemes {
+        #{$property}: #{chain($names, $default, light)};
+        @include vars.dark {
+            #{$property}: #{chain($names, $default, dark)};
+        }
+    } @else {
+        #{$property}: #{chain($names, $default)};
+    }
+}

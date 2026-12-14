@@ -1,15 +1,25 @@
 @use '../../styles/vars';
+@use '../../styles/slots';
 
+// Styles-tree slots (see styles.ts): --prismal-breadcrumb-<part>[-<state>]-<prop>.
+// Precedence: an instance prop (the --box-padding / --border-radius /
+// size-* the props set), then the tree's slot, then the default. The root has
+// no background by default -- a trail is text, not a box.
 .prismal-breadcrumb {
     display: inline-flex;
     align-items: center;
-    background: var(--breadcrumb-bg, var(--prismal-surface-raised));
-    border-radius: var(--border-radius, var(--prismal-radius, 0.5rem));
+    @include slots.read(background, ('breadcrumb-root-bg'), var(--breadcrumb-bg, transparent), $schemes: true);
+    border-radius: var(--border-radius, #{slots.chain(('breadcrumb-root-radius'), var(--prismal-radius-sm))});
     box-shadow: var(--box-elevation-primary, none);
-    padding: var(--box-padding, 0.75rem 1rem);
+    padding: var(--box-padding, #{slots.chain(('breadcrumb-root-padding'), var(--prismal-space-2))});
     font-family: vars.$font-body;
     width: fit-content;
     max-width: 100%;
+
+    &.size-sm { --breadcrumb-size: var(--prismal-font-size-sm); }
+    &.size-md { --breadcrumb-size: var(--prismal-font-size-md); }
+    &.size-lg { --breadcrumb-size: var(--prismal-font-size-lg); }
+    &.size-xl { --breadcrumb-size: var(--prismal-font-size-xl); }
 
     .prismal-breadcrumb-list {
         display: flex;
@@ -18,42 +28,47 @@
         list-style: none;
         padding: 0;
         margin: 0;
-        gap: var(--breadcrumb-gap, 0.5rem);
+        gap: slots.chain(('breadcrumb-root-gap'), var(--breadcrumb-gap, 0.5rem));
     }
 
     .prismal-breadcrumb-item {
         display: flex;
         align-items: center;
-        gap: var(--breadcrumb-gap, 0.5rem);
+        gap: slots.chain(('breadcrumb-root-gap'), var(--breadcrumb-gap, 0.5rem));
 
         .prismal-breadcrumb-link {
-            color: var(--color-primary, #6200EE);
+            @include slots.read(color, ('breadcrumb-item-color'), var(--color-primary, #6200EE), $schemes: true);
             text-decoration: none;
-            font-size: var(--prismal-font-size-md);
-            font-weight: var(--prismal-font-weight-medium);
+            // The size prop's step, else the tree, else md.
+            font-size: var(--breadcrumb-size, #{slots.chain(('breadcrumb-item-size'), var(--prismal-font-size-md))});
+            font-weight: slots.chain(('breadcrumb-item-weight'), var(--prismal-font-weight-medium));
             transition: color var(--motion-duration-fast) ease, opacity var(--motion-duration-fast) ease;
             display: inline-flex;
             align-items: center;
 
             &:hover:not(.link-active) {
-                color: var(--color-primary-light, #B988FF);
+                @include slots.read(color, ('breadcrumb-item-hover-color'), var(--color-primary-light, #B988FF), $schemes: true);
+                font-weight: slots.chain(('breadcrumb-item-hover-weight', 'breadcrumb-item-weight'), var(--prismal-font-weight-medium));
                 text-decoration: underline;
                 cursor: pointer;
             }
 
             &.link-active {
-                color: var(--prismal-text);
-                font-weight: var(--prismal-font-weight-bold);
+                @include slots.read(color, ('breadcrumb-item-current-color'), var(--prismal-text), $schemes: true);
+                font-weight: slots.chain(('breadcrumb-item-current-weight'), var(--prismal-font-weight-bold));
+                font-size: var(--breadcrumb-size, #{slots.chain(('breadcrumb-item-current-size', 'breadcrumb-item-size'), var(--prismal-font-size-md))});
                 cursor: default;
                 text-decoration: none;
             }
         }
 
         .prismal-breadcrumb-separator {
-            color: var(--prismal-text-muted);
+            @include slots.read(color, ('breadcrumb-separator-color'), var(--prismal-text-muted), $schemes: true);
             user-select: none;
-            font-size: var(--prismal-font-size-sm);
-            display: flex;
+            // A step below the labels, whatever their size.
+            font-size: slots.chain(('breadcrumb-separator-size'),
+                calc(var(--breadcrumb-size, #{slots.chain(('breadcrumb-item-size'), var(--prismal-font-size-md))}) * .875));
+            display: slots.chain(('breadcrumb-separator-hidden'), flex);
             align-items: center;
             justify-content: center;
         }
