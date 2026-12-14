@@ -4,7 +4,7 @@
 
 .prismal-alert {
     position: absolute;
-    // Theme slots: --prismal-alert-bg, -shadow, -radius (corner-radius-s).
+    // Theme slots: --prismal-alert-bg, -shadow, -radius (corner-radius-s), -padding.
     box-shadow: var(--prismal-alert-shadow, 0 15px 20px rgba(0,0,0,.1));
     z-index: vars.$zindex-3;
     bottom: 0;
@@ -38,7 +38,7 @@
         display: grid;
         grid-template-columns: minmax(4rem,auto) auto;
         justify-items: stretch;
-        padding: var(--prismal-space-2);
+        padding: var(--prismal-alert-padding, var(--prismal-space-2));
         grid-column-gap: .5rem;
         .alert-cover {
             background-color: var(--color-primary);

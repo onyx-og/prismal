@@ -29,6 +29,7 @@ export const menuSlots = defineSlots({
         horizontal: '.prismal-menu:not(.is-vertical)',
     },
     depth: 3,
+    rootSelector: '.prismal-menu',
 } as const);
 
 // --- Types --------------------------------------------------------------------

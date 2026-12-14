@@ -151,6 +151,17 @@ export interface SlotManifest {
     modeSelectors?: Record<string, string>;
     /** Deepest nesting level a `level` key may target. */
     depth?: number;
+    /**
+     * The selector of the component's root, for stylesheet output (theme
+     * presets). Depth rules add `[data-depth="N"]` to it.
+     */
+    rootSelector?: string;
+    /**
+     * Adds variables that follow from the compiled ones (e.g. Table turns
+     * cell borders on when a border colour is set). Run by both the inline
+     * and the stylesheet paths, so a preset behaves like an instance tree.
+     */
+    derive?: (vars: Record<string, string>) => Record<string, string>;
 }
 
 /** Identity, typed: declares a component's slots in one place. */
@@ -260,7 +271,8 @@ export const compileStyles = (
         walk(m, pending[i], out, undefined, undefined, undefined);
         pending.push(...branches(pending[i], modes, ctx.depth));
     }
-    return Object.fromEntries(out);
+    const vars = Object.fromEntries(out);
+    return m.derive ? { ...vars, ...m.derive(vars) } : vars;
 };
 
 /** Every slot variable a tree could set, in any mode or depth. */

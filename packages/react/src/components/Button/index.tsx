@@ -7,6 +7,11 @@ import './index.scss';
 import { setAccentStyle } from 'utils/colors';
 // FIX: Import missing utility functions `setBorderRadius` and `setBoxElevation`.
 import { setBorderRadius, setBoxElevation, pickAria } from '../../utils';
+import { compileStyles } from 'utils/styles';
+import { buttonSlots, ButtonStyles } from './styles';
+
+export type { ButtonStyles };
+export { buttonSlots };
 
 /**
  * @typedef {object} ButtonProps
@@ -42,6 +47,11 @@ export interface ButtonProps extends ComponentProps, AriaAttributes {
     readOnly?: boolean;
     /** If true, the hover ripple grows past the button's own edges instead of being clipped to its shape. */
     hoverGrow?: boolean;
+    /**
+     * Styles tree for the button (see {@link ButtonStyles}): padding, height,
+     * colours per state, per size or type mode. Instance props win over it.
+     */
+    styles?: ButtonStyles;
 }
 
 /**
@@ -72,7 +82,8 @@ const Button: FC<ButtonProps> = (props) => {
         accent, accentDark, accentLight,
         elevation, borderRadius,
         htmlType = 'button',
-        hoverGrow = false
+        hoverGrow = false,
+        styles
     } = props;
 
     let btnClass = `prismal-btn btn-${type} btn-${shape} btn-${size}`;
@@ -83,7 +94,9 @@ const Button: FC<ButtonProps> = (props) => {
     else btnClass = `${btnClass} btn-anim`;
     if (hoverGrow || type == 'text') btnClass = `${btnClass} btn-hover-grow`;
 
-    let style_: { [key: string]: any } = {};
+    let style_: { [key: string]: any } = styles
+        ? compileStyles(buttonSlots, styles as any, { modes: shape === 'circle' ? [size, type, 'circle'] : [size, type] })
+        : {};
     setAccentStyle(style_, { accent, accentLight, accentDark });
     setBorderRadius(style_, borderRadius, true);
     setBoxElevation(style_, elevation, true);

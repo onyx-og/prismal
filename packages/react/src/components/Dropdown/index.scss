@@ -13,7 +13,9 @@
 
         &.type-primary {
             background-color: var(--prismal-surface-raised);
-            padding: var(--prismal-space-2) var(--prismal-space-6) var(--prismal-space-2) var(--prismal-space-4);
+            // Slot: --prismal-dropdown-toggle-padding. The default keeps
+            // room on the right for the chevron.
+            padding: var(--prismal-dropdown-toggle-padding, var(--prismal-space-2) var(--prismal-space-6) var(--prismal-space-2) var(--prismal-space-4));
             color: var(--prismal-text);
             border-radius: var(--border-radius);
             user-select: none;

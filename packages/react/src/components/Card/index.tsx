@@ -1,6 +1,15 @@
 import {
-    ReactNode, FC, useMemo
+    ReactNode, FC, useMemo, useContext, createContext
 } from "react";
+import { stylesToVars, slotNames } from 'utils/styles';
+import { cardSlots, CardStyles } from './styles';
+
+export type { CardStyles };
+export { cardSlots };
+
+// Slot variables an enclosing Card's tree set: a nested Card resets the ones
+// its own tree doesn't, so it starts from the defaults instead of inheriting.
+const CardSlotsContext = createContext<readonly string[]>([]);
 import './index.scss';
 import ComponentProps from '../Component';
 import { setAccentStyle, setBgStyle, BgConfig } from 'utils/colors';
@@ -32,6 +41,11 @@ export interface CardProps extends ComponentProps, BgConfig {
     type?: "container" | "fieldset";
     /** The legend content, rendered when `type` is "fieldset". */
     legend?: ReactNode;
+    /**
+     * Styles tree for the card (see {@link CardStyles}): parts root, header,
+     * body, footer. Instance props win over it.
+     */
+    styles?: CardStyles;
 }
 
 /**
@@ -60,8 +74,20 @@ const Card: FC<CardProps> = (props) => {
         // token (xs radius, space-2 padding, and flat -- a shadow is a
         // deliberate choice about depth, not something every card asserts).
         borderRadius, padding, elevation,
-        type = "container", legend
+        type = "container", legend,
+        styles
     } = props;
+
+    const inherited = useContext(CardSlotsContext);
+    const ownNames = useMemo(() => slotNames(cardSlots, styles as any), [styles]);
+    const names = useMemo(
+        () => inherited.length ? [...new Set([...inherited, ...ownNames])] : ownNames,
+        [inherited, ownNames]
+    );
+    const treeVars = useMemo(
+        () => stylesToVars(cardSlots, styles as any, { modes: [orientation] }, inherited),
+        [styles, orientation, inherited]
+    );
 
     const Tag = type === "fieldset" ? "fieldset" : "div";
 
@@ -70,7 +96,7 @@ const Card: FC<CardProps> = (props) => {
     cardClass = `${cardClass} prismal-card-${orientation[0]}`;
     if (type === "fieldset") cardClass = `${cardClass} prismal-card-fieldset`;
 
-    let style_: { [key: string]: any } = { ...style };
+    let style_: { [key: string]: any } = { ...treeVars, ...style };
     setAccentStyle(style_, { accent, accentLight, accentDark });
     setBgStyle(style_, { bg, bgLight, bgDark });
     setBorderRadius(style_, borderRadius, true);
@@ -131,7 +157,7 @@ const Card: FC<CardProps> = (props) => {
         return null;
     }, [footer, footerClass]);
 
-    return <Tag data-id={dataId}
+    const card = <Tag data-id={dataId}
         className={cardClass}
         style={style_}
     >
@@ -139,7 +165,8 @@ const Card: FC<CardProps> = (props) => {
         {header_}
         {body}
         {footer_}
-    </Tag>
+    </Tag>;
+    return <CardSlotsContext.Provider value={names}>{card}</CardSlotsContext.Provider>;
 }
 
 export default Card;

@@ -31,6 +31,8 @@ import Menu, {MenuItem, MenuItemData, MenuContext, useMenuContext, MenuProps, Me
 import {
     compileStyles, stylesToVars, mergeStyles, defineSlots, slotVar, resolveSlotValue, resolveColor
 } from "./utils/styles";
+import { getPresetCss, mergePresets, presets } from "./utils/presets";
+import type { ThemePreset, PresetTokens, PresetComponents } from "./utils/presets";
 import type {
     SlotManifest, SlotPart, SlotKind, StylesContext, Raw,
     SpaceValue, ColorValue, SizeValue, WeightValue, RadiusValue, ShadowValue, JustifyValue, AlignValue
@@ -49,7 +51,12 @@ import Alert from "./components/Alert";
 import { setAccentStyle, setThemeStyle, setBgStyle, getThemeCss, hex2rgba, AccentConfig, ThemeConfig, BgConfig, ThemeScheme } from "./utils/colors";
 import ThemeRetint from "./components/ThemeRetint";
 import Theme from "./components/Theme";
-import Card, {CardProps} from "./components/Card";
+import Card, {CardProps, cardSlots} from "./components/Card";
+import type { CardStyles } from "./components/Card";
+import { fieldSlots } from "./components/Form/styles";
+import type { FieldStyles } from "./components/Form/styles";
+import { buttonSlots } from "./components/Button/styles";
+import type { ButtonStyles } from "./components/Button/styles";
 import Slider, { SliderAnimation } from "./components/Slider";
 import Header from "./components/Header";
 import Table, { TableProps, TableRefType, CellData, tableSlots } from "./components/Table";
@@ -63,7 +70,8 @@ import { Graph, GraphType } from "./components/Graph";
 import Tabs from "./components/Tabs";
 import Accordion from "./components/Accordion";
 import View, { ViewItem } from "./components/View";
-import Chip, { ChipProps, ChipType } from "./components/Chip";
+import Chip, { ChipProps, ChipType, chipSlots } from "./components/Chip";
+import type { ChipStyles } from "./components/Chip";
 import Breadcrumb, { BreadcrumbItem, BreadcrumbProps, BreadcrumbItemProps, BreadcrumbItemConfig, breadcrumbSlots } from "./components/Breadcrumb";
 import type { BreadcrumbStyles } from "./components/Breadcrumb";
 import Gallery, { GalleryProps, gallerySlots } from "./components/Gallery";
@@ -185,8 +193,11 @@ export type { DateRange, TextareaProps };
 export { Dropdown, Tooltip };
 export { Menu, MenuItem, MenuItemData, MenuContext, useMenuContext, menuSlots };
 export type { MenuStyles, BreadcrumbStyles, StepsStyles, TableStyles, GalleryStyles };
-export { breadcrumbSlots, stepsSlots, tableSlots, gallerySlots };
+export type { ButtonStyles, ChipStyles, CardStyles, FieldStyles };
+export { breadcrumbSlots, stepsSlots, tableSlots, gallerySlots, buttonSlots, chipSlots, cardSlots, fieldSlots };
 export { compileStyles, stylesToVars, mergeStyles, defineSlots, slotVar, resolveSlotValue, resolveColor };
+export { getPresetCss, mergePresets, presets };
+export type { ThemePreset, PresetTokens, PresetComponents };
 export type {
     SlotManifest, SlotPart, SlotKind, StylesContext, Raw,
     SpaceValue, ColorValue, SizeValue, WeightValue, RadiusValue, ShadowValue, JustifyValue, AlignValue

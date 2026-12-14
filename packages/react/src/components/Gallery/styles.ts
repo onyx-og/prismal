@@ -13,6 +13,7 @@ export const gallerySlots = defineSlots({
         legend: { props: { bg: 'color', color: 'color', padding: 'space', size: 'size', hidden: 'hidden' } },
     },
     modes: [],
+    rootSelector: '.prismal-gallery',
 } as const);
 
 type Scheme<T> = T & { '@dark'?: T; '@light'?: T };

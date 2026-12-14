@@ -1,11 +1,13 @@
 @use '../../styles/utils';
 @use '../../styles/layout';
 @use '../../styles/vars';
+@use '../../styles/slots';
 
 // Theme slots: --prismal-card-radius, -padding, -shadow, -bg, -border.
 // A prop on the instance wins; an unset prop falls to the slot, then the
-// global token (see vars.slot).
-$radius: vars.slot(--border-radius, --prismal-card-radius, vars.$radius-default);
+// global token (see vars.slot). A styles tree's --prismal-card-<part>-*
+// slots (see styles.ts) come before the theme slots.
+$radius: var(--border-radius, #{slots.chain(('card-root-radius'), var(--prismal-card-radius, #{vars.$radius-default}))});
 
 .prismal-card {
     position: relative;
@@ -14,14 +16,14 @@ $radius: vars.slot(--border-radius, --prismal-card-radius, vars.$radius-default)
     // The per-scheme bg override (ComponentProps bg/bgLight/bgDark) outranks
     // the raised-surface token; the dark rule below picks the dark slot. Both
     // variables inherit, so an override set on any ancestor reaches here.
-    background: var(--prismal-bg-light, var(--prismal-card-bg, var(--prismal-surface-raised)));
-    color: var(--prismal-text);
+    background: var(--prismal-bg-light, #{slots.chain(('card-root-bg'), var(--prismal-card-bg, var(--prismal-surface-raised)), light)});
+    @include slots.read(color, ('card-root-color'), var(--prismal-text), $schemes: true);
     border: var(--prismal-card-border, none);
 
     @include vars.dark {
-        background: var(--prismal-bg-dark, var(--prismal-card-bg, var(--prismal-surface-raised)));
+        background: var(--prismal-bg-dark, #{slots.chain(('card-root-bg'), var(--prismal-card-bg, var(--prismal-surface-raised)), dark)});
     }
-    box-shadow: vars.slot(--box-elevation-primary, --prismal-card-shadow, var(--prismal-elevation-0));
+    box-shadow: var(--box-elevation-primary, #{slots.chain(('card-root-shadow'), var(--prismal-card-shadow, var(--prismal-elevation-0)))});
     grid-area: var(--card-size);
     cursor: pointer;
     height: auto;
@@ -40,7 +42,20 @@ $radius: vars.slot(--border-radius, --prismal-card-radius, vars.$radius-default)
     .prismal-card-footer {
         display: flex;
         flex-direction: column;
-        padding: vars.slot(--box-padding, --prismal-card-padding, var(--prismal-space-2));
+    }
+
+    // Per-section overrides: the section's own slot, then the shared one.
+    @each $part in header, body, footer {
+        .prismal-card-#{$part} {
+            padding: var(--box-padding, #{slots.chain(('card-#{$part}-padding', 'card-root-padding'), var(--prismal-card-padding, var(--prismal-space-4)))});
+        }
+    }
+
+    @each $part in header, footer {
+        .prismal-card-#{$part} {
+            @include slots.read(background, ('card-#{$part}-bg'), transparent, $schemes: true);
+            @include slots.read(color, ('card-#{$part}-color'), inherit, $schemes: true);
+        }
     }
 
     &.prismal-card-h {

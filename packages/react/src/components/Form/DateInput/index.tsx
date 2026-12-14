@@ -8,6 +8,8 @@ import useReportedValue from "../useReportedValue";
 import { setBorderRadius, setAccentStyle } from "utils/";
 import "./index.scss";
 
+import { compileStyles } from '../../../utils/styles';
+import { fieldSlots, FieldStyles } from '../styles';
 /**
  * @typedef {object} DateInputProps
  * @description Props for the DateInput component.
@@ -27,6 +29,11 @@ export interface DateInputProps extends InputProps {
     before?: ReactNode;
     /** The visual style of the input. */
     type?: 'default' | 'primary';
+    /**
+     * Styles tree for the field box (see {@link FieldStyles}): padding,
+     * radius, resting fill and border. The `borderRadius` prop wins over it.
+     */
+    styles?: FieldStyles;
 }
 
 /**
@@ -55,12 +62,12 @@ const DateInput = forwardRef((props: DateInputProps, ref: ForwardedRef<InputRefT
         labelSeparator = ":",
         labelClass,
         value,
-        className, style,
+        className, style, styles,
         accent, accentDark, accentLight,
         borderRadius, gridPlacement
     } = props;
 
-    let style_: CSSProperties = {};
+    let style_: CSSProperties = (styles ? compileStyles(fieldSlots, styles as any) : {}) as CSSProperties;
     setAccentStyle(style_, { accent, accentLight, accentDark });
     setBorderRadius(style_, borderRadius, true);
 

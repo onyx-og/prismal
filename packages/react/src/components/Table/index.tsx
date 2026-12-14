@@ -449,13 +449,7 @@ const Table = forwardRef((props: TableProps, ref: ForwardedRef<TableRefType>) =>
         setOrder: (keyX: string, order: 'asc' | 'desc' = 'asc') => setOrder([keyX, order])
     }), [currentPage, pageCount, moveToPage, orderBy]);
 
-    const slotVars: { [key: string]: string } = compileStyles(tableSlots, styles as any);
-    // Cells have no border by default; giving them a colour turns them on
-    // at the hairline width. Plain CSS sets --prismal-table-cell-border-width.
-    if (Object.keys(slotVars).some(k => k.startsWith('--prismal-table-cell-border'))) {
-        slotVars['--prismal-table-cell-border-width'] = 'var(--prismal-border-width)';
-    }
-    let style_: CSSProperties = { ...slotVars } as CSSProperties;
+    let style_: CSSProperties = { ...compileStyles(tableSlots, styles as any) } as CSSProperties;
     setAccentStyle(style_, { accent, accentLight, accentDark });
     if (style) style_ = { ...style_, ...style };
 

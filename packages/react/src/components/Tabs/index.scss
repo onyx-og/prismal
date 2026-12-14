@@ -70,7 +70,8 @@
     }
 
     .prismal-tab-content {
-        padding: var(--prismal-space-4);
+        // Slot: --prismal-tabs-panel-padding.
+        padding: var(--prismal-tabs-panel-padding, var(--prismal-space-4));
     }
 
 }

@@ -5,6 +5,11 @@ import ComponentProps from '../Component';
 import './index.scss';
 import { setAccentStyle } from '../../utils/colors';
 import { setBorderRadius, setBoxElevation } from '../../utils';
+import { compileStyles } from '../../utils/styles';
+import { chipSlots, ChipStyles } from './styles';
+
+export type { ChipStyles };
+export { chipSlots };
 
 /**
  * @typedef {object} ChipProps
@@ -60,6 +65,12 @@ export interface ChipProps extends ComponentProps, AriaAttributes {
     onSelectedChange?: (selected: boolean) => void;
     /** Disables an interactive chip. */
     disabled?: boolean;
+    /**
+     * Styles tree for the chip (see {@link ChipStyles}): padding, height,
+     * font, colours per state, per size or shown-type mode. The
+     * `borderRadius` prop wins over it.
+     */
+    styles?: ChipStyles;
 }
 
 /**
@@ -91,6 +102,7 @@ const Chip: FC<ChipProps> = (props) => {
         size = 'sm',
         className,
         style,
+        styles,
         accent,
         accentDark,
         accentLight,
@@ -139,7 +151,9 @@ const Chip: FC<ChipProps> = (props) => {
     if (selectable && isSelected) chipClass = `${chipClass} is-selected`;
     if (disabled) chipClass = `${chipClass} is-disabled`;
 
-    let style_: { [key: string]: any } = {};
+    let style_: { [key: string]: any } = styles
+        ? compileStyles(chipSlots, styles as any, { modes: [size, shownType] })
+        : {};
     setAccentStyle(style_, { accent, accentLight, accentDark });
     setBorderRadius(style_, borderRadius, true);
     setBoxElevation(style_, elevation);

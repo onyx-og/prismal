@@ -1,21 +1,26 @@
 @use '../../styles/vars';
+@use '../../styles/slots';
 
 // Theme slots: --prismal-chip-radius, -font-weight, -text-transform,
-// -letter-spacing. A prop on the instance wins (radius); an unset prop falls
-// to the slot, then the global token (see vars.slot).
+// -letter-spacing; per size, --prismal-chip-padding-<size> / -height-<size>
+// (then the all-sizes --prismal-chip-padding / -height). A prop on the instance wins (radius); an unset prop falls
+// to the slot, then the global token (see vars.slot). A styles tree's
+// --prismal-chip-root-* slots (see styles.ts) come before all of them.
+// Height and padding are in em of the chip's font; density scales the block
+// axis only.
 
 .prismal-chip {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     font-family: vars.$font-body;
-    font-weight: var(--prismal-chip-font-weight, var(--prismal-font-weight-semibold));
+    font-weight: slots.chain(('chip-root-weight'), var(--prismal-chip-font-weight, var(--prismal-font-weight-semibold)));
     text-transform: var(--prismal-chip-text-transform, uppercase);
     letter-spacing: var(--prismal-chip-letter-spacing, 0.05em);
-    border-radius: vars.slot(--border-radius, --prismal-chip-radius, vars.$radius-default);
+    border-radius: var(--border-radius, #{slots.chain(('chip-root-radius'), var(--prismal-chip-radius, #{vars.$radius-default}))});
     box-sizing: border-box;
     width: fit-content;
-    gap: 0.35rem;
+    gap: slots.chain(('chip-root-gap'), 0.35rem);
     transition: background var(--motion-duration-fast) ease, color var(--motion-duration-fast) ease, border-color var(--motion-duration-fast) ease, box-shadow var(--motion-duration-fast) ease;
     user-select: none;
 
@@ -38,31 +43,36 @@
     // dark -- the old hand-picked [data-theme='dark'] blocks only honoured the
     // explicit stamp and ignored the system preference.
     &.chip-default {
-        background-color: var(--prismal-surface-raised);
-        color: var(--prismal-text-muted);
-        border: var(--prismal-border-width) solid var(--prismal-border);
+        // The type's own fill, for hover/selected to fall back to.
+        --_chip-bg: var(--prismal-surface-raised);
+        @include slots.read(background-color, ('chip-root-bg'), var(--prismal-surface-raised), $schemes: true);
+        @include slots.read(color, ('chip-root-color'), var(--prismal-text-muted), $schemes: true);
+        border: var(--prismal-border-width) solid;
+        @include slots.read(border-color, ('chip-root-border'), var(--prismal-border), $schemes: true);
     }
 
     // Primary styling
     &.chip-primary {
-        background-color: vars.$primary-color;
-        color: #ffffff;
-        border: var(--prismal-border-width) solid transparent;
-
+        @include slots.read(background-color, ('chip-root-bg'), vars.$primary-color, $schemes: true);
+        @include slots.read(color, ('chip-root-color'), #ffffff, $schemes: true);
+        border: var(--prismal-border-width) solid;
+        @include slots.read(border-color, ('chip-root-border'), transparent, $schemes: true);
     }
 
     // Text styling
     &.chip-text {
-        background-color: transparent;
-        color: var(--prismal-text-muted);
-        border: var(--prismal-border-width) solid var(--prismal-border);
+        --_chip-bg: transparent;
+        @include slots.read(background-color, ('chip-root-bg'), transparent, $schemes: true);
+        @include slots.read(color, ('chip-root-color'), var(--prismal-text-muted), $schemes: true);
+        border: var(--prismal-border-width) solid;
+        @include slots.read(border-color, ('chip-root-border'), var(--prismal-border), $schemes: true);
     }
 
     // Size variants
     &.chip-sm {
-        font-size: var(--prismal-font-size-xs);
-        padding: 0.25rem 0.6rem;
-        height: 1.5rem;
+        font-size: slots.chain(('chip-root-size'), var(--prismal-font-size-xs));
+        padding: var(--prismal-chip-root-padding, var(--prismal-chip-padding-sm, var(--prismal-chip-padding, calc(.33em * var(--prismal-density, 1)) .8em)));
+        height: slots.chain(('chip-root-height'), var(--prismal-chip-height-sm, var(--prismal-chip-height, calc(2em * var(--prismal-density, 1)))));
 
         i, svg {
             width: 0.85rem;
@@ -72,9 +82,9 @@
     }
 
     &.chip-md {
-        font-size: var(--prismal-font-size-sm);
-        padding: 0.35rem 0.8rem;
-        height: 1.85rem;
+        font-size: slots.chain(('chip-root-size'), var(--prismal-font-size-sm));
+        padding: var(--prismal-chip-root-padding, var(--prismal-chip-padding-md, var(--prismal-chip-padding, calc(.4em * var(--prismal-density, 1)) .91em)));
+        height: slots.chain(('chip-root-height'), var(--prismal-chip-height-md, var(--prismal-chip-height, calc(2.11em * var(--prismal-density, 1)))));
 
         i, svg {
             width: 1rem;
@@ -84,9 +94,9 @@
     }
 
     &.chip-lg {
-        font-size: var(--prismal-font-size-md);
-        padding: 0.45rem 1rem;
-        height: 2.2rem;
+        font-size: slots.chain(('chip-root-size'), var(--prismal-font-size-md));
+        padding: var(--prismal-chip-root-padding, var(--prismal-chip-padding-lg, var(--prismal-chip-padding, calc(.45em * var(--prismal-density, 1)) 1em)));
+        height: slots.chain(('chip-root-height'), var(--prismal-chip-height-lg, var(--prismal-chip-height, calc(2.2em * var(--prismal-density, 1)))));
 
         i, svg {
             width: 1.15rem;
@@ -111,12 +121,16 @@
         // Outlined chips (default, text) hint at the primary colour on hover;
         // filled ones (primary) brighten instead.
         &:not(.is-disabled):not(.chip-primary):hover {
-            border-color: vars.$primary-color;
-            color: var(--prismal-text);
+            @include slots.read(border-color, ('chip-root-hover-border'), vars.$primary-color, $schemes: true);
+            @include slots.read(color, ('chip-root-hover-color'), var(--prismal-text), $schemes: true);
+            @include slots.read(background-color, ('chip-root-hover-bg', 'chip-root-bg'), var(--_chip-bg), $schemes: true);
         }
 
         &.chip-primary:not(.is-disabled):hover {
             filter: brightness(1.08);
+            @include slots.read(border-color, ('chip-root-hover-border', 'chip-root-border'), transparent, $schemes: true);
+            @include slots.read(color, ('chip-root-hover-color', 'chip-root-color'), #ffffff, $schemes: true);
+            @include slots.read(background-color, ('chip-root-hover-bg', 'chip-root-bg'), vars.$primary-color, $schemes: true);
         }
 
         &:not(.is-disabled):active {
@@ -128,8 +142,15 @@
     // .is-selected class is only a hook. An outlined selected chip (a
     // combinable filter) keeps the accent border so it still reads as on.
     &.is-selected:not(.chip-primary) {
-        border-color: vars.$primary-color;
-        color: var(--prismal-text);
+        @include slots.read(border-color, ('chip-root-selected-border'), vars.$primary-color, $schemes: true);
+        @include slots.read(color, ('chip-root-selected-color'), var(--prismal-text), $schemes: true);
+        @include slots.read(background-color, ('chip-root-selected-bg', 'chip-root-bg'), var(--_chip-bg), $schemes: true);
+    }
+
+    &.is-selected.chip-primary {
+        @include slots.read(border-color, ('chip-root-selected-border', 'chip-root-border'), transparent, $schemes: true);
+        @include slots.read(color, ('chip-root-selected-color', 'chip-root-color'), #ffffff, $schemes: true);
+        @include slots.read(background-color, ('chip-root-selected-bg', 'chip-root-bg'), vars.$primary-color, $schemes: true);
     }
 
     &.is-disabled {

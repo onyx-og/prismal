@@ -9,6 +9,8 @@ import useReportedValue from "../useReportedValue";
 import { setBorderRadius, setAccentStyle, setBoxElevation, pickAria } from "utils/";
 import "./index.scss";
 
+import { compileStyles } from '../../../utils/styles';
+import { fieldSlots, FieldStyles } from '../styles';
 /**
  * @typedef {object} TextareaProps
  * @description Props for the Textarea component.
@@ -56,6 +58,11 @@ export interface TextareaProps extends Omit<InputProps, 'onBlur'>, AriaAttribute
     autoComplete?: string;
     /** Whether the browser spellchecks the content. */
     spellCheck?: boolean;
+    /**
+     * Styles tree for the field box (see {@link FieldStyles}): padding,
+     * radius, resting fill and border. The `borderRadius` prop wins over it.
+     */
+    styles?: FieldStyles;
 }
 
 /**
@@ -93,12 +100,12 @@ const Textarea = forwardRef((props: TextareaProps, ref: ForwardedRef<InputRefTyp
         legend,
         placeholder,
         value,
-        className, style,
+        className, style, styles,
         accent, accentDark, accentLight,
         borderRadius, elevation = 0, gridPlacement
     } = props;
 
-    let style_: CSSProperties = {};
+    let style_: CSSProperties = (styles ? compileStyles(fieldSlots, styles as any) : {}) as CSSProperties;
     setAccentStyle(style_, { accent, accentLight, accentDark });
     setBorderRadius(style_, borderRadius, true);
     setBoxElevation(style_, elevation);

@@ -11,7 +11,9 @@
         display: grid;
         grid-template-rows: 0fr;
         transition: grid-template-rows var(--motion-duration-slow) var(--motion-ease-standard);
-        padding: 0 var(--prismal-space-4);
+        // Slot: --prismal-accordion-content-padding (inline only: the block
+        // padding would show while collapsed).
+        padding: 0 var(--prismal-accordion-content-padding, var(--prismal-space-4));
 
         .prismal-accordion-content-inner {
             overflow: hidden;
@@ -45,7 +47,8 @@
         cursor: pointer;
         display: flex;
         align-items: center;
-        padding: 0 var(--prismal-space-2);
+        // Slot: --prismal-accordion-title-padding.
+        padding: var(--prismal-accordion-title-padding, 0 var(--prismal-space-2));
         position: relative;
     }
 

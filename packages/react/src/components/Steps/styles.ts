@@ -25,6 +25,7 @@ export const stepsSlots = defineSlots({
         horizontal: '.prismal-steps.is-horizontal',
         vertical: '.prismal-steps.is-vertical',
     },
+    rootSelector: '.prismal-steps',
 } as const);
 
 type Scheme<T> = T & { '@dark'?: T; '@light'?: T };

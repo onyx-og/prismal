@@ -1,13 +1,18 @@
 @use '../../../styles/vars';
+@use '../../../styles/slots';
 
 // Theme slots shared by every text-like field: --prismal-field-radius,
 // -padding, -border-width, -border-color, -bg. A prop on the instance wins
 // (radius); an unset prop falls to the slot, then the global token.
-$radius: vars.slot(--border-radius, --prismal-field-radius, vars.$radius-default);
+$radius: var(--border-radius, #{slots.chain(('field-root-radius'), var(--prismal-field-radius, #{vars.$radius-default}))});
 @use '../../../styles/typography';
 @use '../../../styles/layout';
 
 .prismal-input-textarea {
+    // A styles tree's colours, resolved per scheme here so the parts below
+    // read one variable (see Form/styles.ts).
+    @include slots.read(--_field-bg, ('field-root-bg'), var(--prismal-field-bg, transparent), $schemes: true);
+    @include slots.read(--_field-border, ('field-root-border'), var(--prismal-field-border-color, var(--prismal-border)), $schemes: true);
     gap: var(--prismal-space-4);
     display: flex;
     align-items: flex-start;
@@ -44,7 +49,7 @@ $radius: vars.slot(--border-radius, --prismal-field-radius, vars.$radius-default
     textarea {
         background-color: var(--prismal-surface);
         color: var(--prismal-text);
-        padding: var(--prismal-field-padding, var(--prismal-space-2) var(--prismal-space-4));
+        padding: var(--prismal-field-root-padding, var(--prismal-field-padding, var(--prismal-field-root-paddingBlock, var(--prismal-field-padding-block, calc(.5em * var(--prismal-density, 1)))) var(--prismal-field-root-paddingInline, var(--prismal-field-padding-inline, 1em))));
         font-size: inherit;
         font-family: inherit;
         border: none;
@@ -74,8 +79,8 @@ $radius: vars.slot(--border-radius, --prismal-field-radius, vars.$radius-default
         box-shadow: var(--box-elevation-primary);
 
         &.prismal-input-default:has(> textarea) {
-            background-color: var(--prismal-field-bg, transparent);
-            border: var(--prismal-field-border-width, var(--prismal-border-width)) solid var(--prismal-field-border-color, var(--prismal-border));
+            background-color: var(--_field-bg, var(--prismal-field-bg, transparent));
+            border: var(--prismal-field-border-width, var(--prismal-border-width)) solid var(--_field-border, var(--prismal-field-border-color, var(--prismal-border)));
         }
 
         &.prismal-input-primary:has(> textarea) {
@@ -123,15 +128,16 @@ $radius: vars.slot(--border-radius, --prismal-field-radius, vars.$radius-default
         align-items: center;
         gap: var(--prismal-space-2);
         width: 100%;
-        padding: 0 var(--prismal-space-4);
+        // Lined up with the text: the field's own padding.
+        padding: 0 var(--prismal-field-root-paddingInline, var(--prismal-field-padding-inline, 1em));
     }
 
     &-header {
-        padding-top: var(--prismal-space-2);
+        padding-top: var(--prismal-field-root-paddingBlock, var(--prismal-field-padding-block, calc(.5em * var(--prismal-density, 1))));
     }
 
     &-footer {
-        padding-bottom: var(--prismal-space-2);
+        padding-bottom: var(--prismal-field-root-paddingBlock, var(--prismal-field-padding-block, calc(.5em * var(--prismal-density, 1))));
     }
 
     &-counter {

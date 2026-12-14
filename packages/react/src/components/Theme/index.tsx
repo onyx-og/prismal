@@ -3,6 +3,7 @@ import {
     setThemeStyle, setAccentStyle, getTokenCss,
     ThemeConfig, AccentConfig
 } from 'utils/colors';
+import { getPresetCss, ThemePreset } from 'utils/presets';
 
 /**
  * @typedef {object} ThemeProps
@@ -18,6 +19,20 @@ export interface ThemeProps extends AccentConfig {
     themeLight?: ThemeConfig;
     /** Palette overrides applied only while the dark scheme is active. */
     themeDark?: ThemeConfig;
+    /**
+     * A theme preset (or several, merged left to right): token values and a
+     * styles tree per component, for every instance under this Theme. The
+     * Theme's own props win over its preset; host CSS wins over both.
+     * @example
+     * <Theme preset={[presets.soft, presets.compact]} accent="#0f766e" />
+     */
+    preset?: ThemePreset | ThemePreset[];
+    /**
+     * Nonce for the injected `<style>`, for a Content Security Policy that
+     * only allows nonced styles. Alternatively, write the CSS out at build
+     * time with getPresetCss / getThemeCss and skip injection.
+     */
+    nonce?: string;
     /**
      * Without children, the theme applies page-wide. With children, it scopes
      * to that subtree alone -- including the per-scheme overrides. Themes
@@ -58,6 +73,7 @@ const Theme: FC<ThemeProps> = (props) => {
     const {
         theme, themeLight, themeDark,
         accent, accentLight, accentDark,
+        preset, nonce,
         children
     } = props;
 
@@ -70,7 +86,9 @@ const Theme: FC<ThemeProps> = (props) => {
     const scope = children != null ? `.prismal-theme-${id}` : undefined;
 
     const css = useMemo(() => {
-        const parts: string[] = [];
+        // The preset first: it is layered, so the Theme's own (unlayered)
+        // tokens below win over it whatever the order.
+        const parts: string[] = preset ? [getPresetCss(preset, scope)].filter(Boolean) : [];
 
         const base: { [key: string]: any } = {};
         if (theme) setThemeStyle(base, theme);
@@ -81,9 +99,9 @@ const Theme: FC<ThemeProps> = (props) => {
         if (themeDark) parts.push(getTokenCss(setThemeStyle({}, themeDark), 'dark', scope));
 
         return parts.join('\n');
-    }, [theme, themeLight, themeDark, accent, accentLight, accentDark, scope]);
+    }, [theme, themeLight, themeDark, accent, accentLight, accentDark, preset, scope]);
 
-    const style = css ? <style>{css}</style> : null;
+    const style = css ? <style nonce={nonce}>{css}</style> : null;
 
     if (children == null) return <>{style}</>;
 

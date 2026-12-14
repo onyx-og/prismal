@@ -1,10 +1,19 @@
+// Sizing: the font is a step of the surrounding text (em), so buttons follow
+// the fluid body type; height and padding are in em of the button's own font,
+// so a button whose font is changed keeps its proportions. Density scales the block axis
+// (height, vertical padding) only; side padding keeps the label legible.
+// Size slots (any of them settable from a theme, a preset's `vars`, or plain
+// CSS): --prismal-button-padding-<size> / -height-<size>, then the
+// all-sizes --prismal-button-padding / -height, then the default. A styles
+// tree's --prismal-button-root-* slots (see styles.ts) come before all of them.
 @use '../../styles/vars';
 @use '../../styles/animations';
+@use '../../styles/slots';
 
 // Theme slots: --prismal-button-radius, -shadow, -shadow-active,
 // -border-width. A prop on the instance wins; an unset prop falls to the
 // slot, then the global token (see vars.slot). ButtonGroup reads the same.
-$radius: vars.slot(--border-radius, --prismal-button-radius, vars.$radius-default);
+$radius: var(--border-radius, #{slots.chain(('button-root-radius'), var(--prismal-button-radius, #{vars.$radius-default}))});
 
 // Renders a small cluster of dots, hidden at scale(0) and centered on the
 // button. Growing `transform: scale(...)` on hover radiates them outward
@@ -53,9 +62,9 @@ $radius: vars.slot(--border-radius, --prismal-button-radius, vars.$radius-defaul
     isolation: isolate;
     justify-content: center;
     align-items: center;
-    gap: var(--prismal-space-3);
+    gap: slots.chain(('button-root-gap'), var(--prismal-space-3));
     border-radius: #{$radius};
-    box-shadow: vars.slot(--box-elevation-secondary, --prismal-button-shadow, var(--prismal-elevation-0));
+    box-shadow: var(--box-elevation-secondary, #{slots.chain(('button-root-shadow'), var(--prismal-button-shadow, var(--prismal-elevation-0)))});
     box-sizing: border-box;
     width: fit-content;
     // Clipped by default, so the ripple runs slow enough to actually be
@@ -67,7 +76,7 @@ $radius: vars.slot(--border-radius, --prismal-button-radius, vars.$radius-defaul
     }
 
     &:active {
-        box-shadow: vars.slot(--box-elevation-primary, --prismal-button-shadow-active, var(--prismal-button-shadow, var(--prismal-elevation-0)));
+        box-shadow: var(--box-elevation-primary, #{slots.chain(('button-root-active-shadow', 'button-root-shadow'), var(--prismal-button-shadow-active, var(--prismal-button-shadow, var(--prismal-elevation-0))))});
     }
 
     // hoverGrow lets the ripple spill past the button's own edges instead
@@ -91,15 +100,17 @@ $radius: vars.slot(--border-radius, --prismal-button-radius, vars.$radius-defaul
     }
 
     &.btn-default {
-        background-color: transparent;
-        border: solid var(--prismal-button-border-width, var(--prismal-control-border-width)) vars.$primary-color;
-        color: vars.$primary-color;
+        @include slots.read(background-color, ('button-root-bg'), transparent, $schemes: true);
+        border: solid var(--prismal-button-border-width, var(--prismal-control-border-width));
+        @include slots.read(border-color, ('button-root-border'), vars.$primary-color, $schemes: true);
+        @include slots.read(color, ('button-root-color'), vars.$primary-color, $schemes: true);
+        @include slots.read(--btn-ripple, ('button-root-hover-bg'), vars.$primary-color-light, $schemes: true);
         // No delay reverting back to idle -- it should snap the instant
         // hover/focus ends, in step with the ripple starting to shrink.
         transition: border-color var(--motion-duration-slow), color var(--motion-duration-slow), background-color 0s;
 
         &::before {
-            @include ripple-dots(vars.$primary-color-light);
+            @include ripple-dots(var(--btn-ripple));
         }
 
         &.btn-circle::before {
@@ -108,9 +119,9 @@ $radius: vars.slot(--border-radius, --prismal-button-radius, vars.$radius-defaul
 
         &:hover:not(.btn-disabled),
         &:focus-visible:not(.btn-disabled) {
-            border: solid var(--prismal-button-border-width, var(--prismal-control-border-width)) vars.$primary-color-light;
-            color: vars.$primary-color-dark;
-            background-color: vars.$primary-color-light;
+            @include slots.read(border-color, ('button-root-hover-border', 'button-root-border'), vars.$primary-color-light, $schemes: true);
+            @include slots.read(color, ('button-root-hover-color'), vars.$primary-color-dark, $schemes: true);
+            @include slots.read(background-color, ('button-root-hover-bg'), vars.$primary-color-light, $schemes: true);
             // Delayed by the ripple's own duration, so the real
             // background-color only "paints" the instant the ripple has
             // finished filling the button -- by then it's an invisible
@@ -139,15 +150,17 @@ $radius: vars.slot(--border-radius, --prismal-button-radius, vars.$radius-defaul
     }
 
     &.btn-primary {
-        border: solid var(--prismal-button-border-width, var(--prismal-control-border-width)) vars.$primary-color;
-        background-color: vars.$primary-color;
-        color: vars.$light-color;
+        border: solid var(--prismal-button-border-width, var(--prismal-control-border-width));
+        @include slots.read(border-color, ('button-root-border'), vars.$primary-color, $schemes: true);
+        @include slots.read(background-color, ('button-root-bg'), vars.$primary-color, $schemes: true);
+        @include slots.read(color, ('button-root-color'), vars.$light-color, $schemes: true);
+        @include slots.read(--btn-ripple, ('button-root-hover-bg'), vars.$primary-color-dark, $schemes: true);
         // No delay reverting back to idle -- it should snap the instant
         // hover/focus ends, in step with the ripple starting to shrink.
         transition: border-color var(--motion-duration-slow), color var(--motion-duration-slow), background-color 0s;
 
         &::before {
-            @include ripple-dots(vars.$primary-color-dark);
+            @include ripple-dots(var(--btn-ripple));
         }
 
         &.btn-circle::before {
@@ -156,9 +169,9 @@ $radius: vars.slot(--border-radius, --prismal-button-radius, vars.$radius-defaul
 
         &:hover:not(.btn-disabled),
         &:focus-visible:not(.btn-disabled) {
-            border: solid var(--prismal-button-border-width, var(--prismal-control-border-width)) vars.$primary-color-dark;
-            color: vars.$primary-color-light;
-            background-color: vars.$primary-color-dark;
+            @include slots.read(border-color, ('button-root-hover-border', 'button-root-border'), vars.$primary-color-dark, $schemes: true);
+            @include slots.read(color, ('button-root-hover-color'), vars.$primary-color-light, $schemes: true);
+            @include slots.read(background-color, ('button-root-hover-bg'), vars.$primary-color-dark, $schemes: true);
             // Delayed by the ripple's own duration, so the real
             // background-color only "paints" the instant the ripple has
             // finished filling the button -- by then it's an invisible
@@ -186,15 +199,17 @@ $radius: vars.slot(--border-radius, --prismal-button-radius, vars.$radius-defaul
     }
 
     &.btn-text {
-        background-color: transparent;
-        color: vars.$primary-color;
-        border: solid var(--prismal-button-border-width, var(--prismal-control-border-width)) transparent;
+        @include slots.read(background-color, ('button-root-bg'), transparent, $schemes: true);
+        @include slots.read(color, ('button-root-color'), vars.$primary-color, $schemes: true);
+        border: solid var(--prismal-button-border-width, var(--prismal-control-border-width));
+        @include slots.read(border-color, ('button-root-border'), transparent, $schemes: true);
+        @include slots.read(--btn-ripple, ('button-root-hover-bg'), vars.$primary-color-light, $schemes: true);
         // No delay reverting back to idle -- it should snap the instant
         // hover/focus ends, in step with the ripple starting to shrink.
         transition: color var(--motion-duration-slow), background-color 0s;
 
         &::before {
-            @include ripple-dots(vars.$primary-color-light);
+            @include ripple-dots(var(--btn-ripple));
         }
 
         &.btn-circle::before {
@@ -203,8 +218,8 @@ $radius: vars.slot(--border-radius, --prismal-button-radius, vars.$radius-defaul
 
         &:hover:not(.btn-disabled),
         &:focus-visible:not(.btn-disabled) {
-            color: vars.$primary-color-dark;
-            background-color: vars.$primary-color-light;
+            @include slots.read(color, ('button-root-hover-color'), vars.$primary-color-dark, $schemes: true);
+            @include slots.read(background-color, ('button-root-hover-bg'), vars.$primary-color-light, $schemes: true);
             // No border while hovered. The base keeps a transparent .1em one to
             // match the sizing of the other variants, but the ripple `::before`
             // is inset to the *padding* box, so that transparent band stayed
@@ -242,6 +257,8 @@ $radius: vars.slot(--border-radius, --prismal-button-radius, vars.$radius-defaul
 
     &.btn-circle {
         border-radius: 100%;
+        // Width is fixed to the height: side padding would only squeeze the icon.
+        padding-inline: 0 !important;
 
         &:focus:not(.btn-disabled)::after {
             border-radius: 100%;
@@ -249,49 +266,58 @@ $radius: vars.slot(--border-radius, --prismal-button-radius, vars.$radius-defaul
     }
 
     &.btn-xs {
-        height: 1.5rem;
-        min-width: 1.5rem;
-        padding: 0.15em 0.3em;
-        font-size: 0.75em;
+        height: var(--prismal-button-root-height, var(--prismal-button-height-xs, var(--prismal-button-height, calc(2em * var(--prismal-density, 1)))));
+        min-width: var(--prismal-button-root-height, var(--prismal-button-height-xs, var(--prismal-button-height, calc(2em * var(--prismal-density, 1)))));
+        // Size slot, then all-sizes slot, then the default (em, so it follows
+        // the size's font; scaled by density).
+        padding: var(--prismal-button-root-padding, var(--prismal-button-padding-xs, var(--prismal-button-padding, calc(.15em * var(--prismal-density, 1)) .5em)));
+        font-size: #{slots.chain(('button-root-size'), 0.75em)};
 
         &.btn-circle {
-            width: 1.5rem;
-            height: 1.5rem;
+            width: var(--prismal-button-root-height, var(--prismal-button-height-xs, var(--prismal-button-height, calc(2em * var(--prismal-density, 1)))));
+            height: var(--prismal-button-root-height, var(--prismal-button-height-xs, var(--prismal-button-height, calc(2em * var(--prismal-density, 1)))));
         }
     }
 
     &.btn-sm {
-        height: 2rem;
-        min-width: 2rem;
-        padding: 0.2em 0.4em;
-        font-size: 0.875em;
+        height: var(--prismal-button-root-height, var(--prismal-button-height-sm, var(--prismal-button-height, calc(2.29em * var(--prismal-density, 1)))));
+        min-width: var(--prismal-button-root-height, var(--prismal-button-height-sm, var(--prismal-button-height, calc(2.29em * var(--prismal-density, 1)))));
+        // Size slot, then all-sizes slot, then the default (em, so it follows
+        // the size's font; scaled by density).
+        padding: var(--prismal-button-root-padding, var(--prismal-button-padding-sm, var(--prismal-button-padding, calc(.2em * var(--prismal-density, 1)) .75em)));
+        font-size: #{slots.chain(('button-root-size'), 0.875em)};
 
         &.btn-circle {
-            width: 2rem;
-            height: 2rem;
+            width: var(--prismal-button-root-height, var(--prismal-button-height-sm, var(--prismal-button-height, calc(2.29em * var(--prismal-density, 1)))));
+            height: var(--prismal-button-root-height, var(--prismal-button-height-sm, var(--prismal-button-height, calc(2.29em * var(--prismal-density, 1)))));
         }
     }
 
     &.btn-md {
-        height: 2.5rem;
-        min-width: 2.5rem;
-        padding: 0.25em 0.5em;
+        font-size: #{slots.chain(('button-root-size'), 1em)};
+        height: var(--prismal-button-root-height, var(--prismal-button-height-md, var(--prismal-button-height, calc(2.5em * var(--prismal-density, 1)))));
+        min-width: var(--prismal-button-root-height, var(--prismal-button-height-md, var(--prismal-button-height, calc(2.5em * var(--prismal-density, 1)))));
+        // Size slot, then all-sizes slot, then the default (em, so it follows
+        // the size's font; scaled by density).
+        padding: var(--prismal-button-root-padding, var(--prismal-button-padding-md, var(--prismal-button-padding, calc(.25em * var(--prismal-density, 1)) 1em)));
 
         &.btn-circle {
-            width: 2.5rem;
-            height: 2.5rem;
+            width: var(--prismal-button-root-height, var(--prismal-button-height-md, var(--prismal-button-height, calc(2.5em * var(--prismal-density, 1)))));
+            height: var(--prismal-button-root-height, var(--prismal-button-height-md, var(--prismal-button-height, calc(2.5em * var(--prismal-density, 1)))));
         }
     }
 
     &.btn-lg {
-        height: 3rem;
-        min-width: 3rem;
-        padding: 0.3em 0.6em;
-        font-size: 1.125em;
+        height: var(--prismal-button-root-height, var(--prismal-button-height-lg, var(--prismal-button-height, calc(2.67em * var(--prismal-density, 1)))));
+        min-width: var(--prismal-button-root-height, var(--prismal-button-height-lg, var(--prismal-button-height, calc(2.67em * var(--prismal-density, 1)))));
+        // Size slot, then all-sizes slot, then the default (em, so it follows
+        // the size's font; scaled by density).
+        padding: var(--prismal-button-root-padding, var(--prismal-button-padding-lg, var(--prismal-button-padding, calc(.3em * var(--prismal-density, 1)) 1.25em)));
+        font-size: #{slots.chain(('button-root-size'), 1.125em)};
 
         &.btn-circle {
-            width: 3rem;
-            height: 3rem;
+            width: var(--prismal-button-root-height, var(--prismal-button-height-lg, var(--prismal-button-height, calc(2.67em * var(--prismal-density, 1)))));
+            height: var(--prismal-button-root-height, var(--prismal-button-height-lg, var(--prismal-button-height, calc(2.67em * var(--prismal-density, 1)))));
         }
     }
 

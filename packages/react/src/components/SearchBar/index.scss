@@ -62,6 +62,7 @@
 
     .prismal-btn {
         margin-left: auto;
-        padding: var(--prismal-space-2);
+        // Slot: --prismal-searchbar-button-padding.
+        padding: var(--prismal-searchbar-button-padding, var(--prismal-space-2));
     }
 }

@@ -16,6 +16,7 @@ export const breadcrumbSlots = defineSlots({
         separator: { props: { color: 'color', size: 'size', hidden: 'hidden' } },
     },
     modes: [],
+    rootSelector: '.prismal-breadcrumb',
 } as const);
 
 type Scheme<T> = T & { '@dark'?: T; '@light'?: T };

@@ -11,6 +11,8 @@ import { setBorderRadius, pickAria } from 'utils/';
 import Icon from '../../Icon';
 import useReportedValue from '../useReportedValue';
 
+import { compileStyles } from '../../../utils/styles';
+import { fieldSlots, FieldStyles } from '../styles';
 /**
  * @typedef {object} TextInputProps
  * @description Props for the TextInput component.
@@ -56,6 +58,11 @@ export interface TextInputProps<T extends InputType> extends InputProps, AriaAtt
     /** Placeholder text for the input. */
     placeholder?: string;
     multiple?: boolean;
+    /**
+     * Styles tree for the field box (see {@link FieldStyles}): padding,
+     * radius, resting fill and border. The `borderRadius` prop wins over it.
+     */
+    styles?: FieldStyles;
 }
 
 /**
@@ -83,7 +90,7 @@ const TextInput = forwardRef((props: TextInputProps<InputType>, ref: ForwardedRe
         inline = false,
         labelSeparator = ':',
         value,
-        className, style,
+        className, style, styles,
         disabled = false,
         after, before,
         accent, accentDark, accentLight,
@@ -243,7 +250,7 @@ const TextInput = forwardRef((props: TextInputProps<InputType>, ref: ForwardedRe
         <li key={i}>{typeof err === 'string' ? err : 'Check this field'}</li>
     ), [isInvalid_]);
 
-    let style_: CSSProperties = { ...style };
+    let style_: CSSProperties = { ...(styles ? compileStyles(fieldSlots, styles as any) : {}), ...style };
     setAccentStyle(style_, { accent, accentLight, accentDark });
     setBorderRadius(style_, borderRadius, true);
 

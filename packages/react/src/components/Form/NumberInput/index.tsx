@@ -9,6 +9,8 @@ import useReportedValue from '../useReportedValue';
 
 import "./index.scss";  
 
+import { compileStyles } from '../../../utils/styles';
+import { fieldSlots, FieldStyles } from '../styles';
 /**
  * @typedef {object} NumberInputProps
  * @description Props for the NumberInput component.
@@ -28,6 +30,11 @@ export interface NumberInputProps extends InputProps {
     type?: 'default' | 'primary';
     step?: number;
     value?: number;
+    /**
+     * Styles tree for the field box (see {@link FieldStyles}): padding,
+     * radius, resting fill and border. The `borderRadius` prop wins over it.
+     */
+    styles?: FieldStyles;
 }
 
 /**
@@ -55,12 +62,12 @@ const NumberInput = forwardRef((props: NumberInputProps, ref: ForwardedRef<Input
         label, labelPosition = "before",
         labelSeparator = ':',
         value, step =  1,
-        className, style,
+        className, style, styles,
         accent, accentDark, accentLight,
         borderRadius, gridPlacement
     } = props;
 
-    let style_: CSSProperties = {};
+    let style_: CSSProperties = (styles ? compileStyles(fieldSlots, styles as any) : {}) as CSSProperties;
     setAccentStyle(style_, {accent, accentLight, accentDark});
     setBorderRadius(style_, borderRadius, true);
 

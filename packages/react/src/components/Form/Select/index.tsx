@@ -8,6 +8,8 @@ import { setAccentStyle } from 'utils/colors';
 import "./index.scss";
 import { setBorderRadius } from "utils/";
 
+import { compileStyles } from '../../../utils/styles';
+import { fieldSlots, FieldStyles } from '../styles';
 /**
  * @typedef {object} SelectOption
  * @description Represents an option in the Select component.
@@ -56,6 +58,11 @@ export interface SelectProps extends Omit<InputProps, 'value'> {
     fetchOptions?: (filter?: string) => Promise<SelectOption[]>;
     /** Compare function for sorting options */
     orderOptions?: (a: SelectOption, b: SelectOption) => number;
+    /**
+     * Styles tree for the field box (see {@link FieldStyles}): padding,
+     * radius, resting fill and border. The `borderRadius` prop wins over it.
+     */
+    styles?: FieldStyles;
 }
 
 /**
@@ -70,7 +77,7 @@ export interface SelectProps extends Omit<InputProps, 'value'> {
  */
 const Select = forwardRef((props: SelectProps, ref: ForwardedRef<InputRefType>) => {
     const {
-        className, style,
+        className, style, styles,
         accent, accentLight, accentDark,
         borderRadius,
         id, name, title,
@@ -242,7 +249,7 @@ const Select = forwardRef((props: SelectProps, ref: ForwardedRef<InputRefType>) 
         return result;
     }, [options, setSelection, fetchOptions, orderOptions]);
 
-    let style_: CSSProperties = {};
+    let style_: CSSProperties = (styles ? compileStyles(fieldSlots, styles as any) : {}) as CSSProperties;
     setAccentStyle(style_, { accent, accentLight, accentDark });
     setBorderRadius(style_, borderRadius, true);
 

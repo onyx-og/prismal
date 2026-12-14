@@ -1,0 +1,60 @@
+import { defineSlots, SpaceValue, ColorValue, RadiusValue, SizeValue, WeightValue } from 'utils/styles';
+
+/**
+ * Chip's slots. Every variable is `--prismal-chip-root[-<state>]-<prop>[-light|-dark]`,
+ * read before the flat theme slots (`--prismal-chip-padding-<size>`, ...).
+ * The `borderRadius` prop wins over the tree.
+ */
+export const chipSlots = defineSlots({
+    component: 'chip',
+    parts: {
+        root: {
+            props: {
+                bg: 'color', color: 'color', border: 'color',
+                padding: 'space', height: 'space', gap: 'space',
+                radius: 'radius', size: 'size', weight: 'weight',
+            },
+            states: ['hover', 'selected'],
+        },
+    },
+    // The type modes follow the shown look: a selected chip is in its
+    // `selectedType` mode.
+    modes: ['sm', 'md', 'lg', 'default', 'primary', 'text'],
+    modeSelectors: {
+        sm: '.prismal-chip.chip-sm', md: '.prismal-chip.chip-md', lg: '.prismal-chip.chip-lg',
+        default: '.prismal-chip.chip-default', primary: '.prismal-chip.chip-primary', text: '.prismal-chip.chip-text',
+    },
+    rootSelector: '.prismal-chip',
+} as const);
+
+type Scheme<T> = T & { '@dark'?: Scheme<T>; '@light'?: Scheme<T> };
+
+interface Paint { bg?: ColorValue; color?: ColorValue; border?: ColorValue }
+interface RootProps extends Paint {
+    padding?: SpaceValue | [SpaceValue, SpaceValue];
+    height?: SpaceValue;
+    gap?: SpaceValue;
+    radius?: RadiusValue;
+    /** Font size of the label. */
+    size?: SizeValue;
+    weight?: WeightValue;
+}
+type Root = Scheme<RootProps & {
+    /** Hover on an interactive chip. */
+    ':hover'?: Scheme<Paint>;
+    /** A selected chip (on top of its `selectedType` look). */
+    ':selected'?: Scheme<Paint>;
+}>;
+type Branch = Scheme<{ root?: Root }>;
+
+/**
+ * A Chip's `styles` tree: one part, `root`, with `:hover` / `:selected`;
+ * modes per size (`@sm`, `@md`, `@lg`) and per shown type (`@default`,
+ * `@primary`, `@text`); `@dark` / `@light` for colours.
+ * @example
+ * styles={{ root: { radius: 'full', weight: 'medium' }, '@text': { root: { ':selected': { bg: 'primary/10' } } } }}
+ */
+export type ChipStyles = Branch & {
+    '@sm'?: Branch; '@md'?: Branch; '@lg'?: Branch;
+    '@default'?: Branch; '@primary'?: Branch; '@text'?: Branch;
+};

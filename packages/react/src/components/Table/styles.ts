@@ -1,12 +1,12 @@
 import {
-    defineSlots, SpaceValue, ColorValue, SizeValue, WeightValue, AlignValue
+    defineSlots, SlotManifest, SpaceValue, ColorValue, SizeValue, WeightValue, AlignValue
 } from 'utils/styles';
 
 /**
  * Table's slots. Every variable is
  * `--prismal-table-<part>[-<state>]-<prop>[-light|-dark]`.
  */
-export const tableSlots = defineSlots({
+export const tableSlots: SlotManifest = defineSlots({
     component: 'table',
     parts: {
         root: { props: { size: 'size', gap: 'space' } },
@@ -14,10 +14,17 @@ export const tableSlots = defineSlots({
         row: { props: { bg: 'color', color: 'color' }, states: ['even', 'hover'] },
         cell: { props: { padding: 'space', border: 'color', align: 'align' } },
         rowhead: { props: { color: 'color', weight: 'weight', align: 'align' } },
-        caption: { props: { color: 'color', weight: 'weight', size: 'size', align: 'align' } },
+        caption: { props: { color: 'color', weight: 'weight', size: 'size', align: 'align', padding: 'space' } },
     },
     modes: [],
-} as const);
+    rootSelector: '.prismal-table-container',
+    // Cells have no border by default; giving them a colour turns them on at
+    // the hairline width. Plain CSS sets --prismal-table-cell-border-width.
+    derive: (vars: Record<string, string>): Record<string, string> =>
+        Object.keys(vars).some(k => k.startsWith('--prismal-table-cell-border'))
+            ? { '--prismal-table-cell-border-width': 'var(--prismal-border-width)' }
+            : {},
+});
 
 type Scheme<T> = T & { '@dark'?: T; '@light'?: T };
 
@@ -36,7 +43,10 @@ interface CellProps {
     align?: AlignValue;
 }
 interface RowheadProps { color?: ColorValue; weight?: WeightValue; align?: AlignValue }
-interface CaptionProps { color?: ColorValue; weight?: WeightValue; size?: SizeValue; align?: AlignValue }
+interface CaptionProps {
+    color?: ColorValue; weight?: WeightValue; size?: SizeValue; align?: AlignValue;
+    padding?: SpaceValue | [SpaceValue, SpaceValue];
+}
 
 /**
  * A Table's `styles` tree: parts `root`, `head` (the column headers), `row`,

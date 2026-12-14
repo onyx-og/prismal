@@ -36,7 +36,7 @@
 
     caption {
         caption-side: bottom;
-        padding: 10px;
+        padding: slots.chain(('table-caption-padding'), calc(10px * var(--prismal-density, 1)));
         font-weight: slots.chain(('table-caption-weight'), var(--prismal-font-weight-bold));
         font-size: slots.chain(('table-caption-size'), inherit);
         text-align: slots.chain(('table-caption-align'), center);
@@ -87,7 +87,7 @@
         // the width), or plain CSS sets --prismal-table-cell-border-width.
         border: var(--prismal-table-cell-border-width, 0) solid;
         @include slots.read(border-color, ('table-cell-border'), var(--prismal-border), $schemes: true);
-        padding: slots.chain(('table-cell-padding'), 8px 10px);
+        padding: slots.chain(('table-cell-padding'), var(--prismal-space-2) var(--prismal-space-4));
     }
 
     td {

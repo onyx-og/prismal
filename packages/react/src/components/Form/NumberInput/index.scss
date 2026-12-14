@@ -1,13 +1,18 @@
 @use '../../../styles/vars';
+@use '../../../styles/slots';
 
 // Theme slots shared by every text-like field: --prismal-field-radius,
 // -padding, -border-width, -border-color, -bg. A prop on the instance wins
 // (radius); an unset prop falls to the slot, then the global token.
-$radius: vars.slot(--border-radius, --prismal-field-radius, vars.$radius-default);
+$radius: var(--border-radius, #{slots.chain(('field-root-radius'), var(--prismal-field-radius, #{vars.$radius-default}))});
 @use '../../../styles/typography';
 @use '../../../styles/layout';
 
 .prismal-input-number {
+    // A styles tree's colours, resolved per scheme here so the parts below
+    // read one variable (see Form/styles.ts).
+    @include slots.read(--_field-bg, ('field-root-bg'), var(--prismal-field-bg, transparent), $schemes: true);
+    @include slots.read(--_field-border, ('field-root-border'), var(--prismal-field-border-color, var(--prismal-border)), $schemes: true);
     gap: var(--prismal-space-4);
     display: flex;
     align-items: flex-start;
@@ -28,7 +33,7 @@ $radius: vars.slot(--border-radius, --prismal-field-radius, vars.$radius-default
         // width: 100%;
         background-color: var(--prismal-surface);
         color: var(--prismal-text);
-        padding: var(--prismal-field-padding, var(--prismal-space-2) var(--prismal-space-4));
+        padding: var(--prismal-field-root-padding, var(--prismal-field-padding, var(--prismal-field-root-paddingBlock, var(--prismal-field-padding-block, calc(.5em * var(--prismal-density, 1)))) var(--prismal-field-root-paddingInline, var(--prismal-field-padding-inline, 1em))));
         font-size: inherit;
         border: none;
         background-color: transparent;
@@ -52,10 +57,10 @@ $radius: vars.slot(--border-radius, --prismal-field-radius, vars.$radius-default
         border-radius: $radius;
 
         &.prismal-input-default:has(> input) {
-            background-color: var(--prismal-field-bg, transparent);
+            background-color: var(--_field-bg, var(--prismal-field-bg, transparent));
             //background-color: transparent;
             // background-color: color-mix(in srgb, var(--color-primary-light) 25%, transparent);
-            border: var(--prismal-field-border-width, var(--prismal-border-width)) solid var(--prismal-field-border-color, var(--prismal-border));
+            border: var(--prismal-field-border-width, var(--prismal-border-width)) solid var(--_field-border, var(--prismal-field-border-color, var(--prismal-border)));
         }
 
         &.prismal-input-primary:has(> input) {

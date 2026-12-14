@@ -1,8 +1,12 @@
 # Proposal: a `styles` tree for data-driven components, with light/dark and theme presets
 
-Status: **in progress**. Done: the core (`utils/styles`, `styles/slots.scss`), and
-`styles` trees on Menu, Breadcrumb (with requests 18 and 20), Steps, Table and Gallery.
-Not done yet: theme presets, `getPresetCss` and `nonce`, generated slot docs. Answers dits request 21 (`docs/prismal-requests.md`
+Status: **implemented**, except generated per-component slot docs. Core in
+`utils/styles` and `styles/slots.scss`; `styles` trees on Menu, Breadcrumb (with
+requests 18 and 20), Steps, Table and Gallery; presets in `utils/presets` with
+`<Theme preset nonce>`, `getPresetCss`, and the built-in `default`, `soft`, `flat` and
+`compact`. Deviations from this draft: presets name their scheme tokens
+`tokensLight` / `tokensDark`; raw values are typed as a branded string rather than a
+`Raw<>` wrapper; a mode and a depth together are not expressible in a preset. Answers dits request 21 (`docs/prismal-requests.md`
 in dits). Folds in requests 18–20 (Breadcrumb size and background, the light raised surface).
 
 ## The problem

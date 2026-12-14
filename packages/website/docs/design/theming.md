@@ -193,6 +193,126 @@ const style = setBgStyle({}, { bgDark: '#181b26' });
 <section style={style}>…</section>
 ```
 
+## Styling a component's parts: `styles`
+
+Menu, Breadcrumb, Steps, Table and Gallery (components that render their own
+parts from data) take a `styles` tree, and so do the controls: Button, Chip,
+Card and the text fields. A tree sets parts, states, modes, schemes and
+depth, with values given as token shorthands.
+
+```tsx
+<Menu
+  data={items}
+  styles={{
+    item: { padding: 'sm', ':current': { bg: 'primary/12', color: 'primary' } },
+    '@collapsed': { item: { justify: 'center' }, label: { hidden: true } },
+    '@dark': { item: { ':current': { bg: 'primary/20' } } },
+  }}
+/>
+```
+
+- **Keys:** a bare key is a part (`item`, `icon`); `:state` a state;
+  `@mode` a mode the component is in (`@collapsed`, `@vertical`);
+  `@dark` / `@light` a scheme (colours only); `level: { 2: … }` a depth.
+- **Shorthands:** spacing `none`…`xl` (density follows), colours by token
+  name with optional opacity (`primary/12`), `size`, `weight`, `radius`,
+  `shadow`, `hidden`. A raw CSS value works for one-offs, but it is the one
+  thing a theme can no longer retint.
+- **No `@dark` needed for most styles:** shorthands resolve to tokens, and
+  the tokens already follow the scheme.
+- **Compiled to CSS variables** in the component's `style` attribute, never
+  an injected `<style>`, so it works under a strict CSP. Each slot is a
+  documented variable -- `--prismal-<component>-<part>[-<state>]-<prop>` --
+  that plain CSS can set too. Instance props (`padding`, `size`…) still win.
+
+Each component's `*Styles` type lists its parts and states, and its
+`*Slots` manifest (`menuSlots`, `tableSlots`…) lists every variable.
+
+For the controls, the tree's slots come before the flat variables below, so
+those keep working:
+
+| Component | Parts and states | Modes |
+| --- | --- | --- |
+| Button | `root`: bg, color, border, padding, height, gap, radius, shadow; `:hover` (colours, and `bg` colours the ripple), `:active` (shadow) | `@xs`…`@lg`, `@default` / `@primary` / `@text`, `@circle` |
+| Chip | `root`: bg, color, border, padding, height, gap, radius, size, weight; `:hover`, `:selected` (colours) | `@sm`…`@lg`, `@default` / `@primary` / `@text` (the look shown, so a selected chip is in its `selectedType` mode) |
+| Card | `root`: bg, color, radius, shadow, padding (every section); `header` / `footer`: padding, bg, color; `body`: padding | `@vertical`, `@horizontal` |
+| Fields (`FieldStyles`, shared) | `root`: padding, paddingBlock, paddingInline, radius, bg, border (resting colours; focus and hover keep the accent tint) | none |
+
+```tsx
+<Button styles={{ root: { radius: 'full' }, '@sm': { root: { padding: ['xs', 'md'] } } }}>Save</Button>
+<TextInput name="q" styles={{ root: { paddingInline: 'sm', '@dark': { border: 'primary/40' } } }} />
+```
+
+## Padding and size slots
+
+Every padding defaults to the spacing scale (so density reaches it) and can be
+set on its own from a theme, a preset's `vars`, or plain CSS. Sized controls
+take a per-size slot first, then one for all sizes:
+
+| Component | Variables |
+| --- | --- |
+| Button | `--prismal-button-padding-{xs,sm,md,lg}`, `--prismal-button-padding`; `--prismal-button-height-{size}`, `--prismal-button-height` |
+| Chip | `--prismal-chip-padding-{sm,md,lg}`, `--prismal-chip-padding`; `--prismal-chip-height-{size}`, `--prismal-chip-height` |
+| Text fields (TextInput, NumberInput, DateInput, Select, Textarea) | `--prismal-field-padding`, or its halves `--prismal-field-padding-block` / `-inline` (prefixes, suffixes and Textarea's header and footer follow the inline half) |
+| Card | `--prismal-card-padding` (the `padding` prop wins) |
+| Table | `styles.cell.padding`, `styles.caption.padding` (`--prismal-table-cell-padding`, `-caption-padding`) |
+| Alert | `--prismal-alert-padding` |
+| Tabs | `--prismal-tabs-panel-padding` |
+| Accordion | `--prismal-accordion-title-padding`, `--prismal-accordion-content-padding` (inline) |
+| Dropdown | `--prismal-dropdown-toggle-padding`, `--prismal-overlay-padding` (the panel) |
+| SearchBar | `--prismal-searchbar-button-padding` |
+
+Controls (Button, Chip, the text fields) size their box in `em` of their own
+font: height and padding follow the text, so a control whose font is changed
+(or that sits in larger fluid body text) keeps its proportions. Density
+scales the block axis only -- height and vertical padding -- and leaves side
+padding alone, so labels keep their breathing room in a compact theme.
+Button's font is a step of the surrounding text (`.75em` … `1.125em`).
+
+## Theme presets
+
+A preset is a theme's whole look: token values (scales, palette per scheme,
+density) and a `styles` tree per component, applied to every instance under
+a `<Theme>`.
+
+```tsx
+import { Theme, presets } from '@prismal/react';
+
+<Theme preset={[presets.soft, presets.compact]} accent="#0f766e" />
+```
+
+Built in: `default` (today's look), `soft` (rounder, tinted raised surface
+in light, highlighted current items), `flat` (no shadows, hairline borders)
+and `compact` (¾ spacing, a step smaller text). They are plain objects:
+spread one and change a line, or merge several left to right.
+
+```ts
+const brand: ThemePreset = {
+  ...presets.soft,
+  tokensDark: { surface: '#12141c' },
+  components: {
+    ...presets.soft.components,
+    breadcrumb: { item: { size: 'lg' } },
+    button: { root: { radius: 'full' } },
+    field: { root: { radius: 'md' } }, // every text field
+  },
+};
+```
+
+A preset compiles to rules in the `prismal-preset` cascade layer, so the
+precedence holds whatever loads first:
+
+1. Prismal's defaults (`prismal-tokens` layer)
+2. the preset (`prismal-preset` layer)
+3. your own CSS (unlayered)
+4. `<Theme>`'s own props
+5. an instance's props and `styles`
+
+Palette values in `tokens` apply in both schemes; put scheme-specific ones
+in `tokensLight` / `tokensDark`. Under a CSP that forbids inline `<style>`,
+pass `nonce` to `<Theme>`, or write the CSS out at build time with
+`getPresetCss(preset)` and ship it as a stylesheet.
+
 ## For contributors: the `vars.dark` mixin
 
 Component styling that the shared tokens can't express (Canvas's slate SVG
