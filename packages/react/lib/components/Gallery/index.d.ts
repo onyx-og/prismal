@@ -1,6 +1,7 @@
 import { FC, ReactNode } from "react";
 import ComponentProps from "../Component";
 import "./index.scss";
+import { gallerySlots, GalleryStyles } from "./styles";
 type Ratio = "5-2" | "9-2" | "5-4" | "16-9" | "16-3" | "18-9" | "20-6" | "20-8" | "8-5" | "4-3" | "4-5";
 type GalleryItem = {
     [key: string]: any;
@@ -23,6 +24,12 @@ export interface GalleryProps<T extends GalleryItem = GalleryItem> extends Compo
     legend?: (item: T, context: Record<string, unknown>) => ReactNode;
     /** Arbitrary data (e.g. a timestamp, hover state) forwarded as-is to `legend`. */
     legendContext?: Record<string, unknown>;
+    /**
+     * Styles for the grid, tiles, images and legends, compiled to
+     * `--prismal-gallery-*` variables (see GalleryStyles). The `gap` prop
+     * wins over the tree's gap.
+     */
+    styles?: GalleryStyles;
 }
 /**
  * @component Gallery
@@ -42,3 +49,5 @@ export interface GalleryProps<T extends GalleryItem = GalleryItem> extends Compo
  */
 declare const Gallery: FC<GalleryProps<any>>;
 export default Gallery;
+export { gallerySlots };
+export type { GalleryStyles };

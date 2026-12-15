@@ -1,5 +1,6 @@
 import { FC, ReactNode } from 'react';
 import ComponentProps from '../Component';
+import { stepsSlots, StepsStyles } from './styles';
 import './index.scss';
 /**
  * @typedef {object} StepItem
@@ -45,6 +46,11 @@ export interface StepsProps extends ComponentProps {
      * current step and the total.
      */
     'aria-label'?: string;
+    /**
+     * Styles for the markers, line, labels and descriptions, per state and
+     * mode, compiled to `--prismal-steps-*` variables (see StepsStyles).
+     */
+    styles?: StepsStyles;
 }
 /**
  * @component Steps
@@ -58,4 +64,5 @@ export interface StepsProps extends ComponentProps {
  */
 declare const Steps: FC<StepsProps>;
 export default Steps;
-export { Steps };
+export { Steps, stepsSlots };
+export type { StepsStyles };

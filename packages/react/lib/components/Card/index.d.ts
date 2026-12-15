@@ -1,4 +1,7 @@
 import { ReactNode, FC } from "react";
+import { cardSlots, CardStyles } from './styles';
+export type { CardStyles };
+export { cardSlots };
 import './index.scss';
 import ComponentProps from '../Component';
 import { BgConfig } from 'utils/colors';
@@ -27,6 +30,11 @@ export interface CardProps extends ComponentProps, BgConfig {
     type?: "container" | "fieldset";
     /** The legend content, rendered when `type` is "fieldset". */
     legend?: ReactNode;
+    /**
+     * Styles tree for the card (see {@link CardStyles}): parts root, header,
+     * body, footer. Instance props win over it.
+     */
+    styles?: CardStyles;
 }
 /**
  * @component Card

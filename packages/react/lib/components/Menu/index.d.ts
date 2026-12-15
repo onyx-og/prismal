@@ -1,4 +1,5 @@
 import { CSSProperties, ReactNode } from "react";
+import { menuSlots, MenuStyles } from './styles';
 import ComponentProps from "../Component";
 import "./index.scss";
 import MenuItem, { MenuItemProps } from "./menu-item";
@@ -39,6 +40,12 @@ export interface MenuProps extends ComponentProps {
      * - 'vertical': vertical list with inline collapsible submenus (default inside sidebars).
      */
     mode?: 'horizontal' | 'vertical';
+    /**
+     * Styles for the menu's parts, states, modes and depths, compiled to
+     * `--prismal-menu-*` variables (see MenuStyles). Nested menus inherit it.
+     * Plain CSS can set the same variables.
+     */
+    styles?: MenuStyles;
 }
 /**
  * @component Menu
@@ -48,6 +55,6 @@ export interface MenuProps extends ComponentProps {
  * @aliases Navigation, Nav, Navigation menu, Navbar menu, Side nav, ~Menubar
  */
 declare const Menu: React.FC<MenuProps>;
-export { MenuItem, MenuContext, useMenuContext };
-export type { MenuItemProps };
+export { MenuItem, MenuContext, useMenuContext, menuSlots };
+export type { MenuItemProps, MenuStyles };
 export default Menu;

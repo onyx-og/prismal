@@ -1,6 +1,7 @@
 import { ReactNode } from "react";
 import { InputProps, InputRefType } from "../types";
 import "./index.scss";
+import { FieldStyles } from '../styles';
 /**
  * @typedef {object} DateRange
  * @description A pair of dates, in YYYY-MM-DD format, describing an interval.
@@ -34,6 +35,11 @@ export interface DateInputComboProps extends Omit<InputProps, "value" | "onChang
     validator?: (arg?: DateRange) => boolean | string;
     /** The visual style of the inputs. */
     type?: 'default' | 'primary';
+    /**
+     * Styles tree for the field box (see {@link FieldStyles}): padding,
+     * radius, resting fill and border. The `borderRadius` prop wins over it.
+     */
+    styles?: FieldStyles;
 }
 /**
  * @component DateInputCombo

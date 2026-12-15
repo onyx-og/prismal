@@ -1,6 +1,9 @@
 import { ReactNode, FC, MouseEvent, AriaAttributes } from 'react';
 import ComponentProps from '../Component';
 import './index.scss';
+import { chipSlots, ChipStyles } from './styles';
+export type { ChipStyles };
+export { chipSlots };
 /**
  * @typedef {object} ChipProps
  * @description Props for the Chip component.
@@ -54,6 +57,12 @@ export interface ChipProps extends ComponentProps, AriaAttributes {
     onSelectedChange?: (selected: boolean) => void;
     /** Disables an interactive chip. */
     disabled?: boolean;
+    /**
+     * Styles tree for the chip (see {@link ChipStyles}): padding, height,
+     * font, colours per state, per size or shown-type mode. The
+     * `borderRadius` prop wins over it.
+     */
+    styles?: ChipStyles;
 }
 /**
  * @component Chip

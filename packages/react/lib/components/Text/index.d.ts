@@ -19,12 +19,24 @@ export interface BodyTextProps extends ComponentProps {
     /** The type of text. */
     type: "body";
 }
+/**
+ * @typedef {object} ListTextProps
+ * @description Props for a list of sentences (prose, not data).
+ */
+export interface ListTextProps extends ComponentProps {
+    /** The type of text. */
+    type: "list";
+    /** The items, one per bullet. `children` (`<li>` elements) is used when omitted. */
+    items?: ReactNode[];
+    /** Numbered (`<ol>`) rather than bulleted (`<ul>`). */
+    ordered?: boolean;
+}
 type Size = "xs" | "sm" | "md" | "lg" | "xl" | "xxl";
 /**
  * @typedef {object} TextProps
  * @description Props for the Text component.
  */
-export type TextProps = (HeadingTextProps | BodyTextProps) & {
+export type TextProps = (HeadingTextProps | BodyTextProps | ListTextProps) & {
     /** The content of the text element. */
     children?: ReactNode;
     /** The size of the text, can be a single value or a responsive object. */
@@ -45,6 +57,7 @@ export type TextProps = (HeadingTextProps | BodyTextProps) & {
  * @example
  * <Text type="heading" level={1} size="xl">My Title</Text>
  * <Text type="body" size="md">Some body text.</Text>
+ * <Text type="list" items={['Your posts', 'Your messages']} />
  */
 declare const Text: FC<TextProps>;
 export default Text;

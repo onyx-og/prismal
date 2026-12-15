@@ -1,6 +1,7 @@
 import { ReactNode, JSX } from "react";
 import { InputProps, InputRefType } from "../types";
 import "./index.scss";
+import { FieldStyles } from '../styles';
 /**
  * @typedef {object} SelectOption
  * @description Represents an option in the Select component.
@@ -37,6 +38,11 @@ export interface SelectProps extends Omit<InputProps, 'value'> {
     fetchOptions?: (filter?: string) => Promise<SelectOption[]>;
     /** Compare function for sorting options */
     orderOptions?: (a: SelectOption, b: SelectOption) => number;
+    /**
+     * Styles tree for the field box (see {@link FieldStyles}): padding,
+     * radius, resting fill and border. The `borderRadius` prop wins over it.
+     */
+    styles?: FieldStyles;
 }
 /**
  * @component Select

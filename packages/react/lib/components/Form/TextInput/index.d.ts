@@ -1,6 +1,7 @@
 import { ReactNode, AriaAttributes, InputHTMLAttributes } from 'react';
 import './index.scss';
 import { Accepted, InputProps, InputRefType, InputType } from '../types';
+import { FieldStyles } from '../styles';
 /**
  * @typedef {object} TextInputProps
  * @description Props for the TextInput component.
@@ -46,6 +47,11 @@ export interface TextInputProps<T extends InputType> extends InputProps, AriaAtt
     /** Placeholder text for the input. */
     placeholder?: string;
     multiple?: boolean;
+    /**
+     * Styles tree for the field box (see {@link FieldStyles}): padding,
+     * radius, resting fill and border. The `borderRadius` prop wins over it.
+     */
+    styles?: FieldStyles;
 }
 /**
  * @component TextInput

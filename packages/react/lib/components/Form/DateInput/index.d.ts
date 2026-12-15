@@ -1,6 +1,7 @@
 import { ReactNode } from "react";
 import { InputProps, InputRefType } from "../types";
 import "./index.scss";
+import { FieldStyles } from '../styles';
 /**
  * @typedef {object} DateInputProps
  * @description Props for the DateInput component.
@@ -20,6 +21,11 @@ export interface DateInputProps extends InputProps {
     before?: ReactNode;
     /** The visual style of the input. */
     type?: 'default' | 'primary';
+    /**
+     * Styles tree for the field box (see {@link FieldStyles}): padding,
+     * radius, resting fill and border. The `borderRadius` prop wins over it.
+     */
+    styles?: FieldStyles;
 }
 /**
  * @component DateInput

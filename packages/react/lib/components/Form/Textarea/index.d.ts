@@ -1,6 +1,7 @@
 import { ReactNode, AriaAttributes, KeyboardEventHandler, FocusEventHandler } from "react";
 import { InputProps, InputRefType } from "../types";
 import "./index.scss";
+import { FieldStyles } from '../styles';
 /**
  * @typedef {object} TextareaProps
  * @description Props for the Textarea component.
@@ -24,6 +25,13 @@ export interface TextareaProps extends Omit<InputProps, 'onBlur'>, AriaAttribute
     placeholder?: string;
     /** Content rendered above the textarea. */
     header?: ReactNode;
+    /**
+     * Content inside the field before the text, such as an attach button.
+     * Centred on the last line, so it stays by the caret as the field grows.
+     */
+    before?: ReactNode;
+    /** Content inside the field after the text, such as a send button. Centred on the last line. */
+    after?: ReactNode;
     /** Additional CSS class for the header. */
     headerClass?: string;
     /** Content rendered below the textarea. */
@@ -48,6 +56,11 @@ export interface TextareaProps extends Omit<InputProps, 'onBlur'>, AriaAttribute
     autoComplete?: string;
     /** Whether the browser spellchecks the content. */
     spellCheck?: boolean;
+    /**
+     * Styles tree for the field box (see {@link FieldStyles}): padding,
+     * radius, resting fill and border. The `borderRadius` prop wins over it.
+     */
+    styles?: FieldStyles;
 }
 /**
  * @component Textarea

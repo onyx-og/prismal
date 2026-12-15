@@ -19,7 +19,8 @@ body {
   font-family: vars.$font-body !important;
   font-weight: vars.$font-body-weight;
   font-style: vars.$font-body-style;
-  @include utils.font-size(1rem, 1.17rem);
+  // The fluid base (see vars.scss): body text and controls share one scale.
+  font-size: var(--prismal-font-size-md);
 }
 
 a {

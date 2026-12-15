@@ -1,6 +1,9 @@
-import { MouseEvent, ReactNode, FC, AriaAttributes } from 'react';
+import { MouseEvent, ReactNode, FC, AriaAttributes, HTMLAttributeAnchorTarget } from 'react';
 import ComponentProps from '../Component';
 import './index.scss';
+import { buttonSlots, ButtonStyles } from './styles';
+export type { ButtonStyles };
+export { buttonSlots };
 /**
  * @typedef {object} ButtonProps
  * @description Props for the Button component.
@@ -18,7 +21,19 @@ export interface ButtonProps extends ComponentProps, AriaAttributes {
      */
     title?: string;
     /** Click event handler. */
-    onClick?: (e: MouseEvent<HTMLButtonElement>) => void;
+    onClick?: (e: MouseEvent<HTMLButtonElement | HTMLAnchorElement>) => void;
+    /**
+     * Renders the button as a link (`<a href>`) with the same look, so the
+     * browser treats it as navigation (middle-click, prefetch, prerender).
+     * A disabled link has no `href` and is `aria-disabled`.
+     */
+    href?: string;
+    /** The link's target, when `href` is set. */
+    target?: HTMLAttributeAnchorTarget;
+    /** The link's rel, when `href` is set. Defaults to `noopener noreferrer` for `target="_blank"`. */
+    rel?: string;
+    /** Tab order, e.g. -1 for the inactive items of a roving-focus toolbar. */
+    tabIndex?: number;
     /** If true, the button will be disabled. */
     disabled?: boolean;
     /** The visual style of the button. */
@@ -35,6 +50,11 @@ export interface ButtonProps extends ComponentProps, AriaAttributes {
     readOnly?: boolean;
     /** If true, the hover ripple grows past the button's own edges instead of being clipped to its shape. */
     hoverGrow?: boolean;
+    /**
+     * Styles tree for the button (see {@link ButtonStyles}): padding, height,
+     * colours per state, per size or type mode. Instance props win over it.
+     */
+    styles?: ButtonStyles;
 }
 /**
  * @component Button

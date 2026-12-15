@@ -1,5 +1,6 @@
 @use "@sass-collective/strip-unit";
 @use "sass:map";
+@use "sass:math";
 @use "sass:string";
 
 // [TODO] Write documentation for all these exported utility mixins
@@ -27,14 +28,18 @@ $font-lock-max: 1000px !default;
     & { font-size: $min; }
     @if $max {
       @media (min-width: $lock-min) { 
-        & { 
+        // The slope is in px per px of viewport, so a rem/em range is
+        // converted at 16px (exact for rem at the default root size; em
+        // assumes a 16px parent). Without it the whole range came out as a
+        // fraction of a pixel, then jumped to $max at $lock-max.
+        $px: if(math.unit($min) == 'px', 1, 16);
+        & {
           font-size: calc(
-            #{$min} + 
-            #{strip-unit.strip($max) - strip-unit.strip($min)} * 
-            (100vw - #{$lock-min}) / 
-            #{strip-unit.strip($lock-max) - strip-unit.strip($lock-min)}
-          ); 
-        } 
+            #{$min} +
+            (100vw - #{$lock-min}) *
+            #{math.div((strip-unit.strip($max) - strip-unit.strip($min)) * $px, strip-unit.strip($lock-max) - strip-unit.strip($lock-min))}
+          );
+        }
       }
       @media (min-width: $lock-max){ 
         & { font-size: $max; } 

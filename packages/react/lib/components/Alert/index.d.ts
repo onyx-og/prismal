@@ -30,6 +30,18 @@ interface AlertBaseProps extends ComponentProps {
      * shows/hides immediately with no enter or exit delay.
      */
     inline?: boolean;
+    /**
+     * Tints the background, border and cover in a status colour, in both
+     * schemes: `info` (the accent), `success`, `warning`, `error`.
+     * Untinted by default.
+     */
+    tone?: 'info' | 'success' | 'warning' | 'error';
+    /**
+     * Where the actions go: `row` beside the message, `stacked` under it,
+     * or `auto` (default) -- an inline Alert stacks when it is narrower than
+     * 32rem; a toast stays in a row.
+     */
+    layout?: 'auto' | 'row' | 'stacked';
 }
 /**
  * @typedef {object} AlertCustomProps

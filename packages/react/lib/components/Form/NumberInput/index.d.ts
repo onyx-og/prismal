@@ -1,6 +1,7 @@
 import { InputProps, InputRefType } from "../types";
 import { ReactNode } from "react";
 import "./index.scss";
+import { FieldStyles } from '../styles';
 /**
  * @typedef {object} NumberInputProps
  * @description Props for the NumberInput component.
@@ -20,6 +21,11 @@ export interface NumberInputProps extends InputProps {
     type?: 'default' | 'primary';
     step?: number;
     value?: number;
+    /**
+     * Styles tree for the field box (see {@link FieldStyles}): padding,
+     * radius, resting fill and border. The `borderRadius` prop wins over it.
+     */
+    styles?: FieldStyles;
 }
 /**
  * @component NumberInput

@@ -29,6 +29,17 @@ export interface ModalProps extends ComponentProps, BgConfig {
     showClose?: boolean;
     /** Specify side-effect for modal close */
     onClose?: () => void;
+    /**
+     * Width of the dialog: `sm` 24rem, `md` 32rem (default), `lg` 48rem,
+     * `fit` (the content's width), or any CSS length. Capped by the viewport.
+     */
+    size?: 'sm' | 'md' | 'lg' | 'fit' | string;
+    /**
+     * On narrow screens, opens as a full-width bottom sheet (swipe down to
+     * close) instead of a centred dialog. `true` uses `(max-width: 48rem)`;
+     * a string is the media query to use.
+     */
+    sheetOnPhone?: boolean | string;
 }
 /**
  * @component Modal

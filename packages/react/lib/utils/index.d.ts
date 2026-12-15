@@ -54,6 +54,15 @@ export declare const getInitials: (text: string, max?: number) => string;
  * @param {object} props The component props.
  * @returns {object} Only the `aria-*` entries.
  */
+/**
+ * The `data-*` attributes among props, to pass through to the rendered
+ * element (`data-id` is set by each component itself).
+ */
+export declare const pickData: (props: {
+    [key: string]: any;
+}) => {
+    [key: string]: any;
+};
 export declare const pickAria: (props: {
     [key: string]: any;
 }) => {

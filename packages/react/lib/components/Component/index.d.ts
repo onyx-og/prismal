@@ -16,5 +16,7 @@ interface ComponentProps extends AccentConfig {
     style?: CSSProperties;
     /** A data-id attribute for testing or identification. */
     "data-id"?: string | number;
+    /** Any other `data-*` attribute, passed through to the component's root element. */
+    [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
 }
 export default ComponentProps;

@@ -1,6 +1,7 @@
 import { ReactNode, JSX } from "react";
 import ComponentProps from "../Component";
 import "./index.scss";
+import { tableSlots, TableStyles } from "./styles";
 /**
  * @typedef {ReactNode} CellData
  * @description The data type for a single cell in the table.
@@ -51,6 +52,12 @@ export interface TableProps extends ComponentProps {
     /** [DRAFT] Appends the next page when the bottom of the table becomes visible,
      * instead of pager navigation. Fires `onPageMove` on each advance. */
     infiniteScroll?: boolean;
+    /**
+     * Styles for the head, rows (with striping and hover), cells, row
+     * headers and caption, compiled to `--prismal-table-*` variables (see
+     * TableStyles).
+     */
+    styles?: TableStyles;
 }
 /**
  * @typedef {object} TableRefType
@@ -92,3 +99,5 @@ export type TableRefType = {
  */
 declare const Table: import("react").ForwardRefExoticComponent<TableProps & import("react").RefAttributes<TableRefType>>;
 export default Table;
+export { tableSlots };
+export type { TableStyles };

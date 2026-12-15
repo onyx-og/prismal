@@ -1,5 +1,6 @@
 import { FC, ReactNode } from 'react';
 import { ThemeConfig, AccentConfig } from 'utils/colors';
+import { ThemePreset } from 'utils/presets';
 /**
  * @typedef {object} ThemeProps
  * @description Props for the Theme component.
@@ -14,6 +15,20 @@ export interface ThemeProps extends AccentConfig {
     themeLight?: ThemeConfig;
     /** Palette overrides applied only while the dark scheme is active. */
     themeDark?: ThemeConfig;
+    /**
+     * A theme preset (or several, merged left to right): token values and a
+     * styles tree per component, for every instance under this Theme. The
+     * Theme's own props win over its preset; host CSS wins over both.
+     * @example
+     * <Theme preset={[presets.soft, presets.compact]} accent="#0f766e" />
+     */
+    preset?: ThemePreset | ThemePreset[];
+    /**
+     * Nonce for the injected `<style>`, for a Content Security Policy that
+     * only allows nonced styles. Alternatively, write the CSS out at build
+     * time with getPresetCss / getThemeCss and skip injection.
+     */
+    nonce?: string;
     /**
      * Without children, the theme applies page-wide. With children, it scopes
      * to that subtree alone -- including the per-scheme overrides. Themes
