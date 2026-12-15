@@ -10,6 +10,7 @@ import "./index.scss";
 
 import { compileStyles } from '../../../utils/styles';
 import { fieldSlots, FieldStyles } from '../styles';
+import { pickData } from '../../../utils';
 /**
  * @typedef {object} DateRange
  * @description A pair of dates, in YYYY-MM-DD format, describing an interval.
@@ -244,7 +245,7 @@ const DateInputCombo = forwardRef((props: DateInputComboProps, ref: ForwardedRef
         <li key={i}>{typeof err === 'string' ? err : 'Check this field'}</li>
     ), [isNotValid_]);
 
-    return <div style={style_} data-id={dataId} className={className_}>
+    return <div style={style_} {...pickData(props)} data-id={dataId} className={className_}>
         {labelPosition == "before" ? label_ : null}
         <div className="prismal-input-date-combo-fields">
             <div className={inputClass}>

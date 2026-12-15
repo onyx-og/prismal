@@ -58,7 +58,9 @@ const components = {
         gallery: ['./src/components/Gallery/index.scss', './src/styles/theme.scss'],
         sidebar: ['./src/components/Sidebar/index.scss', './src/styles/theme.scss'],
         slider: ['./src/components/Slider/index.scss', './src/styles/theme.scss'],
-        modal: ['./src/components/Modal/index.scss', './src/styles/theme.scss'],
+        // Sheet renders its header with ActionBar, its panel with Card and its
+        // close button with Button: shipped together, so one import is enough.
+        modal: ['./src/components/Modal/index.scss', './src/components/Card/index.scss', './src/components/Button/index.scss', './src/components/ActionBar/index.scss', './src/styles/theme.scss'],
         searchbar: ['./src/components/SearchBar/index.scss', './src/styles/theme.scss'],
         select: ['./src/components/Form/Select/index.scss', './src/styles/theme.scss'],
         numberInput: ['./src/components/Form/NumberInput/index.scss', './src/styles/theme.scss'],
@@ -89,7 +91,7 @@ const components = {
         cursor: ['./src/components/Cursor/index.scss', './src/styles/theme.scss'],
         graph: ['./src/components/Graph/index.scss', './src/styles/theme.scss'],
         marquee: ['./src/components/Marquee/index.scss', './src/styles/theme.scss'],
-        sheet: ['./src/components/Sheet/index.scss', './src/styles/theme.scss'],
+        sheet: ['./src/components/Sheet/index.scss', './src/components/Card/index.scss', './src/components/Button/index.scss', './src/components/ActionBar/index.scss', './src/styles/theme.scss'],
         stack: ['./src/components/Stack/index.scss', './src/styles/theme.scss'],
         table: ['./src/components/Table/index.scss', './src/styles/theme.scss'],
     },

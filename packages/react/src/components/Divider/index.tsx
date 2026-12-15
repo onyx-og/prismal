@@ -3,6 +3,7 @@ import ComponentProps from '../Component';
 import { setAccentStyle } from '../../utils/colors';
 import './index.scss';
 
+import { pickData } from '../../utils';
 /**
  * @typedef {object} DividerProps
  * @description Props for the Divider component.
@@ -58,7 +59,7 @@ const Divider: FC<DividerProps> = (props) => {
     if (className) className_ = `${className_} ${className}`;
 
     return <div
-        data-id={dataId}
+        {...pickData(props)} data-id={dataId}
         className={className_}
         style={style_}
         role={semantic ? 'separator' : undefined}

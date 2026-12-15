@@ -131,7 +131,10 @@
         align-items: center;
 
         .sheet-panel {
-            width: fit-content;
+            // A set size (Modal's `size`) or the content's own width, never
+            // wider than the viewport less a margin.
+            width: var(--sheet-size, fit-content);
+            max-width: calc(100% - 2rem);
             height: auto;
             min-width: 200px;
             --sheet-closed-transform: scale(0.95);
@@ -408,4 +411,10 @@
             }
         }
     }
+}
+
+// The dialog panel takes focus only as a fallback (no focusable content):
+// programmatic, so no ring.
+.prismal-sheet .sheet-panel:focus {
+    outline: none;
 }

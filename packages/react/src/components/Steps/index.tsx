@@ -6,6 +6,7 @@ import { compileStyles } from '../../utils/styles';
 import { stepsSlots, StepsStyles } from './styles';
 import './index.scss';
 
+import { pickData } from '../../utils';
 /**
  * @typedef {object} StepItem
  * @description One step of a Steps indicator.
@@ -98,7 +99,7 @@ const Steps: FC<StepsProps> = (props) => {
     const label = props['aria-label']
         ?? (current >= steps.length ? `All ${steps.length} steps done` : `Step ${shown} of ${steps.length}`);
 
-    return <ol data-id={dataId} className={className_} style={style_} aria-label={label}>
+    return <ol {...pickData(props)} data-id={dataId} className={className_} style={style_} aria-label={label}>
         {steps.map((step, i) => {
             const state = i < current ? 'done' : i === current ? 'current' : 'todo';
             const clickable = state === 'done' && !!onStepClick;

@@ -155,6 +155,6 @@
 
     &.is-disabled {
         cursor: not-allowed;
-        opacity: .5;
+        opacity: var(--prismal-disabled-opacity);
     }
 }

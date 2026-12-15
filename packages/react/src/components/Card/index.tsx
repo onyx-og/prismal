@@ -16,6 +16,7 @@ import { setAccentStyle, setBgStyle, BgConfig } from 'utils/colors';
 // FIX: Import missing utility functions `setBorderRadius`, `setPadding`, and `setBoxElevation`.
 import { setBorderRadius, setPadding, setBoxElevation } from '../../utils';
 
+import { pickData } from '../../utils';
 /**
  * @typedef {object} CardProps
  * @description Props for the Card component.
@@ -157,7 +158,7 @@ const Card: FC<CardProps> = (props) => {
         return null;
     }, [footer, footerClass]);
 
-    const card = <Tag data-id={dataId}
+    const card = <Tag {...pickData(props)} data-id={dataId}
         className={cardClass}
         style={style_}
     >

@@ -1,6 +1,6 @@
 import {
     ReactElement, useRef, useState, useCallback,
-    useMemo, useEffect, ForwardedRef, forwardRef,
+    useMemo, useEffect, ForwardedRef, forwardRef, useId,
     CSSProperties, ChangeEvent, useImperativeHandle
 } from "react";
 import { InputProps, InputRefType } from '../types';
@@ -9,6 +9,7 @@ import { setAccentStyle } from 'utils/colors';
 import { setBorderRadius } from 'utils/';
 import "./index.scss";
 
+import { pickData } from '../../../utils';
 /**
  * @typedef {object} ToggleProps
  * @description Props for the Toggle component.
@@ -75,6 +76,9 @@ const Toggle = forwardRef((props: ToggleProps, ref: ForwardedRef<InputRefType>):
 
     const inputRef = useRef<HTMLInputElement>(null);
 
+    // The label needs an id to point at; one of its own when none is given.
+    const autoId = useId();
+    const inputId = id ?? autoId;
     const [isNotValid_, markNotValid] = useState<(string | boolean)[]>([]);
     const isNotValid = useRef<(string | boolean)[]>([]);
 
@@ -164,16 +168,16 @@ const Toggle = forwardRef((props: ToggleProps, ref: ForwardedRef<InputRefType>):
             let labelClass_ = "prismal-toggle-label";
             if (labelClass) labelClass_ = `${labelClass_} ${labelClass}`;
             if (labelSeparator) {
-                return <label htmlFor={id} className={labelClass_}>
+                return <label htmlFor={inputId} className={labelClass_}>
                     {labelPosition == "after" ? <>{labelSeparator}{label}</>
                         : <>{label}{labelSeparator}</>
                     }
                 </label>
             }
-            return <label htmlFor={id} className={labelClass_}>{label}</label>;
+            return <label htmlFor={inputId} className={labelClass_}>{label}</label>;
         }
         return null;
-    }, [label, id, labelSeparator, labelPosition, labelClass]);
+    }, [label, inputId, labelSeparator, labelPosition, labelClass]);
 
     /**
      * @member input
@@ -186,11 +190,11 @@ const Toggle = forwardRef((props: ToggleProps, ref: ForwardedRef<InputRefType>):
         else inputClass_ = `${inputClass_} prismal-toggle-checkbox`;
 
         return <input ref={inputRef} onChange={doOnChange}
-            name={name} id={id} type="checkbox" defaultChecked={checked}
+            name={name} id={inputId} type="checkbox" defaultChecked={checked}
             disabled={disabled} required={required}
             className={inputClass_} readOnly={readOnly}
         />
-    }, [disabled, required, readOnly, id, name, checked, doOnChange, type]);
+    }, [disabled, required, readOnly, inputId, name, checked, doOnChange, type]);
 
     const className_ = useMemo(() => {
         let className_ = "prismal-toggle";
@@ -208,7 +212,7 @@ const Toggle = forwardRef((props: ToggleProps, ref: ForwardedRef<InputRefType>):
         <li key={i}>{typeof err === 'string' ? err : 'Check this field'}</li>
     ), [isNotValid_]);
 
-    return <div style={style_} className={className_}>
+    return <div {...pickData(props)} style={style_} className={className_}>
         {labelPosition == "after" ? <>{input}{label_}</>
             : <>{label_}{input}</>
         }

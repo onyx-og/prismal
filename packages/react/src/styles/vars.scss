@@ -81,6 +81,9 @@
     --prismal-font-weight-semibold: 600;
     --prismal-font-weight-bold: 700;
 
+    // How much of a disabled control shows: readable, yet clearly off.
+    --prismal-disabled-opacity: .5;
+
     --prismal-density: 1;
     @include space-scale;
 

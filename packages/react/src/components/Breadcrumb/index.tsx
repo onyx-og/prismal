@@ -7,6 +7,7 @@ import { setBorderRadius, setPadding, setBoxElevation } from 'utils/';
 import BreadcrumbItem, { BreadcrumbItemProps } from './BreadcrumbItem';
 import './index.scss';
 
+import { pickData } from '../../utils';
 export interface BreadcrumbItemConfig {
     /** The text or custom elements for the item's label. */
     label: string | ReactNode;
@@ -129,7 +130,7 @@ export const Breadcrumb: FC<BreadcrumbProps> = (props) => {
     }, [items, children, separatorNode, truncate, maxLabelWidth]);
 
     return (
-        <nav data-id={dataId} className={containerClass} style={style_} aria-label="Breadcrumb">
+        <nav {...pickData(props)} data-id={dataId} className={containerClass} style={style_} aria-label="Breadcrumb">
             <ol className="prismal-breadcrumb-list">
                 {renderedItems}
             </ol>

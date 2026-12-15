@@ -50,6 +50,8 @@ $radius: var(--border-radius, #{slots.chain(('button-root-radius'), var(--prisma
 }
 
 .prismal-btn {
+    // Also rendered as <a href>: no link underline.
+    text-decoration: none;
     appearance: none;
     -webkit-appearance: none;
     -moz-appearance: none;
@@ -146,7 +148,7 @@ $radius: var(--border-radius, #{slots.chain(('button-root-radius'), var(--prisma
         }
 
         &.btn-disabled {
-            filter: opacity(0.15);
+            filter: opacity(var(--prismal-disabled-opacity));
         }
     }
 
@@ -195,7 +197,7 @@ $radius: var(--border-radius, #{slots.chain(('button-root-radius'), var(--prisma
         }
 
         &.btn-disabled {
-            filter: opacity(0.15);
+            filter: opacity(var(--prismal-disabled-opacity));
         }
     }
 
@@ -252,7 +254,7 @@ $radius: var(--border-radius, #{slots.chain(('button-root-radius'), var(--prisma
         }
 
         &.btn-disabled {
-            filter: opacity(0.15);
+            filter: opacity(var(--prismal-disabled-opacity));
         }
     }
 

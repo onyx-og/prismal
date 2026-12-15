@@ -31,7 +31,14 @@ export interface ModalProps extends ComponentProps, BgConfig {
     showClose?: boolean;
     /** Specify side-effect for modal close */
     onClose?: () => void;
+    /**
+     * Width of the dialog: `sm` 24rem, `md` 32rem (default), `lg` 48rem,
+     * `fit` (the content's width), or any CSS length. Capped by the viewport.
+     */
+    size?: 'sm' | 'md' | 'lg' | 'fit' | string;
 };
+
+const MODAL_SIZES: Record<string, string | undefined> = { sm: '24rem', md: '32rem', lg: '48rem', fit: undefined };
 
 /**
  * @component Modal
@@ -63,12 +70,15 @@ const Modal: FC<ModalProps> = (props) => {
         accent, accentDark, accentLight,
         borderRadius = 'xs', elevation,
         bg, bgLight, bgDark,
-        bgClassName, fgClassName
+        bgClassName, fgClassName,
+        size = 'md'
     } = props;
 
     return <Sheet
         data-id={dataId}
         side="center"
+        size={size in MODAL_SIZES ? MODAL_SIZES[size] : size}
+        {...Object.fromEntries(Object.entries(props).filter(([k]) => k.startsWith('aria-')))}
         areaId={areaId}
         title={title}
         visible={visible}

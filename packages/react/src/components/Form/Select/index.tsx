@@ -10,6 +10,7 @@ import { setBorderRadius } from "utils/";
 
 import { compileStyles } from '../../../utils/styles';
 import { fieldSlots, FieldStyles } from '../styles';
+import { pickData } from '../../../utils';
 /**
  * @typedef {object} SelectOption
  * @description Represents an option in the Select component.
@@ -282,7 +283,7 @@ const Select = forwardRef((props: SelectProps, ref: ForwardedRef<InputRefType>) 
         return className_;
     }, [className, isNotValid_]);
 
-    return <div className={className_} style={style_}>
+    return <div {...pickData(props)} className={className_} style={style_}>
         <label htmlFor={id}>{label}</label>
         <select name={name} ref={inputRef} id={id} title={title}
             multiple={multiple}

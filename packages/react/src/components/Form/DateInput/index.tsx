@@ -10,6 +10,7 @@ import "./index.scss";
 
 import { compileStyles } from '../../../utils/styles';
 import { fieldSlots, FieldStyles } from '../styles';
+import { pickData } from '../../../utils';
 /**
  * @typedef {object} DateInputProps
  * @description Props for the DateInput component.
@@ -203,7 +204,7 @@ const DateInput = forwardRef((props: DateInputProps, ref: ForwardedRef<InputRefT
         <li key={i}>{typeof err === 'string' ? err : 'Check this field'}</li>
     ), [isNotValid_]);
 
-    return <div style={style_} data-id={dataId} className={className_}>
+    return <div style={style_} {...pickData(props)} data-id={dataId} className={className_}>
         {labelPosition == "before" ? label_ : null}
         <div className={inputClass}>
             {before}

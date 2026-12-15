@@ -7,6 +7,7 @@ import { setAccentStyle } from '../../utils/colors';
 import { GroupContext, GroupContextValue, GroupSelection } from './context';
 import './index.scss';
 
+import { pickData } from '../../utils';
 type GroupValue = string | string[] | null;
 
 /**
@@ -144,7 +145,7 @@ const Group: FC<GroupProps> = (props) => {
 
     return <div
         ref={rowRef}
-        data-id={dataId}
+        {...pickData(props)} data-id={dataId}
         className={className_}
         style={{ ...style_, ...style }}
         role={role}

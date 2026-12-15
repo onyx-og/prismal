@@ -8,6 +8,7 @@ import { setBorderRadius, setBoxElevation } from '../../utils';
 import { compileStyles } from '../../utils/styles';
 import { chipSlots, ChipStyles } from './styles';
 
+import { pickData } from '../../utils';
 export type { ChipStyles };
 export { chipSlots };
 
@@ -169,7 +170,7 @@ const Chip: FC<ChipProps> = (props) => {
             <button
                 {...rest}
                 type="button"
-                data-id={dataId}
+                {...pickData(props)} data-id={dataId}
                 style={style_}
                 className={chipClass}
                 disabled={disabled}
@@ -193,7 +194,7 @@ const Chip: FC<ChipProps> = (props) => {
     return (
         <span
             {...rest}
-            data-id={dataId}
+            {...pickData(props)} data-id={dataId}
             style={style_}
             className={chipClass}
         >

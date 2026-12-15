@@ -102,7 +102,7 @@
             display: inline-block;
             vertical-align: middle;
             cursor: pointer;
-            margin-left: var(--prismal-space-1);
+            margin-left: var(--prismal-toggle-gap, var(--prismal-space-2));
         }
 
         &.prismal-toggle-checkbox {
@@ -127,4 +127,10 @@
             }
         }
     }
+}
+// Label before the switch (labelPosition="before"): the same gap, on the
+// other side. Clicking the words toggles too (the label points at the input).
+.prismal-toggle > .prismal-toggle-label:first-child {
+    cursor: pointer;
+    margin-right: var(--prismal-toggle-gap, var(--prismal-space-2));
 }

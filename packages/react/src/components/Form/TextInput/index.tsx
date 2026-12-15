@@ -7,7 +7,7 @@ import {
 import './index.scss';
 import { setAccentStyle } from 'utils/colors';
 import { Accepted, InputProps, InputRefType, InputType } from '../types';
-import { setBorderRadius, pickAria } from 'utils/';
+import { setBorderRadius, pickAria, pickData } from 'utils/';
 import Icon from '../../Icon';
 import useReportedValue from '../useReportedValue';
 
@@ -265,6 +265,7 @@ const TextInput = forwardRef((props: TextInputProps<InputType>, ref: ForwardedRe
 
     // [TODO] Separate distinct blocks
     return <div
+        {...pickData(props)}
         className={className_}
         style={style_}
     >

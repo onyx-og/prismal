@@ -11,6 +11,7 @@ import "./index.scss";
 
 import { compileStyles } from '../../../utils/styles';
 import { fieldSlots, FieldStyles } from '../styles';
+import { pickData } from '../../../utils';
 /**
  * @typedef {object} NumberInputProps
  * @description Props for the NumberInput component.
@@ -198,7 +199,7 @@ const NumberInput = forwardRef((props: NumberInputProps, ref: ForwardedRef<Input
         } else return null;
     }, [id, label, labelSeparator, labelPosition]);
 
-    return <div style={style_} data-id={dataId} className={className_}>
+    return <div style={style_} {...pickData(props)} data-id={dataId} className={className_}>
         { labelPosition == "before" ? <>{label_}</> : <></> }
         <div className={inputClass}>
             {before}

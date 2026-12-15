@@ -1,12 +1,12 @@
 import {
-    MouseEvent, ReactNode, FC, AriaAttributes, useCallback
+    MouseEvent, ReactNode, FC, AriaAttributes, useCallback, HTMLAttributeAnchorTarget
 } from 'react';
 import Icon from 'components/Icon';
 import ComponentProps from '../Component';
 import './index.scss';
 import { setAccentStyle } from 'utils/colors';
 // FIX: Import missing utility functions `setBorderRadius` and `setBoxElevation`.
-import { setBorderRadius, setBoxElevation, pickAria } from '../../utils';
+import { setBorderRadius, setBoxElevation, pickAria, pickData } from '../../utils';
 import { compileStyles } from 'utils/styles';
 import { buttonSlots, ButtonStyles } from './styles';
 
@@ -30,7 +30,19 @@ export interface ButtonProps extends ComponentProps, AriaAttributes {
      */
     title?: string;
     /** Click event handler. */
-    onClick?: (e: MouseEvent<HTMLButtonElement>) => void;
+    onClick?: (e: MouseEvent<HTMLButtonElement | HTMLAnchorElement>) => void;
+    /**
+     * Renders the button as a link (`<a href>`) with the same look, so the
+     * browser treats it as navigation (middle-click, prefetch, prerender).
+     * A disabled link has no `href` and is `aria-disabled`.
+     */
+    href?: string;
+    /** The link's target, when `href` is set. */
+    target?: HTMLAttributeAnchorTarget;
+    /** The link's rel, when `href` is set. Defaults to `noopener noreferrer` for `target="_blank"`. */
+    rel?: string;
+    /** Tab order, e.g. -1 for the inactive items of a roving-focus toolbar. */
+    tabIndex?: number;
     /** If true, the button will be disabled. */
     disabled?: boolean;
     /** The visual style of the button. */
@@ -82,6 +94,7 @@ const Button: FC<ButtonProps> = (props) => {
         accent, accentDark, accentLight,
         elevation, borderRadius,
         htmlType = 'button',
+        href, target, rel, tabIndex,
         hoverGrow = false,
         styles
     } = props;
@@ -108,28 +121,48 @@ const Button: FC<ButtonProps> = (props) => {
      * @description Memoized click handler that calls the provided onClick prop.
      * @param {MouseEvent<HTMLButtonElement>} e The mouse event.
      */
-    const onClick_ = useCallback((e: MouseEvent<HTMLButtonElement>) => {
+    const onClick_ = useCallback((e: MouseEvent<HTMLButtonElement | HTMLAnchorElement>) => {
         if (onClick) onClick(e);
     }, [onClick]);
 
     const hasLabel = children != null && children !== false && children !== '';
 
-    return <button
+    const common = {
         // An icon-only button would otherwise have no accessible name.
-        aria-label={!hasLabel ? title : undefined}
-        {...pickAria(props)}
-        data-id={dataId}
-        name={name}
-        title={title}
-        disabled={disabled}
-        type={htmlType}
-        data-testid={name ? `button-${name}` : undefined}
-        style={style_}
-        onClick={(disabled || readOnly) ? undefined : onClick_} className={btnClass}
-    >
+        'aria-label': !hasLabel ? title : undefined,
+        'data-testid': name ? `button-${name}` : undefined,
+        ...pickData(props),
+        ...pickAria(props),
+        'data-id': dataId,
+        title,
+        tabIndex,
+        style: style_,
+        className: btnClass,
+        onClick: (disabled || readOnly) ? undefined : onClick_,
+    };
+    const content = <>
         {iconName && <Icon name={iconName} />}
         {children}
-    </button>
+    </>;
+
+    if (href !== undefined) {
+        return <a
+            {...common}
+            // A disabled link can't navigate: no href, announced as disabled.
+            href={disabled ? undefined : href}
+            aria-disabled={disabled || undefined}
+            role={disabled ? 'link' : undefined}
+            target={target}
+            rel={rel ?? (target === '_blank' ? 'noopener noreferrer' : undefined)}
+        >{content}</a>;
+    }
+
+    return <button
+        {...common}
+        name={name}
+        disabled={disabled}
+        type={htmlType}
+    >{content}</button>
 }
 
 export default Button;

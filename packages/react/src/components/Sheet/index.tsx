@@ -1,6 +1,6 @@
 import {
-    JSX, FC, ReactNode, useMemo, useCallback, useEffect, useLayoutEffect, useRef, useState,
-    CSSProperties, PointerEvent as ReactPointerEvent
+    JSX, FC, ReactNode, useMemo, useCallback, useEffect, useLayoutEffect, useRef, useState, useId,
+    CSSProperties, PointerEvent as ReactPointerEvent, KeyboardEvent as ReactKeyboardEvent
 } from 'react';
 import './index.scss';
 import { createPortal } from 'react-dom';
@@ -13,6 +13,13 @@ import { useTransitionState } from 'hooks/';
 import { SheetContext, SheetContextValue, SheetSide } from './context';
 import SheetArea, { SHEET_AREA_CLASS, SheetAreaProps, useSheetArea } from './area';
 import { useSheetSwipe } from './swipe';
+import { pickAria } from '../../utils';
+
+const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), '
+    + 'select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"]), [contenteditable="true"]';
+
+const focusables = (root: HTMLElement) => Array.from(root.querySelectorAll<HTMLElement>(FOCUSABLE))
+    .filter(el => el.offsetParent !== null || el === document.activeElement);
 
 // useLayoutEffect warns when rendered on the server, where there is no DOM to look up anyway.
 const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
@@ -225,6 +232,55 @@ const Sheet: FC<SheetProps> = (props) => {
         onClose?.();
     }, [close, onClose]);
 
+    // --- Dialog behaviour ----------------------------------------------------
+    // An open overlay sheet is a modal dialog: focus moves into it, stays in it
+    // (Tab wraps), Escape closes it, and focus goes back where it was on close.
+    // A collapsed rail is not modal (it neither dims nor blocks the page).
+    const isModal = !isStatic && !collapsed;
+    const panelRef = useRef<HTMLDivElement>(null);
+    const titleId = useId();
+    useEffect(() => {
+        if (!visible || !isModal || typeof document === 'undefined') return;
+        const previous = document.activeElement as HTMLElement | null;
+        // After the panel mounts (it may portal in on this same commit).
+        const frame = requestAnimationFrame(() => {
+            const panel = panelRef.current;
+            if (!panel || panel.contains(document.activeElement)) return;
+            const content = panel.querySelector<HTMLElement>('.sheet-content');
+            const first = (content && focusables(content)[0]) || focusables(panel)[0];
+            (first ?? panel).focus({ preventScroll: true });
+        });
+        return () => {
+            cancelAnimationFrame(frame);
+            if (previous && previous.isConnected && panelRef.current?.contains(document.activeElement) !== false) {
+                previous.focus({ preventScroll: true });
+            }
+        };
+    }, [visible, isModal]);
+
+    const onPanelKeyDown = useCallback((e: ReactKeyboardEvent<HTMLDivElement>) => {
+        if (!isModal) return;
+        if (e.key === 'Escape' && (close || onClose)) {
+            e.stopPropagation();
+            doClose();
+            return;
+        }
+        if (e.key !== 'Tab' || !panelRef.current) return;
+        const items = focusables(panelRef.current);
+        if (!items.length) {
+            e.preventDefault();
+            return;
+        }
+        const first = items[0], last = items[items.length - 1];
+        if (e.shiftKey && (document.activeElement === first || document.activeElement === panelRef.current)) {
+            e.preventDefault();
+            last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+        }
+    }, [isModal, close, onClose, doClose]);
+
     const onSwipeStart = useSheetSwipe({
         side, enabled: !isCentered, isStatic, visible, collapsed,
         swipeToClose, swipeToOpen,
@@ -361,10 +417,11 @@ const Sheet: FC<SheetProps> = (props) => {
 
     const headerActionBarItems = useMemo(() => {
         let items: ActionBarItemConfig[] = [];
-        if (title) items.push({ item: <span>{title}</span>, position: 'center', key: 'sheet-title', scale: false });
+        if (title) items.push({ item: <span id={titleId}>{title}</span>, position: 'center', key: 'sheet-title', scale: false });
         if (showClose && !isStatic) items.push({
             item: <Button
                 shape='circle' type="text"
+                title="Close"
                 onClick={doClose} iconName='close'
                 accent={accent} accentDark={accentDark} accentLight={accentLight}
             />,
@@ -373,7 +430,7 @@ const Sheet: FC<SheetProps> = (props) => {
             key: 'close-sheet'
         });
         return items;
-    }, [title, showClose, isStatic, doClose, accent, accentLight, accentDark]);
+    }, [title, titleId, showClose, isStatic, doClose, accent, accentLight, accentDark]);
 
     // Only defaulted when there is actually something to put in it. A static
     // sheet has no close button and often no title, and defaulting
@@ -436,7 +493,20 @@ const Sheet: FC<SheetProps> = (props) => {
     // reads as sitting *on* the edge, and anything inside the Card would be
     // clipped in half by the Card's own overflow. The wrapper carries the
     // geometry and the enter/collapse animation; the Card just fills it.
-    const panel = <div className="sheet-panel">
+    const panel = <div
+        className="sheet-panel"
+        ref={panelRef}
+        {...(isModal ? {
+            role: 'dialog',
+            'aria-modal': true,
+            // Named by the title when the default header shows it; an
+            // aria-label / aria-labelledby passed to the sheet wins.
+            'aria-labelledby': title && !props.header ? titleId : undefined,
+            ...pickAria(props),
+            tabIndex: -1,
+            onKeyDown: onPanelKeyDown,
+        } : {})}
+    >
         <Card
             className={fgClass}
             borderRadius={borderRadius}

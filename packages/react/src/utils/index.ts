@@ -158,6 +158,18 @@ export const getInitials = (text: string, max: number = 2): string => {
  * @param {object} props The component props.
  * @returns {object} Only the `aria-*` entries.
  */
+/**
+ * The `data-*` attributes among props, to pass through to the rendered
+ * element (`data-id` is set by each component itself).
+ */
+export const pickData = (props: { [key: string]: any }) => {
+    const data: { [key: string]: any } = {};
+    for (const key in props) {
+        if (key.startsWith("data-") && key !== "data-id") data[key] = props[key];
+    }
+    return data;
+}
+
 export const pickAria = (props: { [key: string]: any }) => {
     const aria: { [key: string]: any } = {};
     for (const key in props) {

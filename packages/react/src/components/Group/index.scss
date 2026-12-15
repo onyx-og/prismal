@@ -10,6 +10,9 @@
     gap: var(--prismal-group-gap, var(--prismal-space-2));
     overflow-x: auto;
     overscroll-behavior-x: contain;
+    // A scroll container's automatic min size is 0, so in a column flex box
+    // the parent could squeeze it to a strip; it keeps its own height.
+    flex-shrink: 0;
     // Thin rather than hidden: a mouse user has no swipe, so the bar is how
     // they find (and reach) what is past the edge.
     scrollbar-width: thin;

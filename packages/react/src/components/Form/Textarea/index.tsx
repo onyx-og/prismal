@@ -11,6 +11,7 @@ import "./index.scss";
 
 import { compileStyles } from '../../../utils/styles';
 import { fieldSlots, FieldStyles } from '../styles';
+import { pickData } from '../../../utils';
 /**
  * @typedef {object} TextareaProps
  * @description Props for the Textarea component.
@@ -320,7 +321,7 @@ const Textarea = forwardRef((props: TextareaProps, ref: ForwardedRef<InputRefTyp
     // valid as a <fieldset>'s first child.
     const Tag = legend ? "fieldset" : "div";
 
-    return <Tag style={style_} data-id={dataId} className={className_}>
+    return <Tag style={style_} {...pickData(props)} data-id={dataId} className={className_}>
         {legend ? <legend className="prismal-input-textarea-legend">{legend}</legend> : null}
         {labelPosition == "before" ? label_ : null}
         <div className={inputClass}>
