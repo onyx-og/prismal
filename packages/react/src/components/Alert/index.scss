@@ -94,4 +94,52 @@
         }
     }
 
+    // --- Tone ------------------------------------------------------------
+    // A light wash of the status colour over the raised surface, and a
+    // stronger border: the surface token flips with the scheme, so the tint
+    // reads in both, and the text stays the theme's own ink.
+    @each $tone, $color in (info: var(--color-primary), success: var(--prismal-success), warning: var(--prismal-warning), error: var(--prismal-error)) {
+        &.tone-#{$tone} {
+            --_tone: #{$color};
+            background: var(--prismal-alert-bg, color-mix(in srgb, var(--_tone) 10%, var(--prismal-surface-raised)));
+            border-color: color-mix(in srgb, var(--_tone) 45%, var(--prismal-border));
+
+            .alert-wrapper .alert-cover {
+                background-color: var(--_tone);
+            }
+        }
+    }
+
+    &[class*='tone-']:not(.inline) {
+        border: var(--prismal-border-width) solid color-mix(in srgb, var(--_tone) 45%, var(--prismal-border));
+    }
+
+    // --- Layout ----------------------------------------------------------
+    // Stacked: the message on its own line, the actions under it, at the end.
+    @mixin stacked {
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--prismal-space-2);
+
+        .action {
+            justify-content: flex-end;
+        }
+    }
+
+    &.layout-stacked .alert-wrapper .alert-content {
+        @include stacked;
+    }
+
+    // An inline Alert stacks on its own when narrow (a phone, a side panel).
+    // Only the inline one is a size container: a toast shrinks to its content,
+    // and a container query on it would collapse it.
+    &.inline:not(.layout-row) {
+        container: prismal-alert / inline-size;
+    }
+
+    @container prismal-alert (max-width: 32rem) {
+        &:not(.layout-row) .alert-wrapper .alert-content {
+            @include stacked;
+        }
+    }
 }

@@ -1,5 +1,5 @@
 import './index.scss';
-import { ReactNode, FC } from 'react';
+import { ReactNode, FC, useSyncExternalStore, useCallback } from 'react';
 import Sheet from 'components/Sheet';
 import ComponentProps from '../Component';
 import { BgConfig } from 'utils/colors';
@@ -36,6 +36,29 @@ export interface ModalProps extends ComponentProps, BgConfig {
      * `fit` (the content's width), or any CSS length. Capped by the viewport.
      */
     size?: 'sm' | 'md' | 'lg' | 'fit' | string;
+    /**
+     * On narrow screens, opens as a full-width bottom sheet (swipe down to
+     * close) instead of a centred dialog. `true` uses `(max-width: 48rem)`;
+     * a string is the media query to use.
+     */
+    sheetOnPhone?: boolean | string;
+};
+
+const PHONE_QUERY = '(max-width: 48rem)';
+
+/** Whether a media query matches, kept up to date; false on the server. */
+const useMediaQuery = (query: string | null) => {
+    const subscribe = useCallback((onChange: () => void) => {
+        if (!query || typeof window === 'undefined') return () => {};
+        const list = window.matchMedia(query);
+        list.addEventListener('change', onChange);
+        return () => list.removeEventListener('change', onChange);
+    }, [query]);
+    return useSyncExternalStore(
+        subscribe,
+        () => !!query && window.matchMedia(query).matches,
+        () => false
+    );
 };
 
 const MODAL_SIZES: Record<string, string | undefined> = { sm: '24rem', md: '32rem', lg: '48rem', fit: undefined };
@@ -71,13 +94,18 @@ const Modal: FC<ModalProps> = (props) => {
         borderRadius = 'xs', elevation,
         bg, bgLight, bgDark,
         bgClassName, fgClassName,
-        size = 'md'
+        size = 'md',
+        sheetOnPhone = false
     } = props;
+
+    const asSheet = useMediaQuery(sheetOnPhone ? (sheetOnPhone === true ? PHONE_QUERY : sheetOnPhone) : null);
 
     return <Sheet
         data-id={dataId}
-        side="center"
-        size={size in MODAL_SIZES ? MODAL_SIZES[size] : size}
+        side={asSheet ? 'bottom' : 'center'}
+        // A phone sheet is as tall as its content (capped in CSS).
+        size={asSheet ? 'auto' : (size in MODAL_SIZES ? MODAL_SIZES[size] : size)}
+        swipeToClose={asSheet}
         {...Object.fromEntries(Object.entries(props).filter(([k]) => k.startsWith('aria-')))}
         areaId={areaId}
         title={title}
@@ -87,7 +115,7 @@ const Modal: FC<ModalProps> = (props) => {
         showClose={showClose}
         header={header as any}
         footer={footer as any}
-        className={className ? `prismal-modal ${className}` : 'prismal-modal'}
+        className={`prismal-modal${asSheet ? ' is-phone-sheet' : ''}${className ? ` ${className}` : ''}`}
         style={style}
         accent={accent} accentDark={accentDark} accentLight={accentLight}
         borderRadius={borderRadius}

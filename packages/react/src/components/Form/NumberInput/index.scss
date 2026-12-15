@@ -84,13 +84,16 @@ $radius: var(--border-radius, #{slots.chain(('field-root-radius'), var(--prismal
             background-color: color-mix(in srgb, var(--color-primary-light) 25%, transparent);
             border-color: var(--color-primary);
 
+            // The focus mark: a 2px band along the bottom edge, drawn as an
+            // inset shadow over the field's own border box, so it bends with
+            // the field's radius instead of cutting across rounded ends.
             &::after {
                 content: '';
                 position: absolute;
-                width: 100%;
-                height: 2px;
-                bottom: 0;
-                background-color: var(--color-primary-light);
+                inset: calc(var(--prismal-field-border-width, var(--prismal-border-width)) * -1);
+                border-radius: inherit;
+                box-shadow: inset 0 -2px 0 0 var(--color-primary-light);
+                pointer-events: none;
             }
         }
     }

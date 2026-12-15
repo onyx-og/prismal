@@ -1,7 +1,7 @@
-import { ReactNode, FC, ChangeEvent, useState, useMemo, useCallback, CSSProperties, useEffect } from "react";
+import { ReactNode, FC, useState, useMemo, useCallback, CSSProperties, useEffect, useRef } from "react";
 import ComponentProps from "../Component";
 // FIX: Corrected import path
-import { setAccentStyle, getRandId } from "../../utils";
+import { setAccentStyle, getRandId, pickData } from "../../utils";
 
 import "./index.scss";
 
@@ -58,6 +58,7 @@ const Accordion: FC<AccordionProps> = (props) => {
     const contentId = `${dataId_}-content`;
 
     let className_ = "prismal-accordion";
+    if (enabled) className_ = `${className_} is-open`;
     if (className) className_ = `${className_} ${className}`;
 
     // Ensure typed style object for TS/ESLint
@@ -70,13 +71,18 @@ const Accordion: FC<AccordionProps> = (props) => {
 
     /**
      * @function onToggle
-     * @description Handles the accordion toggle and updates the open state.
-     * @param {ChangeEvent<HTMLInputElement>} e The change event from the checkbox.
+     * @description Opens or closes the panel (click, Enter or Space on the title).
      * @returns {void}
      */
-    const onToggle = useCallback((e: ChangeEvent<HTMLInputElement>) => {
-        setEnabled(e.target.checked);
-    }, []);
+    const onToggle = useCallback(() => setEnabled(open => !open), []);
+
+    // A closed panel stays in the DOM (it animates), so it is made inert:
+    // its links and fields leave the tab order and the accessibility tree.
+    // Set on the element because React 18 and 19 disagree on the attribute.
+    const contentRef = useRef<HTMLDivElement>(null);
+    useEffect(() => {
+        if (contentRef.current) (contentRef.current as any).inert = !enabled;
+    }, [enabled]);
 
     /**
      * @member indicator_
@@ -98,30 +104,27 @@ const Accordion: FC<AccordionProps> = (props) => {
         </svg>
     }, [enabled]);
 
-    return <div data-id={dataId_} style={style_} className={className_}>
-        <input
-            className="prismal-accordion-trigger"
-            defaultChecked={defaultOpen}
-            onChange={onToggle}
-            id={dataId_}
-            type="checkbox"
-            aria-controls={contentId}
-            aria-expanded={enabled}
-        />
-        <label
+    const titleId = `${dataId_}-title`;
+
+    return <div {...pickData(props)} data-id={dataId_} style={style_} className={className_}>
+        {/* A real button: focusable, and Enter / Space toggle it. */}
+        <button
+            type="button"
+            id={titleId}
             className="prismal-accordion-title"
-            htmlFor={dataId_}
+            onClick={onToggle}
             aria-controls={contentId}
             aria-expanded={enabled}
         >
             {indicator_}{header}
-        </label>
+        </button>
         <div
+            ref={contentRef}
             id={contentId}
             className={contentClass_}
             style={contentStyle}
             role="region"
-            aria-labelledby={dataId_}
+            aria-labelledby={titleId}
         >
             <div className="prismal-accordion-content-inner">
                 {children}

@@ -35,6 +35,13 @@ export interface TextareaProps extends Omit<InputProps, 'onBlur'>, AriaAttribute
     placeholder?: string;
     /** Content rendered above the textarea. */
     header?: ReactNode;
+    /**
+     * Content inside the field before the text, such as an attach button.
+     * Centred on the last line, so it stays by the caret as the field grows.
+     */
+    before?: ReactNode;
+    /** Content inside the field after the text, such as a send button. Centred on the last line. */
+    after?: ReactNode;
     /** Additional CSS class for the header. */
     headerClass?: string;
     /** Content rendered below the textarea. */
@@ -97,6 +104,7 @@ const Textarea = forwardRef((props: TextareaProps, ref: ForwardedRef<InputRefTyp
         labelSeparator = ":",
         labelClass,
         header, headerClass,
+        before, after,
         footer, footerClass,
         legend,
         placeholder,
@@ -302,6 +310,9 @@ const Textarea = forwardRef((props: TextareaProps, ref: ForwardedRef<InputRefTyp
     // container that holds header + textarea + footer, so the whole group reads as
     // a single element rather than a boxed textarea with separate sections around it.
     if (header || footer_) inputClass = `${inputClass} prismal-input-has-sections`;
+    const hasBefore = before != null && before !== false;
+    const hasAfter = after != null && after !== false;
+    if (hasBefore || hasAfter) inputClass = `${inputClass} prismal-input-has-affixes`;
 
     // Autogrow drives the height via JS, so the drag handle is dropped unless the
     // caller explicitly asks for one.
@@ -326,6 +337,7 @@ const Textarea = forwardRef((props: TextareaProps, ref: ForwardedRef<InputRefTyp
         {labelPosition == "before" ? label_ : null}
         <div className={inputClass}>
             {header_}
+            {hasBefore ? <span className='prismal-input-before'>{before}</span> : null}
             <textarea ref={textareaRef} onChange={doOnChange}
                 {...pickAria(props)}
                 onKeyDown={onKeyDown}
@@ -348,6 +360,7 @@ const Textarea = forwardRef((props: TextareaProps, ref: ForwardedRef<InputRefTyp
                 defaultValue={value as string}
                 style={resize_ ? { resize: resize_ } : undefined}
             />
+            {hasAfter ? <span className='prismal-input-after'>{after}</span> : null}
             {footer_}
         </div>
         {labelPosition == "after" ? label_ : null}

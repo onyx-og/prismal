@@ -1,30 +1,59 @@
-@use "../Dropdown/index.scss";
+@use '../../styles/vars';
 
+// A tooltip is a label over its target, not a panel: inverse ink on the text
+// colour, small type, no box around the target and no tab stop of its own.
+// Shown on hover and on keyboard focus (not on a click's focus), after a short
+// delay so passing the pointer over a toolbar doesn't flash them all.
 .prismal-tooltip {
+    position: relative;
+    display: inline-flex;
 
-    .prismal-dropdown-select {
-        .prismal-dropdown-toggle-btn {
-            display: none;
-        }
+    .prismal-tooltip-content {
+        position: absolute;
+        z-index: 100;
+        width: max-content;
+        max-width: var(--prismal-tooltip-max-width, 20rem);
+        padding: var(--prismal-tooltip-padding, var(--prismal-space-1) var(--prismal-space-2));
+        border-radius: var(--border-radius, var(--prismal-radius-xs));
+        background: var(--prismal-tooltip-bg, var(--prismal-text));
+        color: var(--prismal-tooltip-color, var(--prismal-surface));
+        font-family: vars.$font-body;
+        font-size: var(--prismal-font-size-xs);
+        line-height: 1.4;
+        pointer-events: none;
+        visibility: hidden;
+        opacity: 0;
+        transition: opacity var(--motion-duration-fast) var(--motion-ease-standard), visibility 0s linear var(--motion-duration-fast);
+    }
 
-        .prismal-dropdown-content {
-            width: max-content;
-        }
+    &.is-top .prismal-tooltip-content {
+        bottom: calc(100% + var(--prismal-space-1));
+        left: 50%;
+        translate: -50% 0;
+    }
 
-        // A tooltip opens on hover rather than on the `is-open` class, so it
-        // has to restate the reveal. This mirrors Dropdown's open rule exactly
-        // -- previously it was three near-identical `:has()` variants leaning on
-        // `!important`, which only existed to out-specify the per-child hiding
-        // that Dropdown no longer does.
-        &:hover > .prismal-dropdown-content {
-            visibility: visible;
-            opacity: 1;
-            filter: drop-shadow(0.2rem 0.2rem 0.5rem rgba(0, 0, 0, 0.2));
-            transition:
-                opacity var(--motion-duration-fast) var(--motion-ease-standard),
-                visibility 0s linear;
-            animation: prismal-dropdown-reveal
-                var(--motion-duration-base) var(--motion-ease-standard) forwards;
-        }
+    &.is-bottom .prismal-tooltip-content {
+        top: calc(100% + var(--prismal-space-1));
+        left: 50%;
+        translate: -50% 0;
+    }
+
+    &.is-left .prismal-tooltip-content {
+        right: calc(100% + var(--prismal-space-1));
+        top: 50%;
+        translate: 0 -50%;
+    }
+
+    &.is-right .prismal-tooltip-content {
+        left: calc(100% + var(--prismal-space-1));
+        top: 50%;
+        translate: 0 -50%;
+    }
+
+    &:not(.is-dismissed):hover > .prismal-tooltip-content,
+    &:not(.is-dismissed):has(:focus-visible) > .prismal-tooltip-content {
+        visibility: visible;
+        opacity: 1;
+        transition: opacity var(--motion-duration-fast) var(--motion-ease-standard) var(--prismal-tooltip-delay, 300ms), visibility 0s linear var(--prismal-tooltip-delay, 300ms);
     }
 }

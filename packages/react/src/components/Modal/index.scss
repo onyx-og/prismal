@@ -14,3 +14,17 @@
         }
     }
 }
+
+// sheetOnPhone: a bottom sheet as tall as its content, never past the top of
+// the screen, with rounded top corners and room for the home indicator.
+.prismal-sheet.prismal-modal.is-phone-sheet {
+    .sheet-panel {
+        max-height: calc(100dvh - var(--prismal-space-6));
+    }
+
+    .modal-fg {
+        border-radius: var(--prismal-radius-lg) var(--prismal-radius-lg) 0 0;
+        padding-bottom: env(safe-area-inset-bottom, 0);
+        overflow: auto;
+    }
+}

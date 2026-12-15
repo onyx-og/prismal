@@ -81,6 +81,7 @@ const components = {
         breadcrumb: ['./src/components/Breadcrumb/index.scss', './src/styles/theme.scss'],
         sandbox: ['./src/components/Sandbox/index.scss', './src/styles/theme.scss'],
         chip: ['./src/components/Chip/index.scss', './src/styles/theme.scss'],
+        contextMenu: ['./src/components/ContextMenu/index.scss', './src/styles/theme.scss'],
         divider: ['./src/components/Divider/index.scss', './src/styles/theme.scss'],
         group: ['./src/components/Group/index.scss', './src/styles/theme.scss'],
         steps: ['./src/components/Steps/index.scss', './src/styles/theme.scss'],

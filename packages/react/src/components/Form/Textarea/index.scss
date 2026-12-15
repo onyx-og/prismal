@@ -103,14 +103,53 @@ $radius: var(--border-radius, #{slots.chain(('field-root-radius'), var(--prismal
             background-color: color-mix(in srgb, var(--color-primary-light) 25%, transparent);
             border-color: var(--color-primary);
 
+            // The focus mark: a 2px band along the bottom edge, drawn as an
+            // inset shadow over the field's own border box, so it bends with
+            // the field's radius instead of cutting across rounded ends.
             &::after {
                 content: '';
                 position: absolute;
-                width: 100%;
-                height: 2px;
-                bottom: 0;
-                background-color: var(--color-primary-light);
+                inset: calc(var(--prismal-field-border-width, var(--prismal-border-width)) * -1);
+                border-radius: inherit;
+                box-shadow: inset 0 -2px 0 0 var(--color-primary-light);
+                pointer-events: none;
             }
+        }
+
+        // before / after: a three-column row around the textarea, header and
+        // footer spanning it. Each affix sits in a one-line box at the bottom
+        // of the row, so it is centred on the last line as the field grows.
+        &.prismal-input-has-affixes {
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr) auto;
+
+            > textarea { grid-column: 2; }
+            > .prismal-input-before { grid-column: 1; }
+            > .prismal-input-after { grid-column: 3; }
+            > :not(textarea, .prismal-input-before, .prismal-input-after) { grid-column: 1 / -1; }
+
+            > .prismal-input-before,
+            > .prismal-input-after {
+                grid-row: auto;
+                align-self: end;
+                display: flex;
+                align-items: center;
+                gap: var(--prismal-space-1);
+                min-height: calc(1lh + 2 * var(--prismal-field-root-paddingBlock, var(--prismal-field-padding-block, calc(.5em * var(--prismal-density, 1)))));
+                font-size: inherit;
+            }
+
+            > .prismal-input-before {
+                padding-inline: var(--prismal-field-root-paddingInline, var(--prismal-field-padding-inline, .5em)) var(--prismal-space-1);
+            }
+
+            > .prismal-input-after {
+                padding-inline: var(--prismal-space-1) var(--prismal-field-root-paddingInline, var(--prismal-field-padding-inline, .5em));
+            }
+
+            // Flush with the text: the affix carries the side padding.
+            > .prismal-input-before + textarea { padding-inline-start: 0; }
+            > textarea:has(+ .prismal-input-after) { padding-inline-end: 0; }
         }
 
         // With a header/footer, the focus bar sitting at the very bottom of the

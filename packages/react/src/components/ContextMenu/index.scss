@@ -1,0 +1,74 @@
+@use '../../styles/vars';
+
+// The open menu's layer: a transparent backdrop over the page (a press on it
+// closes the menu) and the panel, placed at a point in the viewport.
+.prismal-context-menu-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+}
+
+.prismal-context-menu-backdrop {
+    position: absolute;
+    inset: 0;
+}
+
+.prismal-context-menu {
+    position: fixed;
+    min-width: 10rem;
+    max-width: min(20rem, calc(100vw - 16px));
+    max-height: calc(100vh - 16px);
+    overflow: auto;
+    padding: var(--prismal-overlay-padding, var(--prismal-space-1));
+    border-radius: var(--prismal-context-menu-radius, var(--prismal-radius-sm));
+    background: var(--prismal-surface-raised);
+    color: var(--prismal-text);
+    box-shadow: var(--prismal-shadow-overlay);
+    border: var(--prismal-border-width) solid var(--prismal-border);
+    font-family: vars.$font-body;
+    font-size: var(--prismal-font-size-sm);
+}
+
+.prismal-context-menu-items {
+    display: flex;
+    flex-direction: column;
+}
+
+.prismal-context-menu-item {
+    appearance: none;
+    display: flex;
+    align-items: center;
+    gap: var(--prismal-space-3);
+    width: 100%;
+    margin: 0;
+    padding: var(--prismal-context-menu-item-padding, calc(.5em * var(--prismal-density, 1)) .75em);
+    border: 0;
+    border-radius: var(--prismal-radius-xs);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible,
+    &:focus {
+        outline: none;
+        background: color-mix(in srgb, var(--color-primary) 10%, transparent);
+    }
+
+    &.is-danger {
+        color: var(--prismal-error);
+
+        &:hover,
+        &:focus {
+            background: color-mix(in srgb, var(--prismal-error) 10%, transparent);
+        }
+    }
+
+    &[aria-disabled='true'] {
+        opacity: var(--prismal-disabled-opacity);
+        cursor: not-allowed;
+        background: transparent;
+    }
+}

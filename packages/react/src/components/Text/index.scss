@@ -40,4 +40,19 @@
     &.prismal-text-xxl {
         font-size: clamp(10rem, 8vw, 15rem);
     }
+    // A list of sentences: the body text's size and colour, with the marker
+    // in the muted ink and a little air between items.
+    &.prismal-text-list {
+        margin: 0;
+        padding-inline-start: 1.25em;
+        color: inherit;
+
+        li + li {
+            margin-top: var(--prismal-space-1);
+        }
+
+        li::marker {
+            color: var(--prismal-text-muted);
+        }
+    }
 }

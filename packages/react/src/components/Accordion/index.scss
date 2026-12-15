@@ -44,6 +44,15 @@
     }
 
     .prismal-accordion-title {
+        // A <button>: drop its own chrome, keep the header's look.
+        appearance: none;
+        background: none;
+        border: 0;
+        margin: 0;
+        width: 100%;
+        font: inherit;
+        color: inherit;
+        text-align: start;
         cursor: pointer;
         display: flex;
         align-items: center;
@@ -52,11 +61,13 @@
         position: relative;
     }
 
-    .prismal-accordion-trigger:checked+.prismal-accordion-title+.prismal-accordion-content {
-        grid-template-rows: 1fr;
+    .prismal-accordion-title:focus-visible {
+        outline: var(--prismal-border-width-thick) solid var(--color-primary);
+        outline-offset: 2px;
+        border-radius: var(--prismal-radius-xs);
     }
 
-    input[type="checkbox"].prismal-accordion-trigger {
-        display: none;
+    &.is-open > .prismal-accordion-content {
+        grid-template-rows: 1fr;
     }
 }

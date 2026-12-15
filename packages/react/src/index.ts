@@ -71,6 +71,8 @@ import Tabs from "./components/Tabs";
 import Accordion from "./components/Accordion";
 import View, { ViewItem } from "./components/View";
 import Chip, { ChipProps, ChipType, chipSlots } from "./components/Chip";
+import ContextMenu, { useContextMenu, ContextMenuButton } from "./components/ContextMenu";
+import type { ContextMenuProps, ContextMenuAction, ContextMenuPoint, ContextMenuBind } from "./components/ContextMenu";
 import type { ChipStyles } from "./components/Chip";
 import Breadcrumb, { BreadcrumbItem, BreadcrumbProps, BreadcrumbItemProps, BreadcrumbItemConfig, breadcrumbSlots } from "./components/Breadcrumb";
 import type { BreadcrumbStyles } from "./components/Breadcrumb";
@@ -205,6 +207,8 @@ export type {
 export type { MenuProps, MenuItemProps };
 export { LazyItem, ParallaxItem };
 export { Chip };
+export { ContextMenu, useContextMenu, ContextMenuButton };
+export type { ContextMenuProps, ContextMenuAction, ContextMenuPoint, ContextMenuBind };
 export type { ChipProps, ChipType };
 export { Divider, Steps, FloatingActionMenu, Group };
 export type { GroupProps, GroupSelection };
